@@ -1,10 +1,10 @@
 {
-  "system_title": "十二大世界經典文明神諭系統 (Twelve Civilizations Sacred Oracle)",
-  "system_version": "2.0.0",
+  "system_title": "十七大世界經典文明神諭系統 (Seventeen Civilizations Sacred Oracle)",
+  "system_version": "4.0.0",
   "created_at": "2026-09-24",
-  "total_languages": 12,
+  "total_languages": 17,
   "poems_per_language": 120,
-  "total_poems": 1440,
+  "total_poems": 2040,
   "equal_probability_per_rank": "16.67% (20/120)",
   "fortune_ranks": [
     "上上(最好)",
@@ -267,6 +267,111 @@
       "script": "Ελληνικά / Latina",
       "description": "荷馬《伊利亞德》《奧德賽》、馬可·奧理略《沉思錄》、維吉爾《埃涅阿斯紀》、賀拉斯、塞內卡",
       "file": "oracle_grecolatin_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "egyptian",
+      "name_zh": "古埃及·亡靈書與法老箴言神諭",
+      "name_en": "Ancient Egyptian Sacred Book of the Dead & Wisdom Oracle",
+      "name_native": "𓂋𓏤𓈖𓅓𓉐𓂋𓏏𓂻𓅓𓉔𓂋𓅱𓇳𓏤 (rꜣ n(y) prt m hrw)",
+      "icon": "𓂀",
+      "flag": "🇪🇬",
+      "language": "Ancient Egyptian",
+      "script": "Hieroglyphic (聖書體象形文字)",
+      "description": "古埃及《亡靈書》(出入白天之書)、普塔霍特普箴言、阿曼尼莫佩箴言、阿頓大頌歌、胡夫法老宮廷奇蹟故事與金字塔銘文",
+      "file": "oracle_egyptian_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "indigenous_taiwan",
+      "name_zh": "台灣南島原住民·祖靈史詩與大地神諭",
+      "name_en": "Taiwan Formosan Indigenous Peoples Sacred Wisdom Oracle",
+      "name_native": "Sinqunan na 'Utux / Ljavaran na Cemas (南島族語羅馬字)",
+      "icon": "🏹",
+      "flag": "☀️",
+      "language": "Formosan Austronesian Languages (南島原住民族語)",
+      "script": "原住民族語言書寫系統 (Latin/Romanized)",
+      "description": "泰雅族祖訓嘎嘎(Gaga)、布農族八部合音與祈禱小米豐收歌(Pasibutbut)、排灣族百步蛇神話、達悟族飛魚神諭、魯凱族巴冷公主傳奇、鄒族瑪雅斯比(Mayasvi)與阿美族海岸讚歌",
+      "file": "oracle_indigenous_taiwan_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "mesoamerica",
+      "name_zh": "中美洲·瑪雅聖書與阿茲特克花歌神諭",
+      "name_en": "Mesoamerican Sacred Popol Vuh & Aztec Flower-Song Oracle",
+      "name_native": "Popol Vuh & In Xochitl, In Cuicatl",
+      "icon": "🌽",
+      "flag": "🇲🇽",
+      "language": "K'iche' Maya & Classical Nahuatl (基切瑪雅語與古典納瓦特爾語)",
+      "script": "Maya Glyphs & Nahuatl Romanized Script",
+      "description": "基切瑪雅創世史詩《波波爾·烏》(Popol Vuh)、契蘭·巴蘭之書、內薩瓦爾科約特爾哲理花歌(In Xochitl, In Cuicatl)與阿茲特克太陽石神諭",
+      "file": "oracle_mesoamerica_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "inca_quechua",
+      "name_zh": "南美安地斯·印加結繩與大地之母神諭",
+      "name_en": "South American Andean Inca Quipu & Pachamama Oracle",
+      "name_native": "Pachamama, Apu Tayta & Quipus (Runasimi / Quechua)",
+      "icon": "🪢",
+      "flag": "🇵🇪",
+      "language": "Runasimi (Quechua / 克丘亞語)",
+      "script": "Quipu Cords & Runasimi Romanized Alphabet",
+      "description": "印加帝國克丘亞語古詩、大地之母(Pachamama)祭歌、維拉科查造物主頌歌、奧揚泰(Ollantay)傳奇、安地斯神聖互惠哲學與皇家五彩結繩(Quipu)神諭",
+      "file": "oracle_inca_quechua_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "africa",
+      "name_zh": "撒哈拉以南非洲·伊法神諭與吉茲王者史詩",
+      "name_en": "Sub-Saharan African Sacred Ifá & Ge'ez Royal Oracle",
+      "name_native": "Odù Ifá, Kebra Nagast & Griot Epics",
+      "icon": "🌍",
+      "flag": "🇳🇬",
+      "language": "Yorùbá, Ge'ez, Mandinka & Bantu (約魯巴語、吉茲聖語、曼丁哥語與班圖語系)",
+      "script": "Ge'ez Fidel Script, Nsibidi, Adinkra & Yoruba/Swahili Romanized",
+      "description": "約魯巴十六大主卦《伊法神諭》(Odù Ifá)、衣索比亞吉茲聖書《王者榮耀》(Kebra Nagast)、采拉·雅各布理性哲思、曼丁哥帝國《松迪亞塔雄獅史詩》、阿散蒂肯特金凳與烏班圖(Ubuntu)同體哲理",
+      "file": "oracle_africa_120.json",
       "total_poems": 120,
       "rank_distribution": {
         "上上(最好)": 20,
