@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣神明・超清無損卡牌自動裁切與圖庫展間</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- JSZip 用於一鍵秒打包壓縮檔 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              300: '#FDE68A',
+              400: '#FCD34D',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309'
+            },
+            temple: '#141210'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0d0b09;
+      background-image: 
+        radial-gradient(ellipse at 50% 0%, rgba(217, 119, 6, 0.16) 0%, transparent 70%),
+        radial-gradient(#261f1a 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+    }
+    .gold-foil {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 25%, #f59e0b 65%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-frame {
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.85), 0 0 1px 1px rgba(245, 158, 11, 0.25);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-frame:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px -10px rgba(245, 158, 11, 0.35), 0 0 1px 1.5px rgba(252, 211, 77, 0.7);
+    }
+    .ultra-crisp {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+  </style>
+</head>
+<body class="text-stone-200 antialiased min-h-screen pb-24 font-sans select-none">
+
+  <!-- 頂部功能導覽列 -->
+  <header class="border-b border-stone-800/90 bg-stone-950/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-900 flex items-center justify-center shadow-lg shadow-amber-950/60 text-stone-950 font-black text-xl font-serif">
+          神
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-black font-serif tracking-wider gold-foil">台灣神明・自動邊界無切損獨立圖庫展間</h1>
+          <p class="text-[11px] text-stone-400">已啟用「防截切智慧補償」與「2X Retina 視網膜超清抗模糊」輸出</p>
+        </div>
+      </div>
+
+      <!-- 切換神明圖輯 + 功能按鈕 -->
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- 快速切換圖庫（第一套 / 第二套） -->
+        <div class="bg-stone-900 border border-stone-700 rounded-xl p-0.5 flex text-xs">
+          <button id="btn-set-1" onclick="switchDeitySet(1)" class="px-3 py-1.5 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer">
+            第 1 套 (常民 12 神)
+          </button>
+          <button id="btn-set-2" onclick="switchDeitySet(2)" class="px-3 py-1.5 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer">
+            第 2 套 (宮廟 12 神)
+          </button>
+        </div>
+
+        <button onclick="toggleAdjuster()" class="px-3 py-2 bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs rounded-xl border border-amber-500/40 transition flex items-center space-x-1 cursor-pointer">
+          <span>📐 裁切與解析度校正</span>
+        </button>
+        
+        <button id="btn-zip-download" onclick="downloadAllAsZip()" class="px-4 py-2 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-300 text-stone-950 font-black rounded-xl text-xs shadow-lg shadow-amber-950/50 transition flex items-center space-x-1.5 cursor-pointer transform active:scale-95">
+          <svg class="w-4 h-4 text-stone-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4M9 10h6"></path></svg>
+          <span id="zip-btn-text">⚡ 一鍵打包超清 ZIP</span>
+        </button>
+
+        <button onclick="triggerFileInput()" class="px-3 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs rounded-xl border border-stone-700 transition cursor-pointer">
+          自訂上傳
+        </button>
+        <input type="file" id="file-input" class="hidden" accept="image/*" onchange="handleFileSelect(event)">
+      </div>
+    </div>
+  </header>
+
+  <!-- 即時微調校準面板（解決任何裁切過多或過少問題） -->
+  <section id="adjuster-panel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-1 hidden">
+    <div class="bg-stone-900/95 border border-amber-500/40 rounded-2xl p-5 shadow-2xl backdrop-blur-md">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 border-b border-stone-800 gap-2">
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <h3 class="text-sm font-bold text-amber-300 font-serif">幾何裁切與邊界校準器（已啟用智慧邊界尋標與全行補償）</h3>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="resetDefaults()" class="text-[11px] px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded border border-stone-700 cursor-pointer">重設為最佳預設</button>
+          <button onclick="toggleAdjuster()" class="text-stone-400 hover:text-white text-xs px-2 py-0.5 cursor-pointer">✕ 收起</button>
+        </div>
+      </div>
+
+      <!-- 控制滑桿網格 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-4 text-xs">
+        <!-- 演算法模式切換 -->
+        <div class="space-y-1 bg-stone-950/60 p-3 rounded-xl border border-stone-800">
+          <div class="flex justify-between text-stone-300 font-medium">
+            <span>邊界定位模式</span>
+            <span id="val-mode" class="font-mono text-emerald-400 font-bold">✨ 像素四向緊縮</span>
+          </div>
+          <select id="select-crop-mode" onchange="onParamChange()" class="w-full bg-stone-900 border border-stone-700 text-stone-200 rounded p-1 text-xs cursor-pointer focus:border-amber-400 outline-none">
+            <option value="auto" selected>✨ 雙重防越界・像素四向自動緊縮</option>
+            <option value="manual">📐 等比幾何校準</option>
+          </select>
+          <p class="text-[10px] text-stone-500">自動掃描白色間隔帶，絕不切進下一排卡片</p>
+        </div>
+
+        <!-- 邊框安全留白 Padding -->
+        <div class="space-y-1 bg-amber-950/25 p-3 rounded-xl border border-amber-600/40">
+          <div class="flex justify-between text-amber-200 font-medium">
+            <span>邊框安全留白 (Padding)</span>
+            <span id="val-padding" class="font-mono text-amber-400">+2 px</span>
+          </div>
+          <input id="slider-padding" type="range" min="0" max="6" step="1" value="2" oninput="onParamChange()" class="w-full accent-amber-400 cursor-pointer">
+          <p class="text-[10px] text-amber-400/80">在卡片彩色邊框外保留微量呼吸邊距，不露雜線</p>
+        </div>
+
+        <!-- 白色底色感應靈敏度 -->
+        <div class="space-y-1 bg-stone-950/60 p-3 rounded-xl border border-stone-800">
+          <div class="flex justify-between text-stone-300 font-medium">
+            <span>白色背景感應靈敏度</span>
+            <span id="val-white-thresh" class="font-mono text-amber-400">242</span>
+          </div>
+          <input id="slider-white-thresh" type="range" min="220" max="252" step="1" value="242" oninput="onParamChange()" class="w-full accent-amber-500 cursor-pointer">
+          <p class="text-[10px] text-stone-500">判斷卡牌邊界與白色背景的分水嶺閥值</p>
+        </div>
+
+        <!-- 輸出解析度與抗模糊 -->
+        <div class="space-y-1 bg-stone-950/60 p-3 rounded-xl border border-stone-800">
+          <div class="flex justify-between text-stone-300 font-medium">
+            <span>輸出銳利度取樣</span>
+            <span id="val-res-scale" class="font-mono text-amber-400">2.0X (超清 1600px)</span>
+          </div>
+          <select id="select-res-scale" onchange="onParamChange()" class="w-full bg-stone-900 border border-stone-700 text-stone-200 rounded p-1 text-xs cursor-pointer focus:border-amber-400 outline-none">
+            <option value="1">1.0X 一般畫質 (約 800px)</option>
+            <option value="2" selected>2.0X Retina 雙倍超清 (約 1600px，推薦)</option>
+            <option value="3">3.0X 4K 極致抗鋸齒 (約 2400px)</option>
+          </select>
+          <p class="text-[10px] text-emerald-400/80">雙倍 Retina 採樣，輸出線條邊緣無毛刺</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 狀態提示與快捷貼上提示 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
+    <div class="bg-gradient-to-r from-stone-900 via-stone-900/95 to-amber-950/30 border border-stone-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center space-x-2 text-xs text-amber-400 bg-amber-950/60 border border-amber-800/60 px-2.5 py-0.5 rounded-full">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="status-tag">全套 12 尊獨立無損神明卡牌</span>
+          <span>•</span>
+          <span>底部完整不被切到</span>
+          <span>•</span>
+          <span>雙倍銳利抗模糊</span>
+        </div>
+        <h2 id="gallery-title" class="text-base md:text-lg font-bold font-serif text-white">點擊任一卡牌即可大圖放大檢視、單獨下載超清 PNG 或複製 Base64</h2>
+      </div>
+
+      <div class="flex items-center space-x-2 text-xs text-stone-400">
+        <div class="bg-stone-950/80 border border-stone-800 px-3 py-1.5 rounded-xl flex items-center space-x-2">
+          <span>支援鍵盤直接貼上：</span>
+          <kbd class="px-1.5 py-0.5 bg-stone-800 text-amber-300 rounded border border-stone-700 font-mono text-[11px]">Ctrl+V</kbd>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 尊獨立神明展示網格 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div id="loading-spinner" class="py-20 text-center flex flex-col items-center justify-center space-y-3">
+      <div class="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+      <p class="text-xs text-amber-300 font-serif">正在套用抗鋸齒邊界補償算法，分割 12 尊獨立卡牌中...</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 hidden" id="deities-gallery">
+      <!-- 由 JavaScript 動態繪製與裝載獨立無損卡片 -->
+    </div>
+  </main>
+
+  <!-- 單張放大檢視 Modal -->
+  <div id="preview-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4" onclick="closeModal()">
+    <div class="max-w-2xl w-full bg-stone-900 border border-stone-700 rounded-2xl p-6 overflow-hidden relative shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="text-center">
+        <div class="inline-block px-3 py-1 bg-amber-500/20 border border-amber-500/40 rounded-full text-amber-300 text-xs font-semibold mb-2" id="modal-tag">護佑平安</div>
+        <h3 id="modal-title" class="text-2xl font-serif font-bold text-amber-400 mb-1">神明名稱</h3>
+        <p id="modal-desc" class="text-xs text-stone-400 mb-4 px-4 leading-relaxed"></p>
+        
+        <!-- 大圖檢視（帶有抗模糊效果） -->
+        <div class="bg-stone-950 p-3.5 rounded-xl border border-stone-800 flex justify-center max-h-[60vh] overflow-hidden items-center">
+          <img id="modal-img" src="" alt="神明卡牌" class="max-h-full rounded-lg object-contain shadow-2xl ultra-crisp">
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <a id="modal-download" href="" download="" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold rounded-xl text-xs transition shadow-lg flex items-center space-x-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4M9 10h6"></path></svg>
+            <span>下載這張超清晰 PNG</span>
+          </a>
+          <button onclick="copyImgData()" class="px-4 py-2.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs rounded-xl border border-stone-700 transition cursor-pointer">
+            複製 Base64 代碼
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 訊息通知 -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-stone-900 border border-amber-500/50 text-amber-300 px-4 py-3 rounded-xl shadow-2xl text-xs flex items-center space-x-2 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <span id="toast-message">通知訊息</span>
+  </div>
+
+  <script>
+    // 第 1 套：台灣常民 12 神明
+    const SET_1_DEITIES = [
+      { id: 0, row: 0, col: 0, name: "觀音菩薩", enName: "guanyin", alias: "觀音・大慈大悲", desc: "手持淨瓶楊柳，端坐粉蓮，普度眾生，保佑閤家平安。", colors: ["#FCE7F3", "#F472B6", "#38BDF8", "#FDE047"] },
+      { id: 1, row: 0, col: 1, name: "福德正神", enName: "tudigong", alias: "土地公・伯公", desc: "手持金元寶與如意拐杖，萌虎相隨，守護鄉里田園財祿。", colors: ["#FEF3C7", "#D97706", "#84CC16", "#78350F"] },
+      { id: 2, row: 0, col: 2, name: "天上聖母", enName: "mazu", alias: "媽祖・天后娘娘", desc: "頂戴珠簾鳳冠，庇佑海上行舟安瀾，護持千家萬戶風調雨順。", colors: ["#BAE6FD", "#0284C7", "#DC2626", "#F59E0B"] },
+      { id: 3, row: 0, col: 3, name: "關聖帝君", enName: "guangong", alias: "關公・協天大帝", desc: "紅臉長髯，身披戰甲，手持青龍偃月刀，鎮煞辟邪、招財進寶。", colors: ["#FEF08A", "#DC2626", "#15803D", "#B45309"] },
+      { id: 4, row: 1, col: 0, name: "中壇元帥", enName: "nezha", alias: "哪吒・三太子", desc: "雙髻孩童身，腳踏風火輪，手持火尖槍，降妖除魔護幼童。", colors: ["#FFEDD5", "#EA580C", "#F59E0B", "#B91C1C"] },
+      { id: 5, row: 1, col: 1, name: "文昌帝君", enName: "wenchang", alias: "梓潼帝君・魁星", desc: "手持硃砂狀元筆，案前智慧貓頭鷹相伴，護佑學業考運金榜題名。", colors: ["#D1FAE5", "#059669", "#78350F", "#F59E0B"] },
+      { id: 6, row: 1, col: 2, name: "保生大帝", enName: "baosheng", alias: "大道公・吳真人", desc: "醫道通神，手持靈芝仙草與金光葫蘆，祛病延年、守護身心康泰。", colors: ["#DCFCE7", "#16A34A", "#F43F5E", "#CA8A04"] },
+      { id: 7, row: 1, col: 3, name: "福祿壽三星", enName: "fulushou", alias: "三星高照", desc: "抱嬰送子福星、執如意祿星、捧壽桃長生壽星，同降吉祥。", colors: ["#E0E7FF", "#4F46E5", "#DC2626", "#F59E0B"] },
+      { id: 8, row: 2, col: 0, name: "玄天上帝", enName: "xuantian", alias: "真武大帝・帝爺公", desc: "腳踏靈龜與神蛇，手執七星寶劍，披髮鎮守北方，威震四方魔障。", colors: ["#1E293B", "#3B82F6", "#64748B", "#F59E0B"] },
+      { id: 9, row: 2, col: 1, name: "謝范將軍", enName: "xiefan", alias: "七爺八爺・黑白無常", desc: "手持腳鐐手銬與賞善罰惡令，賞善罰惡、護衛陰陽兩界秩序。", colors: ["#E2E8F0", "#38BDF8", "#DC2626", "#1E293B"] },
+      { id: 10, row: 2, col: 2, name: "月下老人", enName: "yuelao", alias: "月老仙翁", desc: "皓首長鬚，手牽千里紅絲線，翻閱鴛鴦姻緣簿，牽繫天下良緣。", colors: ["#EDE9FE", "#7C3AED", "#F43F5E", "#FCD34D"] },
+      { id: 11, row: 2, col: 3, name: "註生娘娘", enName: "zhusheng", alias: "授子神・註生媽", desc: "手執蓮花懷抱金孫，百花圍繞童子相隨，護佑懷胎順利、母子均安。", colors: ["#FCE7F3", "#EC4899", "#10B981", "#F59E0B"] }
+    ];
+
+    // 第 2 套：台灣宮廟守護 12 神明
+    const SET_2_DEITIES = [
+      { id: 0, row: 0, col: 0, name: "三官大帝", enName: "sanguan", alias: "三界公", desc: "天官賜福、地官赦罪、水官解厄，紫微紫氣福澤人間。", colors: ["#E0F2FE", "#0284C7", "#DC2626", "#F59E0B"] },
+      { id: 1, row: 0, col: 1, name: "王爺千歲", enName: "wangye", alias: "五府千歲・代天巡狩", desc: "頂插五色雉雞翎，按劍巡狩四方，驅瘟除煞保境平安。", colors: ["#FEF3C7", "#D97706", "#DC2626", "#1E293B"] },
+      { id: 2, row: 0, col: 2, name: "清水祖師", enName: "qingshui", alias: "落鼻祖師・蓬萊祖師", desc: "黑面法相，端坐石磯修持，呼風喚雨解除旱象、庇護鄉民。", colors: ["#E0F2FE", "#0F766E", "#334155", "#64748B"] },
+      { id: 3, row: 0, col: 3, name: "濟公活佛", enName: "jigong", alias: "降龍羅漢・濟顛", desc: "身穿百衲破僧衣，手搖蒲扇腰繫酒葫蘆，遊戲人間扶危濟困。", colors: ["#FEF3C7", "#B45309", "#78350F", "#64748B"] },
+      { id: 4, row: 1, col: 0, name: "臨水夫人", enName: "linshui", alias: "陳靖姑・順天聖母", desc: "手持紅線護佑婦幼產育，斬妖除魔驅邪安胎，民間婦孺守護神。", colors: ["#FCE7F3", "#EC4899", "#10B981", "#F59E0B"] },
+      { id: 5, row: 1, col: 1, name: "大眾爺", enName: "dazhongye", alias: "幽冥教主護法", desc: "端坐威嚴神案，面相剛毅，護衛境內無主孤幽，消災解難。", colors: ["#334155", "#64748B", "#DC2626", "#F59E0B"] },
+      { id: 6, row: 1, col: 2, name: "城隍爺", enName: "chenghuang", alias: "府城隍・轄境陰陽", desc: "明察秋毫明鏡高懸，文判武判隨侍，掌管人間善惡功過。", colors: ["#FEF3C7", "#9A3412", "#047857", "#1E293B"] },
+      { id: 7, row: 1, col: 3, name: "開漳聖王", enName: "kaizhang", alias: "陳元光將軍", desc: "文武全才佩劍持書，率軍開拓漳州澤被後世，閩南移民守護神。", colors: ["#FEF08A", "#CA8A04", "#15803D", "#991B1B"] },
+      { id: 8, row: 2, col: 0, name: "中壇元帥", enName: "zhongtan", alias: "太子爺・先鋒官", desc: "背插五方令旗，手執火尖槍，威武英挺陣頭之先鋒守護神。", colors: ["#FFEDD5", "#EA580C", "#DC2626", "#CA8A04"] },
+      { id: 9, row: 2, col: 1, name: "五穀先帝", enName: "shennong", alias: "神農大帝・藥王", desc: "手執金黃稻穗與草本靈藥，百草嚐遍教民農耕，守護農業與健康。", colors: ["#DCFCE7", "#16A34A", "#CA8A04", "#78350F"] },
+      { id: 10, row: 2, col: 2, name: "魁星爺", enName: "kuixing", alias: "大魁星君", desc: "赤足獨步鰲頭，右手執硃砂筆，左手握金斗，獨占鰲頭文運亨通。", colors: ["#FEE2E2", "#DC2626", "#0284C7", "#1E293B"] },
+      { id: 11, row: 2, col: 3, name: "虎爺將軍", enName: "huye", alias: "下壇將軍・黑虎大將軍", desc: "金元寶聚寶盆簇擁，萌態可掬咬錢招財，鎮宅避邪庇佑孩童。", colors: ["#FEF3C7", "#F59E0B", "#D97706", "#78350F"] }
+    ];
+
+    let currentSetId = 1;
+    let activeDeities = SET_1_DEITIES;
+    let loadedImageGlobal = null;
+    const croppedImages = {};
+
+    // 雙重防越界與像素精確鎖定參數
+    let sliceParams = {
+      mode: 'auto',
+      padding: 2,           // 邊框外留白 2px
+      whiteThresh: 242,     // 白色背景判定閥值
+      resScale: 2           // 2.0X Retina
+    };
+  </script>
+
+  <script>
+    function switchDeitySet(setId) {
+      currentSetId = setId;
+      const btn1 = document.getElementById('btn-set-1');
+      const btn2 = document.getElementById('btn-set-2');
+
+      if (setId === 1) {
+        activeDeities = SET_1_DEITIES;
+        btn1.className = "px-3 py-1.5 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
+        btn2.className = "px-3 py-1.5 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
+        document.getElementById('gallery-title').innerText = "常民 12 神明：觀音、土地公、媽祖、關公、哪吒、文昌、保生、福祿壽、玄天、七爺八爺、月老、註生娘娘";
+        loadImageSource("12_chinese_god1.jpg");
+      } else {
+        activeDeities = SET_2_DEITIES;
+        btn2.className = "px-3 py-1.5 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
+        btn1.className = "px-3 py-1.5 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
+        document.getElementById('gallery-title').innerText = "宮廟守護 12 神明：三官大帝、王爺、清水祖師、濟公、臨水夫人、大眾爺、城隍爺、開漳聖王、中壇元帥、五穀先帝、魁星爺、虎爺";
+        loadImageSource("12_chinese_god2.jpg");
+      }
+    }
+
+    function toggleAdjuster() {
+      const panel = document.getElementById('adjuster-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function resetDefaults() {
+      sliceParams.mode = 'auto';
+      sliceParams.padding = 2;
+      sliceParams.whiteThresh = 242;
+      sliceParams.resScale = 2;
+
+      document.getElementById('select-crop-mode').value = 'auto';
+      document.getElementById('slider-padding').value = 2;
+      document.getElementById('slider-white-thresh').value = 242;
+      document.getElementById('select-res-scale').value = "2";
+
+      document.getElementById('val-mode').innerText = "✨ 像素四向緊縮";
+      document.getElementById('val-padding').innerText = "+2 px";
+      document.getElementById('val-white-thresh').innerText = "242";
+      document.getElementById('val-res-scale').innerText = "2.0X (超清 1600px)";
+
+      if (loadedImageGlobal) {
+        sliceDeityImage(loadedImageGlobal);
+        showToast("已重設為最佳防越界參數！");
+      }
+    }
+
+    function onParamChange() {
+      const mode = document.getElementById('select-crop-mode').value;
+      const pad = parseInt(document.getElementById('slider-padding').value, 10);
+      const thresh = parseInt(document.getElementById('slider-white-thresh').value, 10);
+      const rScale = parseInt(document.getElementById('select-res-scale').value, 10);
+
+      sliceParams.mode = mode;
+      sliceParams.padding = pad;
+      sliceParams.whiteThresh = thresh;
+      sliceParams.resScale = rScale;
+
+      document.getElementById('val-mode').innerText = mode === 'auto' ? "✨ 像素四向緊縮" : "📐 等比幾何校準";
+      document.getElementById('val-padding').innerText = `+${pad} px`;
+      document.getElementById('val-white-thresh').innerText = `${thresh}`;
+      document.getElementById('val-res-scale').innerText = `${rScale}.0X (${rScale === 1 ? '標準' : (rScale === 2 ? '超清 1600px' : '4K 極致')})`;
+
+      if (loadedImageGlobal) {
+        sliceDeityImage(loadedImageGlobal);
+      }
+    }
+
+    // 智慧尋找白溝分界點（絕對保證各排、各欄互不越界）
+    function findValleyDividers(projection, totalLen, countExpected, searchRanges) {
+      const dividers = [];
+      for (let i = 0; i < searchRanges.length; i++) {
+        const [minRatio, maxRatio] = searchRanges[i];
+        const start = Math.floor(totalLen * minRatio);
+        const end = Math.floor(totalLen * maxRatio);
+        let minVal = Infinity;
+        let bestIdx = Math.floor((start + end) / 2);
+
+        for (let idx = start; idx <= end; idx++) {
+          if (projection[idx] < minVal) {
+            minVal = projection[idx];
+            bestIdx = idx;
+          }
+        }
+        dividers.push(bestIdx);
+      }
+      return dividers;
+    }
+
+    // 核心精確切圖引擎：雙重隔離與內縮緊縮盒
+    function sliceDeityImage(imgElement) {
+      const imgW = imgElement.naturalWidth || imgElement.width;
+      const imgH = imgElement.naturalHeight || imgElement.height;
+
+      const baseCanvas = document.createElement('canvas');
+      baseCanvas.width = imgW;
+      baseCanvas.height = imgH;
+      const baseCtx = baseCanvas.getContext('2d');
+      baseCtx.drawImage(imgElement, 0, 0, imgW, imgH);
+
+      const imgData = baseCtx.getImageData(0, 0, imgW, imgH);
+      const data = imgData.data;
+
+      const thresh = sliceParams.whiteThresh;
+      function isWhite(x, y) {
+        const idx = (y * imgW + x) * 4;
+        const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
+        return a < 40 || (r >= thresh && g >= thresh && b >= thresh);
+      }
+
+      // 1. 建立垂直行與水平列的非白像素密度分佈
+      const rowDensity = new Float32Array(imgH);
+      for (let y = 0; y < imgH; y++) {
+        let count = 0;
+        for (let x = 0; x < imgW; x += 2) {
+          if (!isWhite(x, y)) count++;
+        }
+        rowDensity[y] = count;
+      }
+
+      const colDensity = new Float32Array(imgW);
+      for (let x = 0; x < imgW; x++) {
+        let count = 0;
+        for (let y = 0; y < imgH; y += 2) {
+          if (!isWhite(x, y)) count++;
+        }
+        colDensity[x] = count;
+      }
+
+      // 2. 透過山谷搜尋精確切開 3 排的 2 條絕對水平隔離線，以及 4 欄的 3 條絕對垂直隔離線
+      const yDividers = findValleyDividers(rowDensity, imgH, 2, [
+        [0.29, 0.38], // 第 1 排與第 2 排之間的白溝
+        [0.62, 0.71]  // 第 2 排與第 3 排之間的白溝
+      ]);
+
+      const xDividers = findValleyDividers(colDensity, imgW, 3, [
+        [0.21, 0.28], // 第 1 欄與第 2 欄之間的白溝
+        [0.46, 0.54], // 第 2 欄與第 3 欄之間的白溝
+        [0.71, 0.79]  // 第 3 欄與第 4 欄之間的白溝
+      ]);
+
+      // 建立 3 排的絕對不越界上下區間
+      const rowBounds = [
+        { start: 0, end: yDividers[0] },
+        { start: yDividers[0], end: yDividers[1] },
+        { start: yDividers[1], end: imgH }
+      ];
+
+      // 建立 4 欄的絕對不越界左右區間
+      const colBounds = [
+        { start: 0, end: xDividers[0] },
+        { start: xDividers[0], end: xDividers[1] },
+        { start: xDividers[1], end: xDividers[2] },
+        { start: xDividers[2], end: imgW }
+      ];
+
+      const baseOutputW = 800;
+      const targetW = baseOutputW * sliceParams.resScale;
+      const pad = sliceParams.padding;
+
+      activeDeities.forEach(deity => {
+        const rBox = rowBounds[deity.row];
+        const cBox = colBounds[deity.col];
+
+        let minX = cBox.end, maxX = cBox.start;
+        let minY = rBox.end, maxY = rBox.start;
+
+        if (sliceParams.mode === 'auto') {
+          // 四向內縮掃描：在該卡片專屬的隔離區間內，尋找真正的卡牌外框頂點
+          // 頂部 (Top) 掃描
+          for (let y = rBox.start; y < rBox.end; y++) {
+            let hits = 0;
+            for (let x = cBox.start; x < cBox.end; x++) {
+              if (!isWhite(x, y)) hits++;
+            }
+            if (hits >= 8) { minY = y; break; }
+          }
+
+          // 底部 (Bottom) 向上掃描（因受限在 rBox.end，絕對不會跨進下一排！）
+          for (let y = rBox.end - 1; y >= rBox.start; y--) {
+            let hits = 0;
+            for (let x = cBox.start; x < cBox.end; x++) {
+              if (!isWhite(x, y)) hits++;
+            }
+            if (hits >= 8) { maxY = y; break; }
+          }
+
+          // 左邊 (Left) 掃描
+          for (let x = cBox.start; x < cBox.end; x++) {
+            let hits = 0;
+            for (let y = rBox.start; y < rBox.end; y++) {
+              if (!isWhite(x, y)) hits++;
+            }
+            if (hits >= 8) { minX = x; break; }
+          }
+
+          // 右邊 (Right) 掃描
+          for (let x = cBox.end - 1; x >= cBox.start; x--) {
+            let hits = 0;
+            for (let y = rBox.start; y < rBox.end; y++) {
+              if (!isWhite(x, y)) hits++;
+            }
+            if (hits >= 8) { maxX = x; break; }
+          }
+        }
+
+        // 容錯防禦（若掃描異常則退回比例邊界）
+        if (minX >= maxX || minY >= maxY) {
+          minX = cBox.start + 10;
+          maxX = cBox.end - 10;
+          minY = rBox.start + 10;
+          maxY = rBox.end - 10;
+        }
+
+        // 施加安全 Padding，但嚴格限制在 rBox 與 cBox 隔離帶內，絕不外溢
+        const sx = Math.max(cBox.start, minX - pad);
+        const sy = Math.max(rBox.start, minY - pad);
+        const sw = Math.min(cBox.end - sx, (maxX - minX) + pad * 2);
+        const sh = Math.min(rBox.end - sy, (maxY - minY) + pad * 2);
+
+        const targetH = Math.round(targetW * (sh / sw));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(imgElement, sx, sy, sw, sh, 0, 0, targetW, targetH);
+
+        croppedImages[deity.id] = canvas.toDataURL('image/png', 1.0);
+      });
+
+      renderGallery();
+      document.getElementById('loading-spinner').classList.add('hidden');
+      document.getElementById('deities-gallery').classList.remove('hidden');
+    }
+
+    function renderGallery() {
+      const container = document.getElementById('deities-gallery');
+      container.innerHTML = '';
+
+      activeDeities.forEach(item => {
+        const imgSrc = croppedImages[item.id] || '';
+        const card = document.createElement('div');
+        card.className = `card-frame bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 deity-card`;
+
+        card.innerHTML = `
+          <!-- 獨立卡片預覽區 -->
+          <div class="relative bg-stone-950 p-2 overflow-hidden cursor-pointer flex justify-center items-center aspect-[15/10]" onclick="openModal(${item.id})">
+            <img src="${imgSrc}" alt="${item.name}" class="w-full h-full object-contain rounded-xl transition duration-500 group-hover:scale-105 ultra-crisp" loading="lazy">
+            <span class="absolute top-3 left-3 bg-stone-950/85 backdrop-blur-md text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-md shadow">
+              #0${item.id + 1}
+            </span>
+            <div class="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+              <span class="bg-stone-900/90 text-amber-300 text-xs px-3 py-1.5 rounded-full border border-amber-500/50 font-medium shadow-lg">點擊放大檢視</span>
+            </div>
+          </div>
+
+          <!-- 卡片資訊與操作按鈕 -->
+          <div class="p-4 flex-1 flex flex-col justify-between border-t border-stone-800/80 bg-gradient-to-b from-stone-900 to-stone-950">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs text-amber-400 font-serif font-bold tracking-wide">${item.alias}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-800 border border-stone-700 text-stone-300">底部完整無截切</span>
+              </div>
+              <h3 class="text-lg font-bold font-serif text-white group-hover:text-amber-300 transition">${item.name}</h3>
+              <p class="text-xs text-stone-400 mt-1.5 line-clamp-2 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-stone-800/60">
+              <!-- 代表色調 -->
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] text-stone-500">代表色票</span>
+                <div class="flex items-center space-x-1.5">
+                  ${item.colors.map(c => `
+                    <span onclick="copyColor('${c}')" class="w-4 h-4 rounded-full border border-stone-700 cursor-pointer hover:scale-125 transition" style="background:${c}" title="點擊複製 ${c}"></span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 下載與複製按鈕 -->
+              <div class="flex items-center space-x-2">
+                <a href="${imgSrc}" download="set${currentSetId}_${String(item.id + 1).padStart(2, '0')}_${item.enName}.png" class="flex-1 py-2 px-3 bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-stone-950 border border-amber-500/40 rounded-xl text-xs font-bold transition text-center flex items-center justify-center space-x-1 cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  <span>下載獨立超清 PNG</span>
+                </a>
+                <button onclick="copyImgDataUrl(${item.id})" class="px-3 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-xl border border-stone-700 text-xs transition cursor-pointer" title="複製 Base64 代碼">
+                  代碼
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // 載入圖片邏輯 (安全處理本機 DataURL 與外部 URL)
+    function loadImageSource(src) {
+      document.getElementById('loading-spinner').classList.remove('hidden');
+      document.getElementById('deities-gallery').classList.add('hidden');
+
+      const img = new Image();
+      // 僅在外部 HTTP(S) 請求時添加 crossOrigin，避免 data: 或 blob: 產生安全例外
+      if (src.startsWith('http://') || src.startsWith('https://')) {
+        img.crossOrigin = "anonymous";
+      }
+      
+      img.onload = () => {
+        loadedImageGlobal = img;
+        sliceDeityImage(img);
+        showToast("已成功載入！中間排與底部完整收錄，畫質已升級為超高解析度！");
+      };
+
+      img.onerror = () => {
+        document.getElementById('loading-spinner').innerHTML = `
+          <div class="bg-stone-900 border border-amber-500/50 p-8 rounded-2xl max-w-lg mx-auto text-center space-y-4 shadow-2xl">
+            <div class="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-2xl mx-auto flex items-center justify-center text-3xl text-amber-400">
+              🖼️
+            </div>
+            <div>
+              <h4 class="text-amber-300 font-bold text-lg font-serif">請上傳您的 12 尊神明插畫原圖</h4>
+              <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">
+                支援 <strong class="text-stone-200">點擊上傳</strong>、<strong class="text-stone-200">直接拖曳圖片到網頁</strong>，或在鍵盤按下 <kbd class="px-1.5 py-0.5 bg-stone-800 text-amber-300 rounded border border-stone-700 font-mono text-[11px]">Ctrl+V</kbd> 貼上！
+              </p>
+            </div>
+            <div class="pt-2 flex justify-center gap-3">
+              <button onclick="triggerFileInput()" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-black text-xs rounded-xl shadow-lg cursor-pointer transform active:scale-95 transition">
+                📂 立即選取圖片檔案
+              </button>
+            </div>
+          </div>
+        `;
+      };
+      img.src = src;
+    }
+
+    function triggerFileInput() {
+      const fileInput = document.getElementById('file-input');
+      fileInput.click();
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        processUploadedImage(file);
+      }
+      // 重設 value 確保同一檔案可重複被選取觸發
+      e.target.value = '';
+    }
+
+    function processUploadedImage(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast("請上傳 JPG、PNG 或 WebP 等圖片格式檔案！");
+        return;
+      }
+      document.getElementById('loading-spinner').classList.remove('hidden');
+      document.getElementById('deities-gallery').classList.add('hidden');
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        loadImageSource(evt.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 全域鍵盤貼上監聽 (Ctrl+V)
+    window.addEventListener('paste', (e) => {
+      const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.indexOf('image') !== -1) {
+          const blob = item.getAsFile();
+          if (blob) {
+            processUploadedImage(blob);
+            showToast("已從剪貼簿載入圖片並完成無損切圖！");
+            break;
+          }
+        }
+      }
+    });
+
+    // 全域拖曳上傳支援 (Drag & Drop)
+    window.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const files = e.dataTransfer?.files;
+      if (files && files.length > 0) {
+        processUploadedImage(files[0]);
+        showToast("已接收拖曳圖片，正在進行智慧邊界校準切圖！");
+      }
+    });
+
+    // 大圖檢視 Modal
+    let currentModalId = 0;
+    function openModal(id) {
+      currentModalId = id;
+      const item = activeDeities[id];
+      const imgSrc = croppedImages[id];
+
+      document.getElementById('modal-title').innerText = `${item.name}（${item.alias}）`;
+      document.getElementById('modal-desc').innerText = item.desc;
+      
+      const modalImg = document.getElementById('modal-img');
+      modalImg.src = imgSrc;
+
+      const dl = document.getElementById('modal-download');
+      dl.href = imgSrc;
+      const num = String(item.id + 1).padStart(2, '0');
+      dl.download = `set${currentSetId}_${num}_${item.enName}.png`;
+
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('preview-modal').classList.add('hidden');
+    }
+
+    // 複製圖片 Data URL
+    function copyImgDataUrl(id) {
+      const dataUrl = croppedImages[id];
+      if (!dataUrl) return;
+      const dummy = document.createElement('textarea');
+      dummy.value = dataUrl;
+      document.body.appendChild(dummy);
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast("已複製該張神明獨立卡牌的 Base64 圖片編碼！");
+    }
+
+    function copyImgData() {
+      copyImgDataUrl(currentModalId);
+    }
+
+    function copyColor(hex) {
+      const dummy = document.createElement('textarea');
+      dummy.value = hex;
+      document.body.appendChild(dummy);
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast(`已複製色票代碼：${hex}`);
+    }
+
+    // 一鍵打包下載全部 12 張超清圖 (ZIP)
+    async function downloadAllAsZip() {
+      const btnText = document.getElementById('zip-btn-text');
+      const originalText = btnText.innerText;
+
+      if (Object.keys(croppedImages).length === 0) {
+        showToast("尚未完成切圖，請稍候或重新上傳原圖！");
+        return;
+      }
+
+      try {
+        btnText.innerText = "⏳ 正在打包超清圖庫中...";
+        showToast("正在建立超高解析度 ZIP 壓縮包，請稍候...");
+
+        const zip = new JSZip();
+        const folderName = currentSetId === 1 ? "set1_folk_deities" : "set2_temple_deities";
+        const folder = zip.folder(folderName);
+
+        activeDeities.forEach(item => {
+          const dataUrl = croppedImages[item.id];
+          if (dataUrl) {
+            const base64Data = dataUrl.split(',')[1];
+            const num = String(item.id + 1).padStart(2, '0');
+            const fileName = `set${currentSetId}_${num}_${item.enName}.png`;
+            folder.file(fileName, base64Data, { base64: true });
+          }
+        });
+
+        const content = await zip.generateAsync({
+          type: "blob",
+          compression: "DEFLATE",
+          compressionOptions: { level: 6 }
+        });
+
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(content);
+        a.download = `${folderName}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+
+        btnText.innerText = originalText;
+        showToast("🎉 已成功一鍵打包下載 12 張超清獨立圖庫！");
+      } catch (err) {
+        console.error(err);
+        btnText.innerText = originalText;
+        showToast("打包失敗，請使用個別下載按鈕");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgBox = document.getElementById('toast-message');
+      msgBox.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // 初始化執行：載入第 1 套神明原圖
+    window.onload = function() {
+      switchDeitySet(1);
+    };
+  </script>
+</body>
+</html>

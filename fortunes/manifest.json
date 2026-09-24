@@ -1,0 +1,281 @@
+{
+  "system_title": "十二大世界經典文明神諭系統 (Twelve Civilizations Sacred Oracle)",
+  "system_version": "2.0.0",
+  "created_at": "2026-09-24",
+  "total_languages": 12,
+  "poems_per_language": 120,
+  "total_poems": 1440,
+  "equal_probability_per_rank": "16.67% (20/120)",
+  "fortune_ranks": [
+    "上上(最好)",
+    "中上",
+    "上",
+    "下",
+    "中下",
+    "下下(最差)"
+  ],
+  "domains": [
+    "career",
+    "love",
+    "study",
+    "wealth",
+    "health",
+    "family",
+    "decision"
+  ],
+  "sub_scenarios_count": 30,
+  "languages": [
+    {
+      "id": "chinese",
+      "name_zh": "東方華夏·靈籤與古聖詩詞",
+      "name_en": "Chinese Sacred Temple & Classical Poetry Oracle",
+      "name_native": "中華傳統靈籤與古典詩詞",
+      "icon": "⛩️",
+      "flag": "🇹🇼",
+      "language": "Traditional Chinese",
+      "script": "繁體漢字",
+      "description": "觀音靈籤、媽祖百首古籤、易經六十四卦哲思與唐宋傳世詩詞名篇",
+      "file": "oracle_chinese_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "english",
+      "name_zh": "英美經典·莎翁與傳世詩篇",
+      "name_en": "English Classical Literature & Poetry Oracle",
+      "name_native": "English Classical Poetry & Literature",
+      "icon": "🏛️",
+      "flag": "🇬🇧",
+      "language": "English",
+      "script": "Latin Alphabet",
+      "description": "莎士比亞、雪萊、濟慈、狄更生、佛洛斯特、惠特曼、愛默生與拜倫經典名作",
+      "file": "oracle_english_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "japanese",
+      "name_zh": "東瀛和風·和歌俳句與文豪",
+      "name_en": "Japanese Haiku, Waka & Masterpieces Oracle",
+      "name_native": "日本の和歌・俳句と文豪の神託",
+      "icon": "🌸",
+      "flag": "🇯🇵",
+      "language": "Japanese",
+      "script": "日本語 (漢字・仮名)",
+      "description": "松尾芭蕉、與謝蕪村、小林一茶、源氏物語、枕草子、夏目漱石、太宰治、川端康成",
+      "file": "oracle_japanese_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "french",
+      "name_zh": "法蘭西·象徵派與文豪名著",
+      "name_en": "French Classical & Symbolist Literature Oracle",
+      "name_native": "Oracle de la Littérature Classique Française",
+      "icon": "🍷",
+      "flag": "🇫🇷",
+      "language": "French",
+      "script": "Français",
+      "description": "波德萊爾《惡之華》、韓波、魏爾倫、雨果《悲慘世界》、卡繆、聖修伯里《小王子》",
+      "file": "oracle_french_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "german",
+      "name_zh": "德意志·哲理詩歌與浪漫派",
+      "name_en": "German Philosophical & Romantic Literature Oracle",
+      "name_native": "Orakel der Deutschen Klassischen Literatur",
+      "icon": "🌲",
+      "flag": "🇩🇪",
+      "language": "German",
+      "script": "Deutsch",
+      "description": "歌德《浮士德》、席勒、尼采《查拉圖斯特拉》、里爾克《秋日》、赫曼·赫塞、卡夫卡",
+      "file": "oracle_german_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "spanish",
+      "name_zh": "西班牙與拉美·魔幻寫實詩篇",
+      "name_en": "Spanish & Latin American Literature Oracle",
+      "name_native": "Oráculo de la Literatura Española e Hispanoamericana",
+      "icon": "🎸",
+      "flag": "🇪🇸",
+      "language": "Spanish",
+      "script": "Español",
+      "description": "聶魯達《二十首情詩》、波赫士《阿萊夫》、馬奎斯《百年孤寂》、賈西亞·羅卡、塞萬提斯",
+      "file": "oracle_spanish_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "italian",
+      "name_zh": "義大利·文藝復興與抒情詩",
+      "name_en": "Italian Renaissance & Classical Literature Oracle",
+      "name_native": "Oracolo della Letteratura Classica Italiana",
+      "icon": "🇮🇹",
+      "flag": "🇮🇹",
+      "language": "Italian",
+      "script": "Italiano",
+      "description": "但丁《神曲》、佩脫拉克《歌集》、薄伽丘《十日談》、卡爾維諾《看不見的城市》、艾可",
+      "file": "oracle_italian_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "russian",
+      "name_zh": "俄羅斯·黃金與白銀時代文學",
+      "name_en": "Russian Classical & Silver Age Literature Oracle",
+      "name_native": "Оракул Русской Классической Литературы",
+      "icon": "❄️",
+      "flag": "🇷🇺",
+      "language": "Russian",
+      "script": "Русский (Кириллица)",
+      "description": "普希金、萊蒙托夫、托爾斯泰《戰爭與和平》、杜斯妥也夫斯基《罪與罰》、契訶夫、阿赫瑪托娃",
+      "file": "oracle_russian_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "persian",
+      "name_zh": "波斯·蘇菲靈修與詩聖神諭",
+      "name_en": "Persian Sufi Mystical & Classical Poetry Oracle",
+      "name_native": "فال و حکمت ادبیات کلاسیک فارسی",
+      "icon": "🌙",
+      "flag": "🇮🇷",
+      "language": "Persian",
+      "script": "فارسی",
+      "description": "賈拉勒丁·魯米《瑪斯納維》、哈菲茲占卜詩集、歐瑪爾·海亞姆《魯拜集》、薩迪《薔薇園》",
+      "file": "oracle_persian_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "arabic",
+      "name_zh": "阿拉伯·大漠懸詩與先知智慧",
+      "name_en": "Arabic Classical Wisdom & Poetry Oracle",
+      "name_native": "حكمة وأشعار الأدب العربي الكلاسيكي",
+      "icon": "🕌",
+      "flag": "🇦🇪",
+      "language": "Arabic",
+      "script": "العربية",
+      "description": "大漠黃金懸詩、詩皇穆泰奈比、哈利勒·紀伯倫《先知》、伊本·阿拉比、《一千零一夜》",
+      "file": "oracle_arabic_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "sanskrit",
+      "name_zh": "印度梵文·吠陀奧義與泰戈爾",
+      "name_en": "Indian Sanskrit Vedic & Tagore Wisdom Oracle",
+      "name_native": "संस्कृतवैदिकसाहित्यं रवीन्द्रदर्शनम्",
+      "icon": "🪷",
+      "flag": "🇮🇳",
+      "language": "Sanskrit / Bengali",
+      "script": "संस्कृतम् (Devanagari)",
+      "description": "廣博仙人《薄伽梵歌》、奧義書、梨俱吠陀、迦梨陀娑《雲使》、泰戈爾《漂鳥集》《吉檀迦利》",
+      "file": "oracle_sanskrit_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    },
+    {
+      "id": "grecolatin",
+      "name_zh": "古希臘羅馬·史詩與斯多葛哲學",
+      "name_en": "Classical Greco-Roman Epics & Stoicism Oracle",
+      "name_native": "Oraculum Antiquae Graeciae et Romae",
+      "icon": "🏛️",
+      "flag": "🇬🇷",
+      "language": "Ancient Greek / Latin",
+      "script": "Ελληνικά / Latina",
+      "description": "荷馬《伊利亞德》《奧德賽》、馬可·奧理略《沉思錄》、維吉爾《埃涅阿斯紀》、賀拉斯、塞內卡",
+      "file": "oracle_grecolatin_120.json",
+      "total_poems": 120,
+      "rank_distribution": {
+        "上上(最好)": 20,
+        "中上": 20,
+        "上": 20,
+        "下": 20,
+        "中下": 20,
+        "下下(最差)": 20
+      }
+    }
+  ]
+}

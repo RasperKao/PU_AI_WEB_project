@@ -1,0 +1,10 @@
+# 1. 虛擬環境（絕對不要上傳）
+.venv/
+venv/
+env/
+ENV/
+
+# 2. Python 快取與編譯暫存檔
+__pycache__/
+*.py[cod]
+*$py.class
