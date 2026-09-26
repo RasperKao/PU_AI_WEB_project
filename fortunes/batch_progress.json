@@ -1,11 +1,11 @@
 {
   "meta": {
-    "last_updated": "2026-09-26 23:43:28",
-    "last_status": "QUOTA_EXCEEDED",
+    "last_updated": "2026-09-27 02:53:31",
+    "last_status": "ALL_TASKS_FINISHED",
     "total_files": 17,
-    "completed_files": 14,
+    "completed_files": 17,
     "total_oracles": 2040,
-    "completed_oracles": 1789,
+    "completed_oracles": 2040,
     "stopped_at": {
       "file": "oracle_russian_120.json",
       "index": 110,
@@ -132,27 +132,27 @@
       "failed_indices": []
     },
     "oracle_russian_120.json": {
-      "status": "PARTIAL",
+      "status": "COMPLETED",
       "total": 120,
-      "completed_count": 109,
-      "completed_range": "1-109",
-      "pending_range": "110-120",
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
       "failed_indices": []
     },
     "oracle_sanskrit_120.json": {
-      "status": "PENDING",
+      "status": "COMPLETED",
       "total": 120,
-      "completed_count": 0,
-      "completed_range": "",
-      "pending_range": "1-120",
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
       "failed_indices": []
     },
     "oracle_spanish_120.json": {
-      "status": "PENDING",
+      "status": "COMPLETED",
       "total": 120,
-      "completed_count": 0,
-      "completed_range": "",
-      "pending_range": "1-120",
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
       "failed_indices": []
     }
   }

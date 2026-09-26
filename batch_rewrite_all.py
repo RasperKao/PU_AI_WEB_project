@@ -10,8 +10,8 @@ import google.generativeai as genai
 # ==============================================================================
 
 # 1. API 金鑰與模型選擇
-API_KEY = "AQ.Ab8RN6LCVGB5sYXfOJs2pnLM_31WFdblA8cnRxhhV6WPywOCew"
-# API_KEY = "AQ.Ab8RN6J9VSJRyZxW7132D24z7VZid3X0fXWfur_Q6v5Xn5x06A"
+# API_KEY = "AQ.Ab8RN6LCVGB5sYXfOJs2pnLM_31WFdblA8cnRxhhV6WPywOCew"
+API_KEY = "AQ.Ab8RN6J9VSJRyZxW7132D24z7VZid3X0fXWfur_Q6v5Xn5x06A"
 genai.configure(api_key=API_KEY)
 
 # 備選可用模型清單 (只要將引號內名稱替換即可)：
@@ -28,7 +28,7 @@ genai.configure(api_key=API_KEY)
 # 【開源高品質 Gemma 系列 - 哲學文學理解力強】：
 # - 'gemma-4-31b-it'
 # - 'gemma-4-26b-a4b-it'
-MODEL_NAME = 'gemini-3.1-flash-lite-preview'
+MODEL_NAME = 'gemini-3.5-flash-lite'
 model = genai.GenerativeModel(MODEL_NAME)
 
 # 2. 自動存檔與斷點接續設定
