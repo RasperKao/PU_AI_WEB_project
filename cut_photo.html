@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>台灣神明・超清無損卡牌自動裁切與圖庫展間</title>
+  <title>全球神話與卡牌・超清自動切圖與多文化展間</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- JSZip 用於一鍵秒打包壓縮檔 -->
+  <!-- JSZip 用於一鍵打包壓縮檔 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script>
     tailwind.config = {
@@ -64,98 +64,154 @@
 <body class="text-stone-200 antialiased min-h-screen pb-24 font-sans select-none">
 
   <!-- 頂部功能導覽列 -->
-  <header class="border-b border-stone-800/90 bg-stone-950/90 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
-      <div class="flex items-center space-x-3.5">
+  <header class="border-b border-stone-800/90 bg-stone-950/95 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-600 to-amber-900 flex items-center justify-center shadow-lg shadow-amber-950/60 text-stone-950 font-black text-xl font-serif">
           神
         </div>
         <div>
-          <h1 class="text-lg md:text-xl font-black font-serif tracking-wider gold-foil">台灣神明・自動邊界無切損獨立圖庫展間</h1>
-          <p class="text-[11px] text-stone-400">已啟用「防截切智慧補償」與「2X Retina 視網膜超清抗模糊」輸出</p>
+          <h1 class="text-base md:text-lg font-black font-serif tracking-wider gold-foil">全球神話與卡牌・超清自動切圖與多文化展間</h1>
+          <p class="text-[11px] text-stone-400">支援 4×4、3×4 自選網格 • 匯入檔名自動命名 • 2X 視網膜超清無損切圖</p>
         </div>
       </div>
 
-      <!-- 切換神明圖輯 + 功能按鈕 -->
-      <div class="flex items-center flex-wrap gap-2">
-        <!-- 快速切換圖庫（第一套 / 第二套） -->
-        <div class="bg-stone-900 border border-stone-700 rounded-xl p-0.5 flex text-xs">
-          <button id="btn-set-1" onclick="switchDeitySet(1)" class="px-3 py-1.5 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer">
-            第 1 套 (常民 12 神)
+      <!-- 功能操作列 -->
+      <div class="flex items-center flex-wrap gap-2 w-full lg:w-auto justify-end">
+        <!-- 文化選擇下拉 -->
+        <select id="select-culture" onchange="onCultureChange()" class="bg-stone-900 border border-amber-500/50 text-amber-300 rounded-xl px-2.5 py-1.5 text-xs font-serif cursor-pointer outline-none focus:ring-1 focus:ring-amber-400">
+          <option value="chinese" selected>🇹🇼 中華與台灣神明 (全新重做 24 神)</option>
+          <option value="chinese_1">🇹🇼 台灣神明 (舊版常民 12 神)</option>
+          <option value="chinese_2">🇹🇼 台灣神明 (舊版宮廟 12 神)</option>
+          <option value="egyptian">🇪🇬 古埃及神話 (24神)</option>
+          <option value="greek">🇬🇷 希臘神話 (24神)</option>
+          <option value="japanese">🇯🇵 日本神道 (24神)</option>
+          <option value="norse_german">🌲 北歐日耳曼 (24神)</option>
+          <option value="indigenous_taiwan">🏹 台灣原住民 (24神)</option>
+          <option value="arabic">🌙 阿拉伯神聖象徵 (24神)</option>
+          <option value="sanskrit">🕉️ 印度吠陀梵文 (24神)</option>
+          <option value="english">🗡️ 英國阿瓦隆神話 (24神)</option>
+          <option value="french">⚜️ 法國高盧萬神殿 (24神)</option>
+          <option value="italian">🏛️ 義大利古羅馬神話 (24神)</option>
+          <option value="spanish">☀️ 西班牙伊比利神話 (24神)</option>
+          <option value="inca_quechua">🏔️ 印加安地斯山靈 (24神)</option>
+          <option value="mesoamerica">🐍 馬雅阿茲特克 (24神)</option>
+          <option value="persian">🔥 波斯瑣羅亞斯德 (24神)</option>
+          <option value="russian">🦅 斯拉夫自然神話 (24神)</option>
+          <option value="africa">🥁 西非約魯巴萬神 (24神)</option>
+        </select>
+
+        <!-- 第 1 套 / 第 2 套切換按鈕 (每套 12 張) -->
+        <div id="set-tabs" class="bg-stone-900 border border-stone-700 rounded-xl p-0.5 flex text-xs">
+          <button id="btn-set-1" onclick="switchDeitySet(1)" class="px-2.5 py-1 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer">
+            第 1 套 (1-12)
           </button>
-          <button id="btn-set-2" onclick="switchDeitySet(2)" class="px-3 py-1.5 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer">
-            第 2 套 (宮廟 12 神)
+          <button id="btn-set-2" onclick="switchDeitySet(2)" class="px-2.5 py-1 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer">
+            第 2 套 (13-24)
           </button>
         </div>
 
-        <button onclick="toggleAdjuster()" class="px-3 py-2 bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs rounded-xl border border-amber-500/40 transition flex items-center space-x-1 cursor-pointer">
-          <span>📐 裁切與解析度校正</span>
-        </button>
-        
-        <button id="btn-zip-download" onclick="downloadAllAsZip()" class="px-4 py-2 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:from-amber-400 hover:to-amber-300 text-stone-950 font-black rounded-xl text-xs shadow-lg shadow-amber-950/50 transition flex items-center space-x-1.5 cursor-pointer transform active:scale-95">
-          <svg class="w-4 h-4 text-stone-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4M9 10h6"></path></svg>
-          <span id="zip-btn-text">⚡ 一鍵打包超清 ZIP</span>
+        <!-- 網格模式選擇 (3x4 vs 4x4) -->
+        <select id="select-grid" onchange="onGridChange()" class="bg-stone-900 border border-stone-700 text-stone-200 rounded-xl px-2.5 py-1.5 text-xs cursor-pointer outline-none hover:border-amber-400">
+          <option value="3x4" selected>📐 3 排 × 4 欄 (12格 標準)</option>
+          <option value="4x4">📐 4 排 × 4 欄 (16格 網格)</option>
+          <option value="4x3">📐 4 排 × 3 欄 (12格 直式)</option>
+          <option value="4x6">📐 4 排 × 6 欄 (24格 全圖)</option>
+          <option value="2x3">📐 2 排 × 3 欄 (6格 簡約)</option>
+        </select>
+
+        <!-- 命名模式選擇 -->
+        <select id="select-naming-mode" onchange="onNamingModeChange()" class="bg-stone-900 border border-amber-500/60 text-amber-300 font-bold rounded-xl px-2.5 py-1.5 text-xs cursor-pointer outline-none hover:border-amber-400">
+          <option value="manifest" selected>📖 依神明規範檔名 (set1_01_anubis.png，推薦)</option>
+          <option value="bilingual">🏷️ 中英雙語神名 (set1_01_阿努比斯_anubis.png)</option>
+          <option value="file_deity">📂 匯入檔名+神名 (egyptian_01_anubis.png)</option>
+          <option value="auto_file">🔢 僅依檔名純數字 (egyptian_set1_01.png)</option>
+          <option value="custom">✏️ 自訂自填前綴</option>
+        </select>
+
+        <button onclick="toggleAdjuster()" class="px-2.5 py-1.5 bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs rounded-xl border border-amber-500/40 transition flex items-center space-x-1 cursor-pointer">
+          <span>⚙️ 調整參數</span>
         </button>
 
-        <button onclick="triggerFileInput()" class="px-3 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs rounded-xl border border-stone-700 transition cursor-pointer">
-          自訂上傳
+        <button id="btn-direct-download" onclick="downloadAllDirectPng()" class="px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-400 text-stone-950 font-black rounded-xl text-xs shadow-lg shadow-teal-950/50 transition flex items-center space-x-1.5 cursor-pointer transform active:scale-95">
+          <svg class="w-4 h-4 text-stone-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4M9 10h6"></path></svg>
+          <span id="direct-btn-text">📥 一鍵下載全數 PNG (免解壓)</span>
+        </button>
+
+        <button id="btn-zip-download" onclick="downloadAllAsZip()" class="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-amber-400 font-bold rounded-xl text-xs border border-amber-500/40 transition flex items-center space-x-1 cursor-pointer transform active:scale-95">
+          <span id="zip-btn-text">📦 打包 ZIP</span>
+        </button>
+
+        <button onclick="triggerFileInput()" class="px-3 py-1.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs rounded-xl border border-stone-600 transition cursor-pointer">
+          📂 上傳圖片
         </button>
         <input type="file" id="file-input" class="hidden" accept="image/*" onchange="handleFileSelect(event)">
       </div>
     </div>
   </header>
 
-  <!-- 即時微調校準面板（解決任何裁切過多或過少問題） -->
-  <section id="adjuster-panel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-1 hidden">
-    <div class="bg-stone-900/95 border border-amber-500/40 rounded-2xl p-5 shadow-2xl backdrop-blur-md">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 border-b border-stone-800 gap-2">
+  <!-- 檔名前綴自訂欄 (當切換至自訂時顯現) -->
+  <section id="custom-prefix-bar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2.5 pb-0 hidden">
+    <div class="bg-stone-900 border border-amber-500/40 rounded-xl p-2.5 flex items-center justify-between gap-3 text-xs">
+      <div class="flex items-center space-x-2 flex-1">
+        <span class="text-amber-400 font-bold">自訂檔名前綴：</span>
+        <input type="text" id="input-custom-prefix" value="my_cards" oninput="onCustomPrefixInput()" class="bg-stone-950 border border-stone-700 rounded-lg px-2.5 py-1 text-white font-mono text-xs flex-1 outline-none focus:border-amber-400">
+        <span class="text-stone-400 text-[11px]">輸出範例：<span id="prefix-preview" class="text-emerald-400 font-mono">my_cards_01.png</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 即時微調校準面板 -->
+  <section id="adjuster-panel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-1 hidden">
+    <div class="bg-stone-900/95 border border-amber-500/40 rounded-2xl p-4 shadow-2xl backdrop-blur-md">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-2 border-b border-stone-800 gap-2">
         <div class="flex items-center space-x-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-          <h3 class="text-sm font-bold text-amber-300 font-serif">幾何裁切與邊界校準器（已啟用智慧邊界尋標與全行補償）</h3>
+          <h3 class="text-sm font-bold text-amber-300 font-serif">幾何裁切與邊界校準器（動態自適應網格 + 全向防切損）</h3>
         </div>
         <div class="flex items-center space-x-2">
-          <button onclick="resetDefaults()" class="text-[11px] px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded border border-stone-700 cursor-pointer">重設為最佳預設</button>
-          <button onclick="toggleAdjuster()" class="text-stone-400 hover:text-white text-xs px-2 py-0.5 cursor-pointer">✕ 收起</button>
+          <button onclick="resetDefaults()" class="text-[11px] px-2.5 py-1 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded border border-stone-700 cursor-pointer">重設預設</button>
+          <button onclick="toggleAdjuster()" class="text-stone-400 hover:text-white text-xs px-2 py-0.5 cursor-pointer">✕ 關閉</button>
         </div>
       </div>
 
       <!-- 控制滑桿網格 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-4 text-xs">
-        <!-- 演算法模式切換 -->
-        <div class="space-y-1 bg-stone-950/60 p-3 rounded-xl border border-stone-800">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-3 text-xs">
+        <!-- 邊界定位模式 -->
+        <div class="space-y-1 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
           <div class="flex justify-between text-stone-300 font-medium">
             <span>邊界定位模式</span>
             <span id="val-mode" class="font-mono text-emerald-400 font-bold">✨ 像素四向緊縮</span>
           </div>
           <select id="select-crop-mode" onchange="onParamChange()" class="w-full bg-stone-900 border border-stone-700 text-stone-200 rounded p-1 text-xs cursor-pointer focus:border-amber-400 outline-none">
             <option value="auto" selected>✨ 雙重防越界・像素四向自動緊縮</option>
-            <option value="manual">📐 等比幾何校準</option>
+            <option value="manual">📐 等比幾何均分</option>
           </select>
-          <p class="text-[10px] text-stone-500">自動掃描白色間隔帶，絕不切進下一排卡片</p>
+          <p class="text-[10px] text-stone-500">自動掃描白色留白通道，確保四邊完整</p>
         </div>
 
         <!-- 邊框安全留白 Padding -->
-        <div class="space-y-1 bg-amber-950/25 p-3 rounded-xl border border-amber-600/40">
+        <div class="space-y-1 bg-amber-950/25 p-2.5 rounded-xl border border-amber-600/40">
           <div class="flex justify-between text-amber-200 font-medium">
             <span>邊框安全留白 (Padding)</span>
             <span id="val-padding" class="font-mono text-amber-400">+2 px</span>
           </div>
-          <input id="slider-padding" type="range" min="0" max="6" step="1" value="2" oninput="onParamChange()" class="w-full accent-amber-400 cursor-pointer">
-          <p class="text-[10px] text-amber-400/80">在卡片彩色邊框外保留微量呼吸邊距，不露雜線</p>
+          <input id="slider-padding" type="range" min="0" max="8" step="1" value="2" oninput="onParamChange()" class="w-full accent-amber-400 cursor-pointer">
+          <p class="text-[10px] text-amber-400/80">在卡片外框外保留呼吸邊距</p>
         </div>
 
         <!-- 白色底色感應靈敏度 -->
-        <div class="space-y-1 bg-stone-950/60 p-3 rounded-xl border border-stone-800">
+        <div class="space-y-1 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
           <div class="flex justify-between text-stone-300 font-medium">
-            <span>白色背景感應靈敏度</span>
+            <span>白色背景感應閾值</span>
             <span id="val-white-thresh" class="font-mono text-amber-400">242</span>
           </div>
-          <input id="slider-white-thresh" type="range" min="220" max="252" step="1" value="242" oninput="onParamChange()" class="w-full accent-amber-500 cursor-pointer">
-          <p class="text-[10px] text-stone-500">判斷卡牌邊界與白色背景的分水嶺閥值</p>
+          <input id="slider-white-thresh" type="range" min="200" max="253" step="1" value="242" oninput="onParamChange()" class="w-full accent-amber-500 cursor-pointer">
+          <p class="text-[10px] text-stone-500">判斷卡牌邊界與白色背景分界點</p>
         </div>
 
         <!-- 輸出解析度與抗模糊 -->
-        <div class="space-y-1 bg-stone-950/60 p-3 rounded-xl border border-stone-800">
+        <div class="space-y-1 bg-stone-950/60 p-2.5 rounded-xl border border-stone-800">
           <div class="flex justify-between text-stone-300 font-medium">
             <span>輸出銳利度取樣</span>
             <span id="val-res-scale" class="font-mono text-amber-400">2.0X (超清 1600px)</span>
@@ -165,65 +221,63 @@
             <option value="2" selected>2.0X Retina 雙倍超清 (約 1600px，推薦)</option>
             <option value="3">3.0X 4K 極致抗鋸齒 (約 2400px)</option>
           </select>
-          <p class="text-[10px] text-emerald-400/80">雙倍 Retina 採樣，輸出線條邊緣無毛刺</p>
+          <p class="text-[10px] text-emerald-400/80">Retina 高清採樣，保證字跡與線條清晰</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 狀態提示與快捷貼上提示 -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2">
-    <div class="bg-gradient-to-r from-stone-900 via-stone-900/95 to-amber-950/30 border border-stone-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2">
+    <div class="bg-gradient-to-r from-stone-900 via-stone-900/95 to-amber-950/30 border border-stone-800 rounded-2xl p-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
       <div class="space-y-1">
         <div class="inline-flex items-center space-x-2 text-xs text-amber-400 bg-amber-950/60 border border-amber-800/60 px-2.5 py-0.5 rounded-full">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="status-tag">全套 12 尊獨立無損神明卡牌</span>
+          <span id="status-tag">當前網格：3 排 × 4 欄 (共 12 張)</span>
           <span>•</span>
-          <span>底部完整不被切到</span>
-          <span>•</span>
-          <span>雙倍銳利抗模糊</span>
+          <span id="naming-tag">命名依據：匯入檔名自動編號</span>
         </div>
-        <h2 id="gallery-title" class="text-base md:text-lg font-bold font-serif text-white">點擊任一卡牌即可大圖放大檢視、單獨下載超清 PNG 或複製 Base64</h2>
+        <h2 id="gallery-title" class="text-sm md:text-base font-bold font-serif text-white">點擊任一卡牌即可大圖放大檢視、單獨下載超清 PNG 或複製 Base64</h2>
       </div>
 
       <div class="flex items-center space-x-2 text-xs text-stone-400">
         <div class="bg-stone-950/80 border border-stone-800 px-3 py-1.5 rounded-xl flex items-center space-x-2">
-          <span>支援鍵盤直接貼上：</span>
+          <span>支援截圖直接貼上：</span>
           <kbd class="px-1.5 py-0.5 bg-stone-800 text-amber-300 rounded border border-stone-700 font-mono text-[11px]">Ctrl+V</kbd>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 12 尊獨立神明展示網格 -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+  <!-- 獨立卡片展示網格 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
     <div id="loading-spinner" class="py-20 text-center flex flex-col items-center justify-center space-y-3">
       <div class="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
-      <p class="text-xs text-amber-300 font-serif">正在套用抗鋸齒邊界補償算法，分割 12 尊獨立卡牌中...</p>
+      <p class="text-xs text-amber-300 font-serif">正在套用高精細邊界校準算法，切分卡牌中...</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 hidden" id="deities-gallery">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 hidden" id="deities-gallery">
       <!-- 由 JavaScript 動態繪製與裝載獨立無損卡片 -->
     </div>
   </main>
 
   <!-- 單張放大檢視 Modal -->
   <div id="preview-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4" onclick="closeModal()">
-    <div class="max-w-2xl w-full bg-stone-900 border border-stone-700 rounded-2xl p-6 overflow-hidden relative shadow-2xl" onclick="event.stopPropagation()">
+    <div class="max-w-2xl w-full bg-stone-900 border border-stone-700 rounded-2xl p-5 overflow-hidden relative shadow-2xl" onclick="event.stopPropagation()">
       <button onclick="closeModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center cursor-pointer">✕</button>
       <div class="text-center">
-        <div class="inline-block px-3 py-1 bg-amber-500/20 border border-amber-500/40 rounded-full text-amber-300 text-xs font-semibold mb-2" id="modal-tag">護佑平安</div>
-        <h3 id="modal-title" class="text-2xl font-serif font-bold text-amber-400 mb-1">神明名稱</h3>
-        <p id="modal-desc" class="text-xs text-stone-400 mb-4 px-4 leading-relaxed"></p>
+        <div class="inline-block px-3 py-1 bg-amber-500/20 border border-amber-500/40 rounded-full text-amber-300 text-xs font-semibold mb-2" id="modal-tag">卡牌資訊</div>
+        <h3 id="modal-title" class="text-xl font-serif font-bold text-amber-400 mb-1">神明名稱</h3>
+        <p id="modal-desc" class="text-xs text-stone-400 mb-3 px-4 leading-relaxed"></p>
         
-        <!-- 大圖檢視（帶有抗模糊效果） -->
-        <div class="bg-stone-950 p-3.5 rounded-xl border border-stone-800 flex justify-center max-h-[60vh] overflow-hidden items-center">
-          <img id="modal-img" src="" alt="神明卡牌" class="max-h-full rounded-lg object-contain shadow-2xl ultra-crisp">
+        <!-- 大圖檢視 -->
+        <div class="bg-stone-950 p-3 rounded-xl border border-stone-800 flex justify-center max-h-[60vh] overflow-hidden items-center">
+          <img id="modal-img" src="" alt="卡牌預覽" class="max-h-full rounded-lg object-contain shadow-2xl ultra-crisp">
         </div>
 
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
           <a id="modal-download" href="" download="" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold rounded-xl text-xs transition shadow-lg flex items-center space-x-2 cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4M9 10h6"></path></svg>
-            <span>下載這張超清晰 PNG</span>
+            <span id="modal-download-text">下載這張超清晰 PNG</span>
           </a>
           <button onclick="copyImgData()" class="px-4 py-2.5 bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs rounded-xl border border-stone-700 transition cursor-pointer">
             複製 Base64 代碼
@@ -239,77 +293,205 @@
     <span id="toast-message">通知訊息</span>
   </div>
 
+  <!-- 內建資料庫與核心運算引擎 -->
   <script>
-    // 第 1 套：台灣常民 12 神明
-    const SET_1_DEITIES = [
-      { id: 0, row: 0, col: 0, name: "觀音菩薩", enName: "guanyin", alias: "觀音・大慈大悲", desc: "手持淨瓶楊柳，端坐粉蓮，普度眾生，保佑閤家平安。", colors: ["#FCE7F3", "#F472B6", "#38BDF8", "#FDE047"] },
-      { id: 1, row: 0, col: 1, name: "福德正神", enName: "tudigong", alias: "土地公・伯公", desc: "手持金元寶與如意拐杖，萌虎相隨，守護鄉里田園財祿。", colors: ["#FEF3C7", "#D97706", "#84CC16", "#78350F"] },
-      { id: 2, row: 0, col: 2, name: "天上聖母", enName: "mazu", alias: "媽祖・天后娘娘", desc: "頂戴珠簾鳳冠，庇佑海上行舟安瀾，護持千家萬戶風調雨順。", colors: ["#BAE6FD", "#0284C7", "#DC2626", "#F59E0B"] },
-      { id: 3, row: 0, col: 3, name: "關聖帝君", enName: "guangong", alias: "關公・協天大帝", desc: "紅臉長髯，身披戰甲，手持青龍偃月刀，鎮煞辟邪、招財進寶。", colors: ["#FEF08A", "#DC2626", "#15803D", "#B45309"] },
-      { id: 4, row: 1, col: 0, name: "中壇元帥", enName: "nezha", alias: "哪吒・三太子", desc: "雙髻孩童身，腳踏風火輪，手持火尖槍，降妖除魔護幼童。", colors: ["#FFEDD5", "#EA580C", "#F59E0B", "#B91C1C"] },
-      { id: 5, row: 1, col: 1, name: "文昌帝君", enName: "wenchang", alias: "梓潼帝君・魁星", desc: "手持硃砂狀元筆，案前智慧貓頭鷹相伴，護佑學業考運金榜題名。", colors: ["#D1FAE5", "#059669", "#78350F", "#F59E0B"] },
-      { id: 6, row: 1, col: 2, name: "保生大帝", enName: "baosheng", alias: "大道公・吳真人", desc: "醫道通神，手持靈芝仙草與金光葫蘆，祛病延年、守護身心康泰。", colors: ["#DCFCE7", "#16A34A", "#F43F5E", "#CA8A04"] },
-      { id: 7, row: 1, col: 3, name: "福祿壽三星", enName: "fulushou", alias: "三星高照", desc: "抱嬰送子福星、執如意祿星、捧壽桃長生壽星，同降吉祥。", colors: ["#E0E7FF", "#4F46E5", "#DC2626", "#F59E0B"] },
-      { id: 8, row: 2, col: 0, name: "玄天上帝", enName: "xuantian", alias: "真武大帝・帝爺公", desc: "腳踏靈龜與神蛇，手執七星寶劍，披髮鎮守北方，威震四方魔障。", colors: ["#1E293B", "#3B82F6", "#64748B", "#F59E0B"] },
-      { id: 9, row: 2, col: 1, name: "謝范將軍", enName: "xiefan", alias: "七爺八爺・黑白無常", desc: "手持腳鐐手銬與賞善罰惡令，賞善罰惡、護衛陰陽兩界秩序。", colors: ["#E2E8F0", "#38BDF8", "#DC2626", "#1E293B"] },
-      { id: 10, row: 2, col: 2, name: "月下老人", enName: "yuelao", alias: "月老仙翁", desc: "皓首長鬚，手牽千里紅絲線，翻閱鴛鴦姻緣簿，牽繫天下良緣。", colors: ["#EDE9FE", "#7C3AED", "#F43F5E", "#FCD34D"] },
-      { id: 11, row: 2, col: 3, name: "註生娘娘", enName: "zhusheng", alias: "授子神・註生媽", desc: "手執蓮花懷抱金孫，百花圍繞童子相隨，護佑懷胎順利、母子均安。", colors: ["#FCE7F3", "#EC4899", "#10B981", "#F59E0B"] }
+    // 內建完整 16 大文化 384 張神話卡牌資料庫
+    const MANIFEST_DATA = {"chinese": {"name": "中華與台灣民俗信仰 (Chinese Traditional)", "ancient_script": "甲骨文 (Oracle Bone Script) 與道教神聖雲篆符文", "deities": [{"id": 1, "zh": "觀音菩薩", "en": "GUANYIN", "role": "大慈大悲、尋聲救苦與護佑眾生", "symbols": "淨瓶楊柳, 粉紅蓮花座, 慈悲佛光", "filename": "set1_01_guanyin.png"}, {"id": 2, "zh": "福德正神", "en": "TUDIGONG", "role": "土地公・守護鄉里田園與賜予財祿", "symbols": "金元寶, 如意拐杖, 慈祥白鬚, 萌虎相隨", "filename": "set1_02_tudigong.png"}, {"id": 3, "zh": "天上聖母", "en": "MAZU", "role": "媽祖天后・護國庇民與守護航海行舟", "symbols": "珠簾鳳冠, 祥雲如意, 護海神燈, 千里眼順風耳", "filename": "set1_03_mazu.png"}, {"id": 4, "zh": "關聖帝君", "en": "GUANGONG", "role": "協天大帝・忠義正氣、鎮煞除魔與商貿財神", "symbols": "青龍偃月刀, 紅臉美髯, 春秋古卷, 赤兔神駒", "filename": "set1_04_guangong.png"}, {"id": 5, "zh": "中壇元帥", "en": "NEZHA", "role": "三太子・降妖除魔、護佑孩童與先鋒大將", "symbols": "乾坤圈, 混天綾, 風火輪, 火尖槍", "filename": "set1_05_nezha.png"}, {"id": 6, "zh": "文昌帝君", "en": "WENCHANG", "role": "掌管天下功名、文運利祿與金榜題名", "symbols": "硃砂狀元筆, 桂花花枝, 智慧如意, 魁星踢斗圖", "filename": "set1_06_wenchang.png"}, {"id": 7, "zh": "保生大帝", "en": "BAOSHENG", "role": "大道公・醫道通神、治癒疾苦與延年益壽", "symbols": "靈芝仙草, 藥王金葫蘆, 針灸金針, 杏林神木", "filename": "set1_07_baosheng.png"}, {"id": 8, "zh": "武財神趙公明", "en": "CAISHEN", "role": "玄壇真君・招財進寶、聚寶聚財與守護商賈", "symbols": "九節金鞭, 聚寶盆, 滿地金元寶, 威武黑虎", "filename": "set1_08_caishen.png"}, {"id": 9, "zh": "玄天上帝", "en": "XUANTIAN", "role": "真武大帝・鎮守北方、蕩魔安邦與延壽福神", "symbols": "七星寶劍, 腳踏靈龜神蛇, 披髮皂袍, 玄武神光", "filename": "set1_09_xuantian.png"}, {"id": 10, "zh": "月下老人", "en": "YUELAO", "role": "月老仙翁・締結良緣、牽引情愛與圓滿家庭", "symbols": "千里紅絲線, 鴛鴦姻緣簿, 拐杖繫紅葫蘆, 圓滿明月", "filename": "set1_10_yuelao.png"}, {"id": 11, "zh": "註生娘娘", "en": "ZHUSHENG", "role": "授子母神・護佑婦女懷胎、順產與幼兒安康", "symbols": "懷抱金童玉女, 百花寶盆, 執祥雲如意, 慈愛母儀", "filename": "set1_11_zhusheng.png"}, {"id": 12, "zh": "虎爺將軍", "en": "HUYE", "role": "下壇將軍・鎮宅避邪、咬錢聚財與守護兒童", "symbols": "可愛威武黑虎, 嘴咬金元寶, 守護生蛋, 聚寶盆金幣", "filename": "set1_12_huye.png"}, {"id": 13, "zh": "玉皇上帝", "en": "YUDI", "role": "天公至尊・統領萬神、執掌三界十方至高天帝", "symbols": "九龍九鳳金冠, 萬神朝會玉圭, 昊天金闕琉璃光", "filename": "set2_01_yuhuang.png"}, {"id": 14, "zh": "三官大帝", "en": "SANGUAN", "role": "三界公・天官賜福、地官赦罪、水官解厄", "symbols": "賜福祥雲金榜, 赦罪照妖鏡, 解厄甘霖神瓶, 紫微紫氣", "filename": "set2_02_sanguan.png"}, {"id": 15, "zh": "城隍爺", "en": "CHENGHUANG", "role": "府城隍・明察秋毫、掌管人間陰陽善惡與功過", "symbols": "生死善惡簿, 明鏡高懸牌, 文判官筆, 武判官鐧", "filename": "set2_03_chenghuang.png"}, {"id": 16, "zh": "包府千歲", "en": "BAOGONG", "role": "包公閻羅天子・大公無私、鐵面昭雪與伸張人間正義", "symbols": "額前皎潔月牙, 威嚴官帽長袍, 明鏡高懸印, 護法金龍鍘", "filename": "set2_04_baogong.png"}, {"id": 17, "zh": "王爺千歲", "en": "WANGYE", "role": "五府千歲・代天巡狩、掃除瘟疫與護國祐民", "symbols": "五色雉雞翎冠, 神聖王船, 降魔斬疫寶劍, 巡狩大令", "filename": "set2_05_wangye.png"}, {"id": 18, "zh": "神農大帝", "en": "SHENNONG", "role": "五穀先帝・教民耕作、嚐遍百草與農業醫藥之祖", "symbols": "琉璃水晶透骨身, 金黃飽滿稻穗, 仙草靈芝, 藥草簍", "filename": "set2_06_shennong.png"}, {"id": 19, "zh": "魁星爺", "en": "KUIXING", "role": "大魁夫子・文運昌隆、獨占鰲頭與金榜科名點題", "symbols": "赤足獨步鰲頭, 右手硃砂文魁筆, 左手金斗, 踢斗北斗七星", "filename": "set2_07_kuixing.png"}, {"id": 20, "zh": "清水祖師", "en": "QINGSHUI", "role": "落鼻祖師・黑面法相、修持伏魔與祈雨濟民", "symbols": "黑面法相, 沉思石磯座, 呼風喚雨甘霖劍, 禪杖佛珠", "filename": "set2_08_qingshui.png"}, {"id": 21, "zh": "濟公活佛", "en": "JIGONG", "role": "降龍羅漢・扶危濟困、遊戲人間與無拘大智慧", "symbols": "百衲破僧衣, 破蒲扇, 濟世酒葫蘆, 慈悲歡喜笑顏", "filename": "set2_09_jigong.png"}, {"id": 22, "zh": "臨水夫人", "en": "LINSHUI", "role": "陳靖姑・斬妖除怪、保產安胎與婦幼平安母神", "symbols": "手持牛角龍笛, 斬妖七星劍, 護胎紅線百花, 鳳凰羽衣", "filename": "set2_10_linshui.png"}, {"id": 23, "zh": "開漳聖王", "en": "KAIZHANG", "role": "陳元光將軍・開闢疆土、施仁布政與閩南移民守護神", "symbols": "武將龍鱗戰甲, 佩長劍握兵書, 開拓輿圖, 仁慈帥印", "filename": "set2_11_kaizhang.png"}, {"id": 24, "zh": "福祿壽三星", "en": "FULUSHOU", "role": "天官賜福、祿位榮顯與長生延壽三仙吉星", "symbols": "福星懷抱天賜金童, 祿星手持玉如意, 壽星捧萬年仙桃靈芝杖", "filename": "set2_12_fulushou.png"}]}, "egyptian": {"name": "古埃及神話神諭 (Ancient Egyptian)", "ancient_script": "Hieroglyphs (埃及象形聖書體)", "deities": [{"id": 1, "zh": "阿努比斯", "en": "ANUBIS", "role": "靈魂引渡與守護犬神", "symbols": "生命之符 Ankh, 黑色胡狼頭, 金色寶座", "filename": "set1_01_anubis.png"}, {"id": 2, "zh": "荷魯斯", "en": "HORUS", "role": "天空與王權獵鷹神", "symbols": "紅白雙冠 Pschent, 荷魯斯之眼 Wedjat, 瓦斯神杖", "filename": "set1_02_horus.png"}, {"id": 3, "zh": "芭絲特", "en": "BASTET", "role": "喜樂與家庭貓女神", "symbols": "黑貓頭, 西斯特鈴 Sistrum, 金耳環, 庇護之盾", "filename": "set1_03_bastet.png"}, {"id": 4, "zh": "拉神", "en": "RA", "role": "至高太陽神", "symbols": "赤紅日輪, 聖蛇烏賴烏斯, 太陽之舟", "filename": "set1_04_ra.png"}, {"id": 5, "zh": "伊西斯", "en": "ISIS", "role": "魔法與慈愛母性女神", "symbols": "金色守護羽翼, 王座頭飾, 魔法結", "filename": "set1_05_isis.png"}, {"id": 6, "zh": "奧西里斯", "en": "OSIRIS", "role": "重生與冥界之王", "symbols": "曲柄杖 Crook, 連枷 Flail, 阿特夫王冠", "filename": "set1_06_osiris.png"}, {"id": 7, "zh": "托特", "en": "THOTH", "role": "智慧與文字朱鷺神", "symbols": "朱鷺鳥首, 蘆葦書寫筆, 莎草紙卷軸", "filename": "set1_07_thoth.png"}, {"id": 8, "zh": "哈索爾", "en": "HATHOR", "role": "愛與美麗天母女神", "symbols": "牛角日輪頭飾, 綠松石項鍊, 喜樂之鏡", "filename": "set1_08_hathor.png"}, {"id": 9, "zh": "塞赫麥特", "en": "SEKHMET", "role": "威嚴與勇氣母獅神", "symbols": "雌獅面容, 烈日金光, 勇氣蓮花權杖", "filename": "set1_09_sekhmet.png"}, {"id": 10, "zh": "索貝克", "en": "SOBEK", "role": "尼羅河豐饒鱷魚神", "symbols": "鱷魚首, 荷角日輪冠, 奔流甘泉", "filename": "set1_10_sobek.png"}, {"id": 11, "zh": "普塔", "en": "PTAH", "role": "工藝與造物真理神", "symbols": "青金石頭巾, 三合一造物神杖 Djed/Was/Ankh", "filename": "set1_11_ptah.png"}, {"id": 12, "zh": "阿圖姆", "en": "ATUM", "role": "創世初升與黃昏之神", "symbols": "雙重王冠, 初生原丘 Benben, 創世金光", "filename": "set1_12_atum.png"}, {"id": 13, "zh": "瑪特", "en": "MAAT", "role": "真理與宇宙正義女神", "symbols": "潔白鴕鳥羽毛, 真理天秤, 彩虹雙翼", "filename": "set2_01_maat.png"}, {"id": 14, "zh": "奈芙蒂斯", "en": "NEPHTHYS", "role": "靈性安寧與守護女神", "symbols": "宮殿頂飾, 晨曦薄霧, 安眠香油瓶", "filename": "set2_02_nephthys.png"}, {"id": 15, "zh": "庫奴姆", "en": "KHNUM", "role": "生命陶輪造人羊角神", "symbols": "橫向羊角, 生命之泥陶輪, 尼羅河瀑布", "filename": "set2_03_khnum.png"}, {"id": 16, "zh": "泰芙努特", "en": "TEFNUT", "role": "雨露與滋潤水氣女神", "symbols": "清涼晨露, 獅首冠飾, 甘霖水滴", "filename": "set2_04_tefnut.png"}, {"id": 17, "zh": "舒", "en": "SHU", "role": "大氣與微風之神", "symbols": "托天手印, 鴕鳥單羽, 晴朗長空微風", "filename": "set2_05_shu.png"}, {"id": 18, "zh": "蓋布", "en": "GEB", "role": "大地與生機之神", "symbols": "綠色大地之膚, 守護大雁, 繁花蔓藤", "filename": "set2_06_geb.png"}, {"id": 19, "zh": "努特", "en": "NUT", "role": "星空蒼穹宇宙女神", "symbols": "漫天星斗斗篷, 拱形銀河, 深藍夜空", "filename": "set2_07_nut.png"}, {"id": 20, "zh": "凱布利", "en": "KHEPRI", "role": "晨曦與重生聖甲蟲神", "symbols": "金色聖甲蟲面, 推動初升紅日, 破曉晨曦", "filename": "set2_08_khepri.png"}, {"id": 21, "zh": "貝斯", "en": "BES", "role": "家庭與歡樂驅邪矮人神", "symbols": "歡喜獅鬃面容, 守護手鼓, 驅散噩夢羽冠", "filename": "set2_09_bes.png"}, {"id": 22, "zh": "塞爾凱特", "en": "SERKET", "role": "療癒與呼吸金蠍女神", "symbols": "頭頂金蠍, 療癒藥草瓶, 生命呼吸之符", "filename": "set2_10_serket.png"}, {"id": 23, "zh": "阿蒙", "en": "AMON", "role": "隱密之王與萬神之首", "symbols": "高聳雙羽金冠, 隱密神聖之息, 皇家公羊首", "filename": "set2_11_amon.png"}, {"id": 24, "zh": "孔斯", "en": "KHONSU", "role": "夜空旅人守護月神", "symbols": "銀白月牙冠, 孩童側髮辮, 治癒旅人光杖", "filename": "set2_12_khonsu.png"}]}, "greek": {"name": "希臘羅馬神話神諭 (Greco-Roman)", "ancient_script": "Ancient Greek (古希臘銘文)", "deities": [{"id": 1, "zh": "宙斯", "en": "ZEUS", "role": "眾神之王與雷霆主宰", "symbols": "雷霆霹靂權杖, 金鷹神使, 奧林匹斯雲端王座", "filename": "set1_01_zeus.png"}, {"id": 2, "zh": "雅典娜", "en": "ATHENA", "role": "智慧、戰略與公理女神", "symbols": "金頭盔, 埃癸斯羊皮神盾, 貓頭鷹神使, 橄欖枝", "filename": "set1_02_athena.png"}, {"id": 3, "zh": "波賽頓", "en": "POSEIDON", "role": "海洋與風暴霸主", "symbols": "三叉戟 Trident, 奔騰白馬海浪, 海豚躍動", "filename": "set1_03_poseidon.png"}, {"id": 4, "zh": "阿波羅", "en": "APOLLO", "role": "光明、詩歌、音樂與真理神", "symbols": "七弦里拉琴 Lyre, 金色月桂冠, 太陽金箭", "filename": "set1_04_apollo.png"}, {"id": 5, "zh": "阿耳忒彌斯", "en": "ARTEMIS", "role": "月亮、狩獵與純潔森林女神", "symbols": "銀色新月短弓, 金角牝鹿, 森林百合", "filename": "set1_05_artemis.png"}, {"id": 6, "zh": "阿芙蘿黛蒂", "en": "APHRODITE", "role": "愛與極致美麗女神", "symbols": "海貝貝殼王座, 白鴿雙棲, 盛放紅玫瑰, 珍珠光暈", "filename": "set1_06_aphrodite.png"}, {"id": 7, "zh": "荷米斯", "en": "HERMES", "role": "商貿、旅人與天界神使", "symbols": "雙蛇雙翼雙杖 Caduceus, 飛天翼靴, 金幣錢袋", "filename": "set1_07_hermes.png"}, {"id": 8, "zh": "赫拉", "en": "HERA", "role": "天后、婚姻與家庭守護女神", "symbols": "孔雀羽翎, 蓮花王杖, 石榴多子果實", "filename": "set1_08_hera.png"}, {"id": 9, "zh": "阿瑞斯", "en": "ARES", "role": "勇氣與戰意神", "symbols": "紅纓頭盔, 青銅長矛, 雄鷹戰盾", "filename": "set1_09_ares.png"}, {"id": 10, "zh": "狄蜜特", "en": "DEMETER", "role": "農業、大地與豐饒女神", "symbols": "金黃麥穗花環, 豐饒之角, 點亮大地火把", "filename": "set1_10_demeter.png"}, {"id": 11, "zh": "赫菲斯托斯", "en": "HEPHAESTUS", "role": "鍛造、工藝與匠心火神", "symbols": "鐵砧與鐵錘, 鍛造神火, 齒輪工藝之作", "filename": "set1_11_hephaestus.png"}, {"id": 12, "zh": "戴歐尼修斯", "en": "DIONYSUS", "role": "歡慶、酒神與生命熱情之神", "symbols": "紫葡萄藤蔓冠, 雙耳金酒杯, 松果權杖", "filename": "set1_12_dionysus.png"}, {"id": 13, "zh": "黑帝斯", "en": "HADES", "role": "冥界、寶藏與幽冥之王", "symbols": "雙叉戟 Bident, 隱形頭盔, 地底黑曜石寶石, 刻耳柏洛斯小狗", "filename": "set2_01_hades.png"}, {"id": 14, "zh": "波瑟芬妮", "en": "PERSEPHONE", "role": "春回大地與冥界之后", "symbols": "紅寶石石榴果, 春天初開水仙花, 晨曦薄紗", "filename": "set2_02_persephone.png"}, {"id": 15, "zh": "赫斯提亞", "en": "HESTIA", "role": "爐灶、聖火與溫馨安寧女神", "symbols": "永恆不滅溫暖聖火, 純白頭巾, 盛載供果之陶缽", "filename": "set2_03_hestia.png"}, {"id": 16, "zh": "愛羅斯", "en": "EROS", "role": "真摯心靈愛神丘比特", "symbols": "可愛金色羽翼, 金心愛之弓箭, 點亮心靈金炬", "filename": "set2_04_eros.png"}, {"id": 17, "zh": "尼克", "en": "NIKE", "role": "勝利與榮耀飛天女神", "symbols": "伸展勝利大雙翼, 月桂花冠, 榮耀棕櫚枝", "filename": "set2_05_nike.png"}, {"id": 18, "zh": "伊里斯", "en": "IRIS", "role": "彩虹之橋與天界信使女神", "symbols": "七彩虹霓羽衣, 盛裝朝露之神壺, 輕盈彩虹飄帶", "filename": "set2_06_iris.png"}, {"id": 19, "zh": "潘神", "en": "PAN", "role": "荒野、牧羊與自然音樂仙神", "symbols": "七管潘笛排簫, 羚羊小角, 歡欣森林橡木葉", "filename": "set2_07_pan.png"}, {"id": 20, "zh": "堤喀", "en": "TYCHE", "role": "命運、好運與轉機女神", "symbols": "命運命盤車輪, 滿溢金幣豐饒角, 舵輪", "filename": "set2_08_tyche.png"}, {"id": 21, "zh": "修普諾斯", "en": "HYPNOS", "role": "安眠、寧靜與好夢之神", "symbols": "罌粟花枝, 散播安寧之夜霧羽翼, 忘憂泉滴", "filename": "set2_09_hypnos.png"}, {"id": 22, "zh": "赫利俄斯", "en": "HELIOS", "role": "烈日與光明巡天日神", "symbols": "十二道金芒金冠, 四匹天馬金戰車, 耀眼火炬", "filename": "set2_10_helios.png"}, {"id": 23, "zh": "塞勒涅", "en": "SELENE", "role": "夜空清涼與靜謐月神", "symbols": "頭頂銀白彎月, 白色天牛夜車, 星空斗篷", "filename": "set2_11_selene.png"}, {"id": 24, "zh": "涅墨西斯", "en": "NEMESIS", "role": "因果平衡與公正女神", "symbols": "黃金天秤, 平衡量尺, 審判長劍", "filename": "set2_12_nemesis.png"}]}, "japanese": {"name": "日本神道神諭 (Japanese Shinto)", "ancient_script": "Shinto Kamiyo Moji (神代文字/祝詞)", "deities": [{"id": 1, "zh": "天照大神", "en": "AMATERASU", "role": "高天原至高太陽皇祖神", "symbols": "八咫鏡, 散發和煦金光的太陽光輪, 櫻花神巫羽織", "filename": "set1_01_amaterasu.png"}, {"id": 2, "zh": "須佐之男", "en": "SUSANOO", "role": "勇武破邪與滄海風暴神", "symbols": "天叢雲劍 (草薙劍), 湧動波浪, 斬除邪祟神威", "filename": "set1_02_susanoo.png"}, {"id": 3, "zh": "月讀命", "en": "TSUKUYOMI", "role": "夜之統御與靜謐月神", "symbols": "八坂瓊勾玉, 滿月清輝, 深藍夜空祥雲", "filename": "set1_03_tsukuyomi.png"}, {"id": 4, "zh": "稻荷神", "en": "INARI", "role": "五穀豐登、商貿繁榮神", "symbols": "可愛白狐使者, 金黃稻穗束, 寶珠與穀倉鑰匙", "filename": "set1_04_inari.png"}, {"id": 5, "zh": "八幡神", "en": "HACHIMAN", "role": "武運亨通、安寧守護神", "symbols": "三巴紋軍旗, 破魔神弓, 白鴿神使", "filename": "set1_05_hachiman.png"}, {"id": 6, "zh": "惠比壽", "en": "EBISU", "role": "海洋商貿、豐漁開運福神", "symbols": "歡笑笑顏, 釣竿與大鯛魚, 烏帽子", "filename": "set1_06_ebisu.png"}, {"id": 7, "zh": "大黑天", "en": "DAIKOKUTEN", "role": "財富聚寶、家宅平安福神", "symbols": "萬寶槌 (打出小槌), 大米袋, 圓滾滾金幣", "filename": "set1_07_daikokuten.png"}, {"id": 8, "zh": "弁財天", "en": "BENZAITEN", "role": "福德、藝術、美音與才智女神", "symbols": "雅致琵琶, 白蛇神使, 蓮花水波清泉", "filename": "set1_08_benzaiten.png"}, {"id": 9, "zh": "毘沙門天", "en": "BISHAMONTEN", "role": "守護正法、降魔除障戰神", "symbols": "寶塔 (舍利塔), 三叉金戟, 威武兜甲", "filename": "set1_09_bishamonten.png"}, {"id": 10, "zh": "福祿壽", "en": "FUKUROKUJU", "role": "長壽、幸福與智慧之仙神", "symbols": "高長仙鶴額, 仙杖長卷軸, 伴隨仙鶴", "filename": "set1_10_fukurokuju.png"}, {"id": 11, "zh": "壽老人", "en": "JUROJIN", "role": "身心康健、延年益壽之神", "symbols": "長生桃, 溫馴靈鹿使者, 養生神杖", "filename": "set1_11_jurojin.png"}, {"id": 12, "zh": "布袋尊", "en": "HOTEI", "role": "大肚包容、和氣生財歡喜神", "symbols": "大布袋, 招財芭蕉扇, 慈悲開懷大笑", "filename": "set1_12_hotei.png"}, {"id": 13, "zh": "伊邪那岐", "en": "IZANAGI", "role": "國土開闢與父性造化之神", "symbols": "天之瓊矛 (滴落鹽晶成島), 白袍神冠", "filename": "set2_01_izanagi.png"}, {"id": 14, "zh": "伊邪那美", "en": "IZANAMI", "role": "萬物化育母性創生之神", "symbols": "造化神鏡, 櫻花枝, 創生天地雲霧", "filename": "set2_02_izanami.png"}, {"id": 15, "zh": "猿田彥", "en": "SARUTAHIKO", "role": "指引前路、開運啟程大道神", "symbols": "天之八衢引路神杖, 赤面長鼻威儀, 神道指南印", "filename": "set2_03_sarutahiko.png"}, {"id": 16, "zh": "天宇受賣命", "en": "AME-NO-UZUME", "role": "演藝、歡喜歌舞天女", "symbols": "神樂鈴, 笹竹枝, 迎向晨曦之歡舞姿", "filename": "set2_04_amenouzume.png"}, {"id": 17, "zh": "木花開耶姬", "en": "KONOHANA", "role": "富士山鎮山與櫻花盛開女神", "symbols": "滿開粉櫻枝, 富士山雪冠背景, 守護之鏡", "filename": "set2_05_konohana.png"}, {"id": 18, "zh": "雷神", "en": "RAIJIN", "role": "生機春雷與降福雷電神", "symbols": "環形雷鼓圈, 敲擊雷槌, 騰躍祥雲", "filename": "set2_06_raijin.png"}, {"id": 19, "zh": "風神", "en": "FUJIN", "role": "吹拂祥瑞與驅散邪瘴風神", "symbols": "鼓鼓大風袋, 席捲吉祥清風, 綠色身姿", "filename": "set2_07_fujin.png"}, {"id": 20, "zh": "建御雷", "en": "TAKEMIKAZUCHI", "role": "鹿島神宮正義武道破邪神", "symbols": "布都御魂長劍, 守護白鹿神使, 金色雷光", "filename": "set2_08_takemikazuchi.png"}, {"id": 21, "zh": "迦具土", "en": "KAGUTSUCHI", "role": "鍛造、守護家庭溫暖火神", "symbols": "火之寶珠, 溫暖紅金火焰, 爐灶守護神印", "filename": "set2_09_kagutsuchi.png"}, {"id": 22, "zh": "豐玉姬", "en": "TOYOTAMA", "role": "龍宮乙姬、純淨海神寶珠之女神", "symbols": "潮盈珠與潮乾珠, 珍珠珊瑚寶座, 溫和海浪", "filename": "set2_10_toyotama.png"}, {"id": 23, "zh": "少彥名命", "en": "SUKUNA-BIKONA", "role": "醫藥療癒、溫泉開拓矮仙神", "symbols": "小巧葫蘆藥壺, 鵝毛小舟, 溫泉甘泉蒸氣", "filename": "set2_11_sukunabikona.png"}, {"id": 24, "zh": "思兼神", "en": "OMOIKANE", "role": "策劃大計、集思廣益智慧之神", "symbols": "智慧神卷, 點亮黑暗神燭, 思考者沈穩手印", "filename": "set2_12_omoikane.png"}]}, "norse_german": {"name": "北歐日耳曼神話神諭 (Norse Germanic)", "ancient_script": "Elder Futhark Runes (古盧恩文字)", "deities": [{"id": 1, "zh": "奧丁", "en": "ODIN", "role": "全父、智慧與盧恩文字主宰", "symbols": "岡格尼爾永恆之槍, 雙渡鴉 (福金與霧尼), 智慧獨眼金兜", "filename": "set1_01_odin.png"}, {"id": 2, "zh": "索爾", "en": "THOR", "role": "雷霆、力量與凡間守護神", "symbols": "妙爾尼爾雷神之錘 (Mjolnir), 雷電閃爍, 鐵手套與力量腰帶", "filename": "set1_02_thor.png"}, {"id": 3, "zh": "芙蕾雅", "en": "FREYA", "role": "愛、美麗、豐饒與賽德魔法女神", "symbols": "布里希嘉曼金項鍊, 兩隻毛茸茸藍貓坐騎, 獵鷹羽毛斗篷", "filename": "set1_03_freya.png"}, {"id": 4, "zh": "巴德爾", "en": "BALDR", "role": "光明、純潔與重生光輝之神", "symbols": "散發溫暖金光白芒, 盛開白花, 仁慈笑容", "filename": "set1_04_baldr.png"}, {"id": 5, "zh": "芙麗嘉", "en": "FRIGG", "role": "天后、家庭與洞悉命運女神", "symbols": "金紡車與雲朵線軸, 守護鑰匙串, 寧靜天鵝座", "filename": "set1_05_frigg.png"}, {"id": 6, "zh": "海姆達爾", "en": "HEIMDALL", "role": "彩虹橋守衛、破曉洞察守護神", "symbols": "加拉爾金號角 (Gjallarhorn), 閃耀彩虹橋 Bifrost, 守護巨劍", "filename": "set1_06_heimdall.png"}, {"id": 7, "zh": "提爾", "en": "TYR", "role": "誓言、正義與勇敢裁決戰神", "symbols": "正義之天秤, 誓言鐵劍, 堅毅無畏表情", "filename": "set1_07_tyr.png"}, {"id": 8, "zh": "弗雷", "en": "FREYR", "role": "陽光、雨露與大地豐收祥和神", "symbols": "金鬃野豬格林博斯帝, 自行戰鬥神劍, 豐收麥穗", "filename": "set1_08_freyr.png"}, {"id": 9, "zh": "尼約德", "en": "NJORD", "role": "海洋、順風與商貿航行守護神", "symbols": "帆船船舵, 平靜海潮水波, 伴隨海鷗", "filename": "set1_09_njord.png"}, {"id": 10, "zh": "絲卡蒂", "en": "SKADI", "role": "雪山、滑雪與獨立狩獵女神", "symbols": "白雪滑雪板, 冰晶雪弓, 白雪狼伴侶", "filename": "set1_10_skadi.png"}, {"id": 11, "zh": "伊登", "en": "IDUN", "role": "青春永駐、活力與蘋果女神", "symbols": "金蘋果木籃, 咬一口的金色甜蘋果, 翠綠樹葉", "filename": "set1_11_idun.png"}, {"id": 12, "zh": "布拉基", "en": "BRAGI", "role": "詩歌、口才與智慧吟遊神", "symbols": "金色古豎琴, 雕刻盧恩文字的舌狀符文, 吟遊斗篷", "filename": "set1_12_bragi.png"}, {"id": 13, "zh": "女武神", "en": "VALKYRIE", "role": "引渡英靈、榮耀天界戰鬥仙使", "symbols": "天鵝羽翼頭盔, 純白飛馬, 閃耀光輝之銀盾", "filename": "set2_01_valkyrie.png"}, {"id": 14, "zh": "密米爾", "en": "MIMIR", "role": "智慧之泉、遠古記憶守護賢者", "symbols": "清澈智慧之泉水壺, 盛滿知識古角杯, 凝思眼神", "filename": "set2_02_mimir.png"}, {"id": 15, "zh": "福爾賽提", "en": "FORSETI", "role": "調解是非、和平共處仲裁之神", "symbols": "黃金雙面斧, 潔淨審判之殿 Glitnir, 和平橄欖色光暈", "filename": "set2_03_forseti.png"}, {"id": 16, "zh": "維達", "en": "VIDAR", "role": "沉靜、深林守護與重塑力量神", "symbols": "厚實結實神靴, 茂密森林古木, 堅定沉穩雙手", "filename": "set2_04_vidar.png"}, {"id": 17, "zh": "烏勒爾", "en": "ULLR", "role": "冬日獵手、精準射箭守護神", "symbols": "巨大紫杉長弓, 盾形雪橇, 冰原極光", "filename": "set2_05_ullr.png"}, {"id": 18, "zh": "葛馮", "en": "GEFJON", "role": "土地開拓、純潔與繁衍女神", "symbols": "四頭強壯神牛犁田, 金色肥沃泥土, 耕作豐收", "filename": "set2_06_gefjon.png"}, {"id": 19, "zh": "埃爾", "en": "EIR", "role": "療癒、草藥與溫柔安撫醫術女神", "symbols": "療癒清泉小瓶, 白銅草藥刀, 溫柔撫慰手印", "filename": "set2_07_eir.png"}, {"id": 20, "zh": "希芙", "en": "SIF", "role": "大地豐收、金黃秀髮女神", "symbols": "如瀑布般閃耀的純金髮絲, 金黃麥田, 豐收祥瑞", "filename": "set2_08_sif.png"}, {"id": 21, "zh": "諾倫命運女神", "en": "NORNS", "role": "過去、現在與未來命運編織三女神", "symbols": "生命命運之紡線, 兀兒德之泉木桶, 命運刻字木板", "filename": "set2_09_norns.png"}, {"id": 22, "zh": "世界樹之靈", "en": "YGGDRASIL", "role": "連通九界、生命繁衍神木巨靈", "symbols": "巍峨世界樹幼苗, 翠綠常青樹葉, 九界星輝微光", "filename": "set2_10_yggdrasil.png"}, {"id": 23, "zh": "克瓦希爾", "en": "KVASIR", "role": "融會貫通、解答一切疑惑智慧神", "symbols": "啟蒙知識靈感之蜜酒 (Kvasir Mead), 智慧火花", "filename": "set2_11_kvasir.png"}, {"id": 24, "zh": "洛基 (良善智謀相)", "en": "LOKI", "role": "機敏、應變、破局與奇思妙想神", "symbols": "狡黠可愛笑意, 金色跳躍火苗, 替換困局之魔法羽毛", "filename": "set2_12_loki.png"}]}, "indigenous_taiwan": {"name": "台灣原住民族神聖祖靈與圖騰神諭 (Taiwan Indigenous)", "ancient_script": "Tribal Sacred Glyphs (百步蛇菱形紋/太陽同心圓)", "deities": [{"id": 1, "zh": "百步蛇神靈", "en": "VORUN", "role": "排灣族與魯凱族祖靈守護聖獸", "symbols": "溫和Q版百步蛇環繞, 陶壺紋樣, 琉璃珠項鍊", "filename": "set1_01_paiwan_vorun.png"}, {"id": 2, "zh": "飛魚神尊", "en": "FLYING FISH", "role": "達悟族海洋黑潮恩賜與季節信使", "symbols": "展翅飛翔的銀白飛魚, 藍白浪花, 拼板舟紋飾", "filename": "set1_02_tao_flyingfish.png"}, {"id": 3, "zh": "彩虹橋祖靈", "en": "RAINBOW BRIDGE", "role": "泰雅族純潔靈魂歸宿守護先祖", "symbols": "七彩彩虹橋, 祖靈之眼菱形紋, 泰雅紅白織布", "filename": "set1_03_atayal_rainbow.png"}, {"id": 4, "zh": "小米守護靈", "en": "MILLET SPIRIT", "role": "布農族倉儲豐盈與歲時祈禱之靈", "symbols": "金黃下垂小米穗, 豐收祈禱木刻畫曆符號", "filename": "set1_04_bunun_millet.png"}, {"id": 5, "zh": "台灣雲豹靈", "en": "CLOUD LEOPARD", "role": "魯凱族大鬼湖林野尋獵帶路仙使", "symbols": "美麗斑紋台灣雲豹, 盛開百合花冠, 聖山大武山景", "filename": "set1_05_rukai_leopard.png"}, {"id": 6, "zh": "海神卡瓦斯", "en": "KAWAS", "role": "阿美族浩瀚太平洋潮汐守護之神", "symbols": "大海螺金號, 蔚藍太平洋巨浪, 太陽神羽冠", "filename": "set1_06_amis_kawas.png"}, {"id": 7, "zh": "太陽金輪神", "en": "PUYUMA SUN", "role": "卑南族光明、繁盛與大地生機神", "symbols": "發光金色太陽同心圓, 檳榔花串, 少年英姿神杖", "filename": "set1_07_puyuma_sundisc.png"}, {"id": 8, "zh": "玉山聖樹神", "en": "TSOU YUSHAN", "role": "鄒族玉山之巔與神木庫巴之靈", "symbols": "神聖雀榕枝葉, 雄鷹羽飾, 玉山初升日出", "filename": "set1_08_tsou_silvergrass.png"}, {"id": 9, "zh": "巴斯達隘和平使", "en": "PASTA'AY", "role": "賽夏族感恩、團結與和解守護靈", "symbols": "臀鈴 (Tatengel) 叮噹作響, 芒草編織結, 守護月光", "filename": "set1_09_saisiyat_peace.png"}, {"id": 10, "zh": "祖訓真理靈", "en": "GAYA", "role": "太魯閣族崇高規律與正道守護神", "symbols": "太魯閣峽谷雄奇石壁, 象徵純潔的彩虹羽織, 獵刀", "filename": "set1_10_truku_gaya.png"}, {"id": 11, "zh": "奇萊山獵靈", "en": "SEEDIQ MOUNTAIN", "role": "賽德克族山嶺敏捷獵人守護靈", "symbols": "奇萊連峰白雪背景, 守護弓矢, 傳統英雄織巾", "filename": "set1_11_seediq_mountain.png"}, {"id": 12, "zh": "蘭陽海神靈", "en": "KAVALAN OCEAN", "role": "噶瑪蘭族冬山河出海口潮水保護使", "symbols": "香蕉絲精緻編織, 龜山島日出晨曦, 飛躍海燕", "filename": "set1_12_kavalan_ocean.png"}, {"id": 13, "zh": "火神祝禱使", "en": "FIRE SPIRIT", "role": "撒奇萊雅族重生、鳳凰浴火傳承神靈", "symbols": "溫暖神聖紅金火燄, 刺竹守護之盾, 豐收米糕", "filename": "set2_01_sakizaya_fire.png"}, {"id": 14, "zh": "日月潭白鹿", "en": "WHITE DEER", "role": "邵族引領抵達美麗水沙連仙獸", "symbols": "純白發光仙角神鹿, 日月潭拉魯島水波, 靈芝祥雲", "filename": "set2_02_thao_whitedeer.png"}, {"id": 15, "zh": "十二貝神聖靈", "en": "SHELL SPIRIT", "role": "拉阿魯哇族賜予勇敢與智慧古貝神", "symbols": "純潔圓潤白海貝串, 迎風飄揚紅羽, 高雄美濃荖濃溪水", "filename": "set2_03_hlaalua_shell.png"}, {"id": 16, "zh": "河川滋養神", "en": "RIVER SPIRIT", "role": "卡那卡那富族楠梓仙溪自然保育河神", "symbols": "清澈溪流悠游鯝魚 (苦花魚), 魚藤編織, 豐沛山泉", "filename": "set2_04_kanakanavu.png"}, {"id": 17, "zh": "神聖公壺靈", "en": "SACRED POT", "role": "排灣族貴族繁衍生生不息之靈物", "symbols": "立體百步蛇浮雕陶壺, 蜻蜓之珠琉璃項鍊, 尊貴青銅刀", "filename": "set2_05_paiwan_pottery.png"}, {"id": 18, "zh": "拼板舟舵使", "en": "TATALA BOAT", "role": "蘭嶼勇渡黑潮風浪之平安舵靈", "symbols": "紅白黑三色拼板舟, 船眼紋 (Mata-no-tatala), 飛魚乾", "filename": "set2_06_tao_tatala.png"}, {"id": 19, "zh": "織布巧手仙", "en": "WEAVING SPIRIT", "role": "泰雅族女性智慧、巧藝與耐心庇護靈", "symbols": "傳統地織機杼, 紅白幾何菱形紋織錦, 苧麻纖維", "filename": "set2_07_atayal_weaving.png"}, {"id": 20, "zh": "八部天音靈", "en": "PASIBUTBUT", "role": "布農族通達天聽之和諧音樂聖使", "symbols": "環抱祈禱姿態, 向上昇華之金音波紋, 蒼翠中央山脈", "filename": "set2_08_bunun_harmony.png"}, {"id": 21, "zh": "玉山巨靈尊", "en": "YUSHAN GIANT", "role": "台灣最高峰脊梁山脈鎮島厚德巨靈", "symbols": "雄偉玉山主峰全景, 高山杜鵑盛開, 翻騰壯闊雲海", "filename": "set2_09_yushan_giant.png"}, {"id": 22, "zh": "海龜長壽神", "en": "SEA TURTLE", "role": "綠島與蘭嶼珊瑚礁深海引航靈龜", "symbols": "青綠海龜伴游, 彩色珊瑚礁花園, 透亮海水波光", "filename": "set2_10_dawu_turtle.png"}, {"id": 23, "zh": "鯨波引路神", "en": "WHALE GUARDIAN", "role": "東海岸浩瀚巨鯨噴泉祥瑞使者", "symbols": "噴出水柱之抹香鯨, 太平洋晨曦朝霞, 翱翔軍艦鳥", "filename": "set2_11_whale_guardian.png"}, {"id": 24, "zh": "黑熊大地尊", "en": "BLACK BEAR", "role": "台灣森林強壯、忠厚與正義守護熊仙", "symbols": "胸前潔白 V 字紋, 咬著甜美野生櫟實, 原始檜木巨林", "filename": "set2_12_formosan_bear.png"}]}, "arabic": {"name": "阿拉伯古典與靈性蘇菲象徵 (Classical Arabic & Sufi)", "ancient_script": "Sacred Calligraphy (神聖阿拉伯書法/庫法體)", "deities": [{"id": 1, "zh": "真理指引靈燈", "en": "NUR AL-HUDA", "role": "破除黑暗與心靈迷霧之神聖光芒", "symbols": "純金雕花懸掛天燈, 柔和聖光, 八角星幾何光圈", "filename": "set1_01_nur_al_huda.png"}, {"id": 2, "zh": "天命金羽神筆", "en": "AL-QALAM", "role": "宇宙真理與智識書寫之神聖筆桿", "symbols": "純金羽毛蘆葦筆, 散發金色墨水星光, 羊皮真理卷軸", "filename": "set1_02_qalam_al_qudra.png"}, {"id": 3, "zh": "天秤星度之秤", "en": "AL-MIZAN", "role": "宇宙公理、正義與因果衡量天秤", "symbols": "雕花黃金雙盤天秤, 托起明亮北辰星, 均衡幾何雲紋", "filename": "set1_03_al_mizan.png"}, {"id": 4, "zh": "智慧黃銅星盤", "en": "ASTROLABE", "role": "探索未知、星空航行指路之靈器", "symbols": "精緻旋轉黃銅天球儀星盤, 古代經緯刻度, 星宿星軌", "filename": "set1_04_astrolabe.png"}, {"id": 5, "zh": "沙漠慈悲甘泉", "en": "OASIS OF MERCY", "role": "絕境逢生、久旱逢霖之靈性綠洲", "symbols": "碧綠倒映棕櫚樹之沙漠泉眼, 甜美椰棗枝, 漫天璀璨星空", "filename": "set1_05_oasis.png"}, {"id": 6, "zh": "極光星宿祥駿", "en": "BURAQ STAR", "role": "穿越七重天界、超拔心靈之星象", "symbols": "由無數星光凝聚之天馬神駿星宿輪廓, 雙翼星雲流光", "filename": "set1_06_buraq_constellation.png"}, {"id": 7, "zh": "七重天金球儀", "en": "CELESTIAL GLOBE", "role": "宇宙萬象和諧運轉之天球星象儀", "symbols": "多層旋轉同心黃金天球, 標示古阿拉伯二十八星宿", "filename": "set1_07_celestial_globe.png"}, {"id": 8, "zh": "破曉銀月朝星", "en": "CRESCENT DAWN", "role": "新生、啟程、節日喜樂之新月吉兆", "symbols": "纖細優雅銀白新月, 依偎單顆閃亮金星, 暮藍朝霞微光", "filename": "set1_08_crescent_dawn.png"}, {"id": 9, "zh": "安寧幾何穹頂", "en": "DOME OF PEACE", "role": "神聖空間、心靈澄澈之萬花幾何拱頂", "symbols": "藍綠金三色交織萬花筒幾何蜂巢穹頂 (Muqarnas), 天窗投射光柱", "filename": "set1_09_dome_of_peace.png"}, {"id": 10, "zh": "永恆真理古卷", "en": "SACRED BOOK", "role": "經典傳承、不朽智慧文字之聚寶", "symbols": "鑲嵌青金石皮革封面古書, 展開華麗阿拉伯金色書法頁", "filename": "set1_10_book_eternity.png"}, {"id": 11, "zh": "蘇菲靈修油燈", "en": "SUFI LAMP", "role": "內在明心見性、純粹奉獻之愛之火", "symbols": "透明水晶雕花玻璃油燈, 燃燒不熄之溫暖柔光, 幾何底座", "filename": "set1_11_lamp_of_sufi.png"}, {"id": 12, "zh": "設拉子靈智玫瑰", "en": "MYSTIC ROSE", "role": "心靈綻放、詩篇與崇高之愛之花", "symbols": "盛開赤金深紅大馬士革玫瑰, 凝結晨曦甘露, 翡翠綠葉", "filename": "set1_12_rose_baghdad.png"}, {"id": 13, "zh": "所羅門智慧印章", "en": "SEAL OF WISDOM", "role": "降伏心魔、調和萬物自然之神印", "symbols": "黃金刻劃八角雙正方形星形符號, 圍繞古老保護銘文", "filename": "set2_01_solomon_seal.png"}, {"id": 14, "zh": "青雲浩瀚金隼", "en": "FALCON CREST", "role": "高瞻遠矚、翱翔天際直指蒼穹雄心", "symbols": "振翅高飛金雕紋章, 站在黃金馬鞍形架座, 銳利敏慧雙眸", "filename": "set2_02_falcon_crest.png"}, {"id": 15, "zh": "乳香祈禱金爐", "en": "INCENSE CENSER", "role": "淨化身心、祝禱直達天際之芬芳香氣", "symbols": "雕刻鏤空黃金乳香香爐, 裊裊升起優雅盤旋白煙, 乳香淚珠樹脂", "filename": "set2_03_frankincense.png"}, {"id": 16, "zh": "生命清冽聖泉水", "en": "HOLY WATER JUG", "role": "滌蕩疲憊、帶來生機活力之純淨甘泉", "symbols": "雕花純銀雙耳水壺, 傾倒純淨剔透水流, 激起晶瑩水花", "filename": "set2_04_zamzam_well.png"}, {"id": 17, "zh": "絲路北辰引路星", "en": "CARAVAN STAR", "role": "茫茫沙漠暗夜中永不偏離之導航之星", "symbols": "散發四道耀眼光芒之巨大金色北辰星, 映照駝鈴沙漠剪影", "filename": "set2_05_caravan_star.png"}, {"id": 18, "zh": "天界圖巴樂園樹", "en": "TUBA TREE", "role": "極樂安詳、福澤萬世之神聖生命之樹", "symbols": "黃金樹幹珍珠枝葉之神木, 結滿紅寶石石榴與甜無花果", "filename": "set2_06_tuba_tree.png"}, {"id": 19, "zh": "安達魯斯馬蹄拱門", "en": "GOLDEN ARCH", "role": "通往嶄新境界、機會之門的宏偉入口", "symbols": "經典紅白相間雙層馬蹄形拱門, 通向遠方陽光明媚之花園", "filename": "set2_07_golden_arch.png"}, {"id": 20, "zh": "旋轉蘇菲能量環", "en": "WHIRLING ORBIT", "role": "天地同頻共振、天體運行和諧之舞", "symbols": "純白飄逸圓裙旋轉軌跡金光, 一手向天接引天恩, 一手向地布施福氣", "filename": "set2_08_sufi_orbit.png"}, {"id": 21, "zh": "命運流轉金沙漏", "en": "HOURGLASS", "role": "把握當下、敬畏天時歲月之神器", "symbols": "鑲金細雕沙漏, 晶瑩黃金細沙緩緩下淌, 象徵歷史歷史沈澱", "filename": "set2_09_hourglass.png"}, {"id": 22, "zh": "澄清真理銅鏡", "en": "MIRROR OF TRUTH", "role": "洗淨塵世虛妄、照見清明自性之鏡", "symbols": "光滑如水純金圓銅鏡, 鏡面如池水不起一絲波瀾, 散發祥和柔光", "filename": "set2_10_mirror_truth.png"}, {"id": 23, "zh": "堅忍達觀鐵盾", "en": "SHIELD OF SABR", "role": "抵禦風浪考驗、處變不驚之定力徽章", "symbols": "圓形大馬士革鋼花紋盾牌, 刻印「堅忍 (Sabr)」書法字樣, 堅不可摧", "filename": "set2_11_shield_patience.png"}, {"id": 24, "zh": "晨曦清風納西姆", "en": "NASEEM BREEZE", "role": "帶來喜訊、解凍僵局之溫柔微風", "symbols": "金色如絲絹般飄動之微風線條, 拂過金色麥浪與沙漠睡蓮", "filename": "set2_12_morning_breeze.png"}]}, "sanskrit": {"name": "古印度吠陀梵文神諭 (Vedic Sanskrit)", "ancient_script": "Devanagari (梵文天城體/種子字)", "deities": [{"id": 1, "zh": "象頭神迦尼薩", "en": "GANESHA", "role": "破除一切障礙、帶來智慧與吉祥之神", "symbols": "圓潤可愛象頭, 斷牙, 托著甜點莫達克 (Modak), 溫順小鼠使者", "filename": "set1_01_ganesha.png"}, {"id": 2, "zh": "吉祥天女拉克什米", "en": "LAKSHMI", "role": "財富、繁榮、美麗與恩典之女神", "symbols": "端坐粉紅千葉蓮花, 手中源源不絕灑落金幣, 伴隨純白神象", "filename": "set1_02_lakshmi.png"}, {"id": 3, "zh": "辯才天女娑羅室伐底", "en": "SARASWATI", "role": "音樂、學問、知識與藝術之女神", "symbols": "純白紗麗, 彈奏維納琴 (Veena), 伴隨優雅白孔雀與天鵝", "filename": "set1_03_saraswati.png"}, {"id": 4, "zh": "濕婆", "en": "SHIVA", "role": "冥想、轉化、重生與宇宙舞蹈之神", "symbols": "三叉戟 (Trishula), 手鼓 (Damaru), 額頭新月與第三隻眼, 南迪聖牛", "filename": "set1_04_shiva.png"}, {"id": 5, "zh": "毗濕奴", "en": "VISHNU", "role": "維護宇宙秩序、和平守護至高神", "symbols": "法螺 (Shankha), 金剛輪 (Sudarshana Chakra), 神弓, 臥於千頭巨蛇舍沙", "filename": "set1_05_vishnu.png"}, {"id": 6, "zh": "梵天", "en": "BRAHMA", "role": "宇宙創世之主、吠陀智慧源頭", "symbols": "四面慈祥臉龐, 手持吠陀經卷, 水瓶, 坐於白鵝漢莎之上", "filename": "set1_06_brahma.png"}, {"id": 7, "zh": "哈奴曼神猴", "en": "HANUMAN", "role": "忠誠、無畏勇氣、神通與護佑神", "symbols": "手托草藥神山, 拿著金剛寶杵 (Gada), 胸中展現羅摩聖像", "filename": "set1_07_hanuman.png"}, {"id": 8, "zh": "杜爾迦女神", "en": "DURGA", "role": "無敵正義、戰勝心魔守護母神", "symbols": "騎乘威嚴金色雄獅, 八臂持有各式吉祥法器, 散發降魔金光", "filename": "set1_08_durga.png"}, {"id": 9, "zh": "黑天克里希那", "en": "KRISHNA", "role": "神聖喜悅、愛與博伽梵歌智者", "symbols": "孔雀羽毛頭冠, 吹奏吸引萬物之竹笛, 溫馴小牛依偎身旁", "filename": "set1_09_krishna.png"}, {"id": 10, "zh": "羅摩神聖王者", "en": "RAMA", "role": "崇高德行、守法持道典範聖王", "symbols": "背負神聖科丹達長弓 (Kodanda), 王者威儀, 仁德慈愛之光", "filename": "set1_10_rama.png"}, {"id": 11, "zh": "雪山神女帕爾瓦蒂", "en": "PARVATI", "role": "慈愛、力量、奉獻與家庭母神", "symbols": "溫柔端莊面容, 托著象頭神小時候, 喜馬拉雅雪山金蓮花", "filename": "set1_11_parvati.png"}, {"id": 12, "zh": "室建陀戰神", "en": "KARTIKEYA", "role": "掃除阻礙、純潔武德與統帥之神", "symbols": "手持天神之矛 (Vel), 騎乘美麗開屏孔雀, 英氣勃發少俠姿態", "filename": "set1_12_kartikeya.png"}, {"id": 13, "zh": "因陀羅帝釋天", "en": "INDRA", "role": "天界雷雨、眾神之領袖", "symbols": "金剛杵 (Vajra), 騎乘六牙白象艾拉瓦達, 彩虹天門", "filename": "set2_01_indra.png"}, {"id": 14, "zh": "阿耆尼火神", "en": "AGNI", "role": "傳遞祈禱、淨化萬物神聖火神", "symbols": "雙面燃燒熾熱火炬, 騎乘金角公羊, 淨化一切雜質之神聖火焰", "filename": "set2_02_agni.png"}, {"id": 15, "zh": "伐樓那水天", "en": "VARUNA", "role": "天空與浩瀚海洋秩序主宰", "symbols": "神聖套索 (Pasha), 騎乘神獸摩伽羅 (Makara), 奔流清泉", "filename": "set2_03_varuna.png"}, {"id": 16, "zh": "蘇利耶太陽神", "en": "SURYA", "role": "生命活力、光明健康賜予者", "symbols": "七匹駿馬牽引之太陽金戰車, 雙手盛放金色蓮花", "filename": "set2_04_surya.png"}, {"id": 17, "zh": "伐由風神", "en": "VAYU", "role": "生命氣息普拉納 (Prana) 與清風之神", "symbols": "飄逸飛舞五彩飄帶, 騎乘奔騰敏捷羚羊, 手持白玉幡旗", "filename": "set2_05_vayu.png"}, {"id": 18, "zh": "俱吠陀北方財神", "en": "KUBERA", "role": "寶藏庫存、金銀珍寶守護主", "symbols": "抱著吐出寶石珍珠之鼬鼠 (Nakula), 滿溢金石袋, 寶冠富態喜相", "filename": "set2_06_kubera.png"}, {"id": 19, "zh": "閻摩法王", "en": "YAMA", "role": "正義守護、公平律法衡量之主", "symbols": "公正之法杖 (Danda), 騎乘沉穩大水牛, 澄澈不偏之心境", "filename": "set2_07_yama.png"}, {"id": 20, "zh": "迦樓羅大鵬金翅鳥", "en": "GARUDA", "role": "除毒避邪、天界翱翔神鳥使者", "symbols": "展開遮天蔽日純金雙翼, 威嚴金色鷹喙, 騰躍祥雲天界", "filename": "set2_08_garuda.png"}, {"id": 21, "zh": "南迪聖牛", "en": "NANDI", "role": "堅定信念、純真耐心伺服守護獸", "symbols": "佩戴銅鈴與花環之可愛純白公牛, 溫馴盤臥, 象徵無限忠實", "filename": "set2_09_nandi.png"}, {"id": 22, "zh": "伽摩愛神", "en": "KAMA", "role": "心靈吸引、真愛與浪漫和諧之神", "symbols": "以甘蔗製成的甜心弓, 蜜蜂連成的弓弦, 繁花五色愛之花箭", "filename": "set2_10_kama.png"}, {"id": 23, "zh": "檀梵陀梨阿育吠陀醫神", "en": "DHANVANTARI", "role": "治癒百病、長生不老仙露守護神", "symbols": "手托盛滿長生仙露甘露壺 (Amrita), 各色天然草藥, 慈愛白袍", "filename": "set2_11_dhanvantari.png"}, {"id": 24, "zh": "阿底提宇宙母神", "en": "ADITI", "role": "無邊無際、孕育星漢萬千之大母神", "symbols": "雙手托起璀璨星宿星系, 慈母光輝, 包容天地萬物之胸襟", "filename": "set2_12_aditi.png"}]}, "english": {"name": "不列顛與凱爾特阿瓦隆神話 (British & Celtic Arthurian Mythos)", "ancient_script": "歐甘樹文 (Ogham) 與古不列顛符號", "deities": [{"id": 1, "zh": "眾神之父達格達", "en": "DAGDA", "role": "豐產大鍋、生命轉化與大自然至高主神", "symbols": "無盡生命之鍋 (Coire Ansic), 生死巨木槌, 橡樹長袍", "filename": "set1_01_dagda.png"}, {"id": 2, "zh": "光輝萬藝之神盧格", "en": "LUGH", "role": "全能技藝、閃電投槍與百戰百勝光明神", "symbols": "不敗轟烈長矛 (Gáe Assail), 陽光盾牌, 金彩披風", "filename": "set1_02_lugh.png"}, {"id": 3, "zh": "凱爾特眾神之母達努", "en": "DANU", "role": "大地母親、生命清流與滋養繁衍母神", "symbols": "河流清泉, 滿載果實編籃, 翡翠大地冠冕", "filename": "set1_03_danu.png"}, {"id": 4, "zh": "聖火與詩意女神布莉姬特", "en": "BRIGID", "role": "永恆聖火、治癒藥草、詩歌靈感與鍛造女神", "symbols": "三叉金火焰, 聖十字麥草編 (Brigid's Cross), 治癒井", "filename": "set1_04_brigid.png"}, {"id": 5, "zh": "命運與三面預言烏鴉女神莫莉甘", "en": "MORRIGAN", "role": "預言、命運裁決與勇士守護幻化烏鴉之神", "symbols": "漆黑羽翼, 預言靈水, 雙手短劍", "filename": "set1_05_morrigan.png"}, {"id": 6, "zh": "銀手神王努阿達", "en": "NUADA", "role": "誓約王權、正義公正與不拔之神王", "symbols": "純銀打造神之義手, 光芒之劍 (Claíomh Solais), 王冠", "filename": "set1_06_nuada.png"}, {"id": 7, "zh": "歐甘文字與勇力之神奧格馬", "en": "OGMA", "role": "文字創造、符號奧秘與剛強意志之尊", "symbols": "刻有歐甘樹文的神木, 陽光之弓, 金色力帶", "filename": "set1_07_ogma.png"}, {"id": 8, "zh": "海濤與迷霧之王瑪納諾", "en": "MANANNÁN MAC LIR", "role": "浪花駿馬、神隱迷霧與彼世寶物守護神", "symbols": "海浪神駿寶馬, 隱形迷霧斗篷, 搖動平息風暴的金杯", "filename": "set1_08_manannan.png"}, {"id": 9, "zh": "綠野獸群之王塞爾努諾斯", "en": "CERNUNNOS", "role": "原始荒野、野獸守護與草木榮枯角神", "symbols": "巨大雄鹿雙角, 靈蛇, 金質頸環", "filename": "set1_09_cernunnos.png"}, {"id": 10, "zh": "白馬天后與仙鳥女神里安儂", "en": "RHIANNON", "role": "靈性駿馬、忍耐真情與撫慰仙樂天后", "symbols": "神駿純白飛馬, 治癒哀傷仙鳥, 金光羽翼", "filename": "set1_10_rhiannon.png"}, {"id": 11, "zh": "護國巨人之王布蘭", "en": "BRAN THE BLESSED", "role": "群島防衛、智慧長存與大愛犧牲巨人之尊", "symbols": "高聳入雲巨人身軀, 護佑城邦大盾, 琴樂豎琴", "filename": "set1_11_bran.png"}, {"id": 12, "zh": "彼世冥界之主阿拉溫", "en": "ARAWN", "role": "安溫淨土、靈魂歸宿與灰獵犬狩獵神王", "symbols": "紅耳白身神獵犬, 冥界灰袍, 霜角金權杖", "filename": "set1_12_arawn.png"}, {"id": 13, "zh": "萬木回春守護綠人", "en": "GREEN MAN", "role": "大自然呼吸、森林繁茂與生命循環生機之靈", "symbols": "綠葉交織神顏, 萌發藤蔓, 森林晨露", "filename": "set1_13_green_man.png"}, {"id": 14, "zh": "湖中仙女薇薇安", "en": "LADY OF THE LAKE", "role": "聖泉守護、神劍交付與湖光深邃仙后", "symbols": "托出水面之王者神劍, 水晶波紋, 睡蓮神冠", "filename": "set1_14_lady_of_lake.png"}, {"id": 15, "zh": "阿瓦隆九仙女首座摩根勒菲", "en": "MORGAN LE FAY", "role": "靈魂療癒、草藥仙術與迷霧島嶼引路仙姑", "symbols": "神聖九仙女法杖, 療癒百草藥鼎, 迷霧之舟", "filename": "set1_15_morgan_le_fay.png"}, {"id": 16, "zh": "橡樹林野大先知梅林原形", "en": "MYRDDIN WYLLT", "role": "觀星預言、自然溝通與萬古智慧賢者神靈", "symbols": "古老橡樹拐杖, 繁星占星盤, 貓頭鷹長老", "filename": "set1_16_myrddin.png"}, {"id": 17, "zh": "不列顛地脈守護紅龍", "en": "RED DRAGON", "role": "大地熱能、民族堅毅與守衛家國神龍", "symbols": "赤紅鱗甲神翼, 守護地心之火, 威嚴龍角", "filename": "set1_17_red_dragon.png"}, {"id": 18, "zh": "索爾茲伯里巨石星輪靈", "en": "STONEHENGE", "role": "夏至初陽、巨石長存與宇宙對齊古神靈", "symbols": "環形巨石門, 夏至穿透光柱, 星軌玉球", "filename": "set1_18_stonehenge.png"}, {"id": 19, "zh": "指引彼世純白神鹿", "en": "WHITE STAG", "role": "靈性追求、純潔引導與穿越維度神聖使者", "symbols": "發光純白毛皮, 如林神聖鹿角, 踏水如鏡蹄足", "filename": "set1_19_white_stag.png"}, {"id": 20, "zh": "阿瓦隆常青金蘋果之靈", "en": "AVALON APPLE", "role": "青春永駐、療癒無憂與至福安詳果神靈", "symbols": "黃金蘋果樹枝, 銀鈴微響, 芳香仙氣", "filename": "set1_20_avalon_apple.png"}, {"id": 21, "zh": "凱爾特天地海三元神結靈", "en": "TRIQUETRA SPIRIT", "role": "過去現在未來、海陸空三界平衡神符之靈", "symbols": "永不中斷三葉結, 旋轉金環, 元素光球", "filename": "set1_21_triquetra.png"}, {"id": 22, "zh": "命運呼嘯之石利亞法爾", "en": "LIA FÁIL", "role": "真王認定、大地認同與命運巨鳴聖石之靈", "symbols": "塔拉古老立石, 迴盪雲霄鳴響, 王者金光", "filename": "set1_22_lia_fail.png"}, {"id": 23, "zh": "誓約勝利聖劍之魂", "en": "EXCALIBUR SPIRIT", "role": "驅逐邪妄、光明裁決與正義王道聖劍之魂", "symbols": "黃金鑲寶石聖劍, 永不流血劍鞘, 破曉耀光", "filename": "set1_23_excalibur.png"}, {"id": 24, "zh": "至善光明神聖金杯之靈", "en": "HOLY GRAIL SPIRIT", "role": "心靈圓滿、永恆恩典與至高智慧聖杯之靈", "symbols": "散發七彩純淨聖光之金杯, 白鴿銜枝, 靈性甘泉", "filename": "set1_24_holy_grail.png"}]}, "french": {"name": "高盧凱爾特古代萬神殿 (Gallic Celtic Pantheon)", "ancient_script": "高盧文字 (Gaulish Lepontic Script) 與德魯伊古銘", "deities": [{"id": 1, "zh": "太陽神貝勒努斯", "en": "BELENUS", "role": "光明、太陽與日光溫泉療癒之神", "symbols": "日光金輪, 耀眼金冠, 治癒神泉", "filename": "set1_01_belenus.png"}, {"id": 2, "zh": "萬獸角神塞爾努諾斯", "en": "CERNUNNOS", "role": "自然、森林野獸與萬物豐饒之神", "symbols": "雄鹿巨角, 金色扭力項圈 (Torc), 羊頭神蛇", "filename": "set1_02_cernunnos.png"}, {"id": 3, "zh": "馬匹與旅者守護母神埃波娜", "en": "EPONA", "role": "白馬守護、旅行與靈魂引渡母神", "symbols": "純白神駿白馬, 豐饒角, 麥穗束", "filename": "set1_03_epona.png"}, {"id": 4, "zh": "雷霆與神輪之神塔拉尼斯", "en": "TARANIS", "role": "天宇雷暴與宇宙天輪掌管者", "symbols": "八輻輻條神輪, 閃電神矛, 烈焰風暴", "filename": "set1_04_taranis.png"}, {"id": 5, "zh": "部落誓約守護戰神圖塔蒂斯", "en": "TEUTATES", "role": "部族團結、誓約與防衛守護戰神", "symbols": "高盧青銅盾, 誓約神劍, 部落聖壇", "filename": "set1_05_teutates.png"}, {"id": 6, "zh": "豐收大地槌神蘇瑟洛斯", "en": "SUCELLUS", "role": "大地、森林酒釀與長壽恩典之神", "symbols": "長柄巨木槌, 小陶罐 (Olla), 狼皮斗篷", "filename": "set1_06_sucellus.png"}, {"id": 7, "zh": "聖谷家園水神南托蘇埃塔", "en": "NANTOSUELTA", "role": "河流山谷、家庭安定與繁榮女神", "symbols": "微型小屋神杖, 烏鴉, 蜜蜂與泉水", "filename": "set1_07_nantosuelta.png"}, {"id": 8, "zh": "塞納河源頭醫藥女神塞誇娜", "en": "SEQUANA", "role": "清澈聖泉、健康與除病水神", "symbols": "鴨型小神舟, 碧水玉瓶, 蓮花", "filename": "set1_08_sequana.png"}, {"id": 9, "zh": "富饒恩賜女神羅斯梅塔", "en": "ROSMERTA", "role": "商業繁盛、財富與穀物恩典女神", "symbols": "滿溢豐饒角, 神聖提籃, 雙翼使杖", "filename": "set1_09_rosmerta.png"}, {"id": 10, "zh": "雄辯雄音之神歐格米奧斯", "en": "OGMIOS", "role": "智慧口才、文字符文與指路明神", "symbols": "獅皮斗篷, 金鏈相連靈魂之耳, 弓箭", "filename": "set1_10_ogmios.png"}, {"id": 11, "zh": "青春與音樂神子馬普諾斯", "en": "MAPONOS", "role": "朝氣青春、音樂旋律與狩獵神尊", "symbols": "豎琴, 金色神弓, 森林獵犬", "filename": "set1_11_maponos.png"}, {"id": 12, "zh": "母熊山林守護女神阿爾提奧", "en": "ARTIO", "role": "荒野、熊族生機與勇氣守護女神", "symbols": "守護母熊, 果實籃, 橡樹枝", "filename": "set1_12_artio.png"}, {"id": 13, "zh": "智慧暖陽神泉女神蘇利斯", "en": "SULIS", "role": "地熱溫泉、洞察與眼疾治癒之神", "symbols": "冒泡熱泉神水, 貓頭鷹, 太陽光芒面具", "filename": "set1_13_sulis.png"}, {"id": 14, "zh": "日光療癒之神格蘭諾斯", "en": "GRANNUS", "role": "清晨日光、藥草與溫泉健康之神", "symbols": "光芒長矛, 藥草花環, 銅盆聖火", "filename": "set1_14_grannus.png"}, {"id": 15, "zh": "全能百藝之光盧格斯", "en": "LUGUS", "role": "千藝大宗師、商業與天界耀光神", "symbols": "貫穿雲霄長槍, 雙鴉神使, 工匠神錘", "filename": "set1_15_lugus.png"}, {"id": 16, "zh": "正義凱旋戰鴉女神卡圖波杜亞", "en": "CATUBODUA", "role": "守衛家園與驅逐黑暗烏鴉女神", "symbols": "漆黑神聖渡鴉, 青銅戰矛, 榮耀紫冠", "filename": "set1_16_catubodua.png"}, {"id": 17, "zh": "海港護航忠犬女神涅哈蓮尼亞", "en": "NEHALENNIA", "role": "航海安全、豐獲與忠誠守護女神", "symbols": "守護忠犬, 蘋果籃, 船舵與海浪", "filename": "set1_17_nehalennia.png"}, {"id": 18, "zh": "神聖純溪甘露水靈德瓦", "en": "DEVA", "role": "純淨水質、靈性沐浴與滋養水靈", "symbols": "水晶水滴, 睡蓮, 輕柔水霧", "filename": "set1_18_deva.png"}, {"id": 19, "zh": "德魯伊金色槲寄生靈", "en": "GOLDEN MISTLETOE", "role": "萬病解藥、神聖橡樹與宇宙連繫之靈", "symbols": "德魯伊金鐮刀, 白果槲寄生, 橡樹葉", "filename": "set1_19_mistletoe.png"}, {"id": 20, "zh": "破曉警醒高盧神雞", "en": "GALLIC ROOSTER", "role": "刺破黑暗、正氣與警覺光明聖禽", "symbols": "金色羽冠, 破曉朝陽, 高盧晨啼", "filename": "set1_20_gallic_rooster.png"}, {"id": 21, "zh": "卡爾尼克斯野豬戰號之靈", "en": "CARNYX SPIRIT", "role": "振奮勇氣、威懾敵害與天地共鳴之號", "symbols": "青銅長號, 咆哮野豬頭, 戰意金光", "filename": "set1_21_carnyx.png"}, {"id": 22, "zh": "普羅旺斯塔拉斯克守護靈獸", "en": "TARASQUE", "role": "河岸巨力、大地安定與伏魔靈獸", "symbols": "厚甲背刺, 獅首熊爪, 守護巨尾", "filename": "set1_22_tarasque.png"}, {"id": 23, "zh": "卡納克巨石陣星軌長老靈", "en": "CARNAC ALIGNMENTS", "role": "大地經絡、萬年巨石與星象對齊之靈", "symbols": "千枚立石花崗岩, 銀河星輝, 地脈靈光", "filename": "set1_23_carnac.png"}, {"id": 24, "zh": "布羅塞良德精靈森林仙靈", "en": "BROCÉLIANDE FAIRY", "role": "魔法清泉、永恆林海與希望幻化仙子", "symbols": "巴倫頓魔法之泉, 飄揚仙羽, 螢火光點", "filename": "set1_24_broceliande.png"}]}, "italian": {"name": "古羅馬與伊特魯里亞原生萬神殿 (Roman & Etruscan Pantheon)", "ancient_script": "古拉丁金石銘文 (Archaic Latin) 與伊特魯里亞古文字", "deities": [{"id": 1, "zh": "雙面門戶始祖雅努斯", "en": "JANUS", "role": "開端、轉折、門戶與未來過去守護神", "symbols": "雙面威嚴神顏, 金鑰匙, 指引權杖", "filename": "set1_01_janus.png"}, {"id": 2, "zh": "黃金時代農神薩圖恩", "en": "SATURN", "role": "豐盛農業、時光循環與和平盛世之神", "symbols": "彎月大鐮刀, 麥穗束, 歲月漏斗", "filename": "set1_02_saturn.png"}, {"id": 3, "zh": "永恆聖火灶神維斯塔", "en": "VESTA", "role": "家宅平安、不熄聖火與純潔凝聚女神", "symbols": "金杯聖火, 奉獻水罐, 白面紗", "filename": "set1_03_vesta.png"}, {"id": 4, "zh": "繁花盛開春神芙羅拉", "en": "FLORA", "role": "萬花吐蕊、青春欣欣向榮與大地生機女神", "symbols": "萬花冠冕, 盛開玫瑰花籃, 飄散花瓣", "filename": "set1_04_flora.png"}, {"id": 5, "zh": "五穀豐登大地母神刻瑞斯", "en": "CERES", "role": "農業繁榮、母性慈愛與秋收豐收母神", "symbols": "金色小麥穗, 罌粟花, 照耀夜空火把", "filename": "set1_05_ceres.png"}, {"id": 6, "zh": "正義防禦戰神瑪爾斯", "en": "MARS", "role": "農田邊界守護、勇氣與正義庇護神", "symbols": "羅馬長槍, 圓形圓盾, 神聖啄木鳥", "filename": "set1_06_mars.png"}, {"id": 7, "zh": "建城和平長老奎利努斯", "en": "QUIRINUS", "role": "城邦秩序、公民安居與誓約之神", "symbols": "和平橄欖權杖, 公民長袍, 榮譽冠", "filename": "set1_07_quirinus.png"}, {"id": 8, "zh": "果園林木女神波摩娜", "en": "POMONA", "role": "果樹修剪、果實成熟與園藝女神", "symbols": "果園修枝彎刀, 滿籃鮮果, 蘋果枝", "filename": "set1_08_pomona.png"}, {"id": 9, "zh": "四季變幻之神威圖努斯", "en": "VERTUMNUS", "role": "季節流轉、自然蛻變與繁花結果之神", "symbols": "葡萄藤冠, 四季果實, 變幻披風", "filename": "set1_09_vertumnus.png"}, {"id": 10, "zh": "命運之輪女神福爾圖娜", "en": "FORTUNA", "role": "機遇、好運流轉與命運之輪掌控女神", "symbols": "命運之輪 (Rota Fortunae), 豐饒角, 船舵", "filename": "set1_10_fortuna.png"}, {"id": 11, "zh": "台伯河聖水神父提伯里努斯", "en": "TIBERINUS", "role": "台伯河奔流、羅馬水源與渡船保護神", "symbols": "長鬚長袍水神, 蘆葦冠冕, 湧泉陶甕", "filename": "set1_11_tiberinus.png"}, {"id": 12, "zh": "森林牧群靈神福恩努斯", "en": "FAUNUS", "role": "山野荒林、牛羊繁殖與山歌神尊", "symbols": "七管排簫, 羚羊角, 綠葉林木", "filename": "set1_12_faunus.png"}, {"id": 13, "zh": "伊特魯里亞雷天神忒妮雅", "en": "TINIA", "role": "至高天空、雷霆霹靂與至尊王權天神", "symbols": "三叉雷霆電戟, 鷹杖, 紫金天袍", "filename": "set1_13_tinia.png"}, {"id": 14, "zh": "伊特魯里亞至高母后烏妮", "en": "UNI", "role": "宇宙庇護、婚姻、母愛與城邦守護母神", "symbols": "石榴, 鳳凰羽扇, 金星冠冕", "filename": "set1_14_uni.png"}, {"id": 15, "zh": "伊特魯里亞藝匠智慧曼爾瓦", "en": "MENRVA", "role": "巧手手工藝、發明、智慧與策劃女神", "symbols": "長矛盾牌, 織梭, 智慧貓頭鷹", "filename": "set1_15_menrva.png"}, {"id": 16, "zh": "誕生預言歌詠女神卡門塔", "en": "CARMENTA", "role": "新生兒祝福、母性安康與命運詩歌女神", "symbols": "羊皮紙預言卷軸, 搖籃, 晨星光環", "filename": "set1_16_carmenta.png"}, {"id": 17, "zh": "牧野牧民安康神帕勒斯", "en": "PALES", "role": "牧草茂盛、牲畜無病與牧野節慶守護神", "symbols": "迷迭香枝, 牧羊杖, 燃起驅病草火", "filename": "set1_17_pales.png"}, {"id": 18, "zh": "湖畔林野月光仙神狄亞娜", "en": "DIANA", "role": "內米林地、純潔月色與野生動物之神", "symbols": "銀色月光神弓, 林中牝鹿, 獵犬", "filename": "set1_18_diana.png"}, {"id": 19, "zh": "地脈地寶富饒神普魯托", "en": "PLUTO", "role": "地底寶藏、礦脈富足與大地歸宿之尊", "symbols": "雙叉黃金戟, 閃爍寶石, 地底金鑰", "filename": "set1_19_pluto.png"}, {"id": 20, "zh": "庫瑪依神諭先知之靈", "en": "CUMAEAN SIBYL", "role": "太陽神諭、預知未來與智慧聖言女先知", "symbols": "九卷神諭之書, 金色月桂葉, 預言神煙", "filename": "set1_20_sibyl.png"}, {"id": 21, "zh": "羅馬母狼守護神獸靈", "en": "CAPITOLINE WOLF", "role": "堅韌哺育、族裔庇佑與守護之靈", "symbols": "威嚴青銅母狼, 守護雙童, 榕樹綠蔭", "filename": "set1_21_she_wolf.png"}, {"id": 22, "zh": "羅馬神聖鷹旗天界戰靈", "en": "AQUILA", "role": "萬里遠瞻、榮耀必勝與凌霄威儀神鷹", "symbols": "純金展翅軍鷹, 閃電抓爪, 桂冠基座", "filename": "set1_22_aquila.png"}, {"id": 23, "zh": "雙子星守護騎神卡斯托耳與波魯克斯", "en": "DIOSCURI", "role": "航海指南、兄弟守護與騎術神將", "symbols": "雙子頂上晨星, 純白雙戰馬, 騎兵長矛", "filename": "set1_23_dioscuri.png"}, {"id": 24, "zh": "伊特魯里亞慈悲引渡翼女凡特", "en": "VANTH", "role": "靈魂撫慰、生死轉化與平靜引渡翼之女神", "symbols": "展開大雙翼, 照亮歸途火炬, 守護靈蛇", "filename": "set1_24_vanth.png"}]}, "spanish": {"name": "伊比利與巴斯克古代山海神話 (Iberian & Basque Mythology)", "ancient_script": "伊比利古代提形文字 (Iberian Script) 與巴斯克古符", "deities": [{"id": 1, "zh": "巴斯克萬物大地母神瑪麗", "en": "MARI", "role": "掌控氣象、群山雷雲與自然法則至高母神", "symbols": "雷電雲霧, 金色長髮, 雄偉山巒洞窟", "filename": "set1_01_mari.png"}, {"id": 2, "zh": "雷霆火龍風暴神蘇加爾", "en": "SUGAAR", "role": "雷電之火、暴風雨與群山貫通烈火神龍", "symbols": "環繞烈焰之龍蛇, 劈開山石霹靂, 火球", "filename": "set1_02_sugaar.png"}, {"id": 3, "zh": "密林守護巨靈巴薩璜", "en": "BASAJAUN", "role": "森林林木、農耕鐵器智慧與羊群守護巨人", "symbols": "茂密林木長鬚, 守護巨木杖, 金黃小麥種子", "filename": "set1_03_basajaun.png"}, {"id": 4, "zh": "黑夜守序之神高特修", "en": "GAUEKO", "role": "黑夜寧靜、星空守望與不可逾越規則之尊", "symbols": "漆黑斗篷, 夜行黑牛或神犬, 星光之眼", "filename": "set1_04_gaueko.png"}, {"id": 5, "zh": "朝陽普照女神埃古茲基", "en": "EGUZKI", "role": "破除幽暗、溫暖大地與賜福生機太陽女神", "symbols": "燦爛朝陽金輪, 驅邪金光, 向日葵芒", "filename": "set1_05_eguzki.png"}, {"id": 6, "zh": "安魂銀月女神伊拉爾吉", "en": "ILARGI", "role": "照亮歸途、亡魂安息與夢境指引月亮女神", "symbols": "皎潔銀月牙, 靜謐夜空, 水晶明鏡", "filename": "set1_06_ilargi.png"}, {"id": 7, "zh": "遠古天界雷霆巨尊奧爾齊", "en": "ORTZI", "role": "穹頂之天、雷雲轟鳴與晴雨主宰大天神", "symbols": "青天神弓, 滾滾雷雲, 天際金光", "filename": "set1_07_ortzi.png"}, {"id": 8, "zh": "盧西塔尼亞療癒神恩達羅", "en": "ENDOVELLICUS", "role": "預言夢境、醫藥除病與心靈平安主神", "symbols": "聖林野豬守護獸, 泉水藥草, 預言神床", "filename": "set1_08_endovellicus.png"}, {"id": 9, "zh": "伊比利復甦與冥府女神阿塔埃西娜", "en": "ATAECINA", "role": "冬去春來、生命復甦與地底安寧女神", "symbols": "柏樹枝, 守護母山羊, 綻放春花", "filename": "set1_09_ataecina.png"}, {"id": 10, "zh": "聚落守護盟約戰神班迪亞", "en": "BANDUA", "role": "誓言立約、族群庇佑與防衛戰神", "symbols": "伊比利弧形短劍 (Falcata), 圓盾, 守護界石", "filename": "set1_10_bandua.png"}, {"id": 11, "zh": "崇山聖水甘泉女神納比亞", "en": "NABIA", "role": "瀑布清泉、山溪與森林豐饒女神", "symbols": "甘泉石罐, 林間白鹿, 水波靈光", "filename": "set1_11_nabia.png"}, {"id": 12, "zh": "家園地界守護女神特雷巴倫納", "en": "TREBARUNA", "role": "宗族庇護、圍牆堅實與門前平安女神", "symbols": "石造城垛微縮, 守護神燭, 橄欖枝", "filename": "set1_12_trebaruna.png"}, {"id": 13, "zh": "牧群獨眼巨靈塔爾塔洛", "en": "TARTALO", "role": "巨大山巒、高山牧場與放牧神靈", "symbols": "額前洞察獨眼, 牧羊大金鈴, 巨石石堆", "filename": "set1_13_tartalo.png"}, {"id": 14, "zh": "山嵐呼嘯風之精靈琴切斯特羅", "en": "CHINCHESTRO", "role": "山谷微風、推散陰霾與送爽氣流精靈", "symbols": "旋轉風車葉, 輕盈飛羽, 山嵐氣息", "filename": "set1_14_chinchestro.png"}, {"id": 15, "zh": "金梳梳髮溪流仙女拉米亞", "en": "LAMIAK", "role": "山溪水潭、建造石橋與歌聲療癒仙靈", "symbols": "純金神梳, 柔順金髮, 清澈潭水", "filename": "set1_15_lamiak.png"}, {"id": 16, "zh": "門楣辟邪金花埃古茲基洛雷", "en": "EGUZKI-LORE", "role": "抵禦邪祟、安宅避險與太陽神力化身神花", "symbols": "銀薊乾花 (Carlina), 守護大門, 金芒光盾", "filename": "set1_16_eguzki_lore.png"}, {"id": 17, "zh": "赫庫利斯之塔燈塔海靈", "en": "TOWER OF HERCULES", "role": "大洋航程、永恆指引與燈火守護海神靈", "symbols": "千載石塔燈火, 奔騰大西洋海浪, 領航海燕", "filename": "set1_17_tower_hercules.png"}, {"id": 18, "zh": "巨石金泉施咒仙女穆拉", "en": "MOURA", "role": "古石寶藏、魔法試煉與命運賜福山泉女仙", "symbols": "花崗巨石巨石陣, 金絲線團, 清泉倒影", "filename": "set1_18_moura.png"}, {"id": 19, "zh": "熱情守家綠精靈杜恩德", "en": "DUENDE", "role": "家園靈動、佛朗明哥神秘靈魂與狂熱精靈", "symbols": "尖頂小紅帽, 撥動吉他木琴, 躍動金火花", "filename": "set1_19_duende.png"}, {"id": 20, "zh": "塔爾提索斯黃金神牛", "en": "TARTESSOS BULL", "role": "遠古富裕、大洋寶藏與無盡豐沛神牛尊", "symbols": "純金牛角, 雙斧神符 (Labrys), 金銀飾牌", "filename": "set1_20_tartessos_bull.png"}, {"id": 21, "zh": "庇里牛斯山脈雪峰仙靈", "en": "PYRENE", "role": "萬年雪山、純潔冰川與高峰庇護仙靈", "symbols": "白雪山巔冠冕, 高山雪絨花, 冰藍氣流", "filename": "set1_21_pyrene.png"}, {"id": 22, "zh": "努曼西亞不屈守護盾靈", "en": "NUMANTIA SHIELD", "role": "堅貞勇氣、永不屈服與英勇護衛之魂", "symbols": "紅銅鑲嵌圓盾, 燃燒不滅之火, 勇士羽飾", "filename": "set1_22_numantia.png"}, {"id": 23, "zh": "瓜達爾基維爾聖河水神靈", "en": "BETIS RIVER SPIRIT", "role": "橄欖油豐產、灌溉平原與金黃橘林水神", "symbols": "橄欖花環, 金黃甜橙, 碧綠灌溉渠", "filename": "set1_23_betis.png"}, {"id": 24, "zh": "世界盡頭費尼斯特雷落日靈", "en": "FINISTERRE SUN", "role": "旅程圓滿、洗滌塵勞與明日新生海角神靈", "symbols": "陸地終點界石, 金黃墜海夕陽, 淨化貝殼", "filename": "set1_24_finisterre.png"}]}, "inca_quechua": {"name": "印加帝國與安地斯山神諭 (Inca Quechua)", "ancient_script": "Quipu Knots & Tocapu (奇普結繩文字/幾何方格織紋)", "deities": [{"id": 1, "zh": "太陽神印蒂", "en": "INTI", "role": "印加至高尊神、生命與光照萬代之源", "symbols": "純金光芒面盤 (Inti Sun Mask), 射出二十四道烈焰金芒, 庫斯科太陽神殿", "filename": "set1_01_inti.png"}, {"id": 2, "zh": "大地之母帕查瑪瑪", "en": "PACHAMAMA", "role": "哺育萬物、孕育大地與山川生命之母", "symbols": "懷抱高原彩色玉米與五彩馬鈴薯, 梯田蔓延至天際, 慈祥母性眼眸", "filename": "set1_02_pachamama.png"}, {"id": 3, "zh": "創世神維拉科查", "en": "VIRACOCHA", "role": "從提提卡卡湖走出的萬物創造者", "symbols": "手持雙神杖, 伴隨太陽與月亮, 頭戴太陽皇冠從聖湖波濤中昇華", "filename": "set1_03_viracocha.png"}, {"id": 4, "zh": "月亮女神瑪瑪基亞", "en": "MAMA KILLA", "role": "銀白夜空、潮汐與守護女性安康之神", "symbols": "純銀月亮圓盤面飾, 溫柔散發清涼銀輝, 銀色紡錘", "filename": "set1_04_mama_killa.png"}, {"id": 5, "zh": "雷電風雨伊利亞帕", "en": "ILLAPA", "role": "掌握天際閃電、降下及時甘霖雨神", "symbols": "揮動金投石索 (Sling) 擊打出雷鳴, 閃電劃破天際, 雨露潤澤梯田", "filename": "set1_05_illapa.png"}, {"id": 6, "zh": "海洋湖泊瑪瑪科查", "en": "MAMA COCHA", "role": "寧靜湖水、漁業與水域之母", "symbols": "提提卡卡湖蘆葦小舟, 晶瑩剔透藍寶石湖水波光, 守護海鷗", "filename": "set1_06_mama_cocha.png"}, {"id": 7, "zh": "奧桑加特聖山之靈", "en": "APU AUSANGATE", "role": "守護安地斯高原羊駝、純淨雪山之神", "symbols": "彩虹山七彩岩層, 巍峨白雪皚皚雪峰, 守護金色羊駝群", "filename": "set1_07_apu_ausangate.png"}, {"id": 8, "zh": "安地斯天界神鷹", "en": "ANDES CONDOR", "role": "連通天界與人間之至高神鳥使者", "symbols": "展開巨大雙翼盤旋於深邃科爾卡大峽谷之上, 潔白頸羽, 銳利天眼", "filename": "set1_08_condor_huanacauri.png"}, {"id": 9, "zh": "庫斯科神聖美洲獅", "en": "PUMA", "role": "人間現世實力、敏捷與力量守護神", "symbols": "庫斯科古城俯瞰美洲獅輪廓, 敏捷矯健身姿, 薩克塞華曼巨石陣", "filename": "set1_09_puma_cusco.png"}, {"id": 10, "zh": "阿馬魯雙頭羽龍", "en": "AMARU", "role": "地下世界與通天甘霖智慧之神龍", "symbols": "長有鳥首羽翼的巨大水龍, 盤繞在雪山與彩虹之間, 掌管深泉", "filename": "set1_10_amaru_serpent.png"}, {"id": 11, "zh": "地下寶藏蘇帕伊", "en": "SUPAY", "role": "安地斯山地底金銀礦脈保護神", "symbols": "手持金礦原石與白銀結晶, 洞穴神秘晶石微光, 守護採礦者安全", "filename": "set1_11_supay.png"}, {"id": 12, "zh": "玉米豐盛女神瑪瑪薩拉", "en": "MAMA SARA", "role": "安地斯主食、家庭溫飽與滋養女神", "symbols": "包裹在彩色外皮中的黃金大玉米, 穿著傳統安地斯毛毯披肩 (Aguayo)", "filename": "set1_12_mama_sara.png"}, {"id": 13, "zh": "古柯葉靈性健康女神", "en": "MAMA COCA", "role": "消除疲勞、高山適應與祈福占卜之靈", "symbols": "翠綠圓潤古柯葉片, 用於祈禱的傳統小布袋, 治癒身心溫暖微風", "filename": "set2_01_mama_coca.png"}, {"id": 14, "zh": "晨星金星女神查斯卡", "en": "CHASKA", "role": "拂曉第一道曙光、希望與黎明使者", "symbols": "金色晨星閃爍於額頭, 梳理黎明微光金髮, 驅散高山寒冷暗夜", "filename": "set2_02_chaska_dawn.png"}, {"id": 15, "zh": "銀河繁星女神", "en": "QOYLLUR", "role": "夜空星漢星座、導航歲時農耕之星", "symbols": "由黑色美洲駝星座組成的銀河拱橋, 灑下萬千繁星鑽石微光", "filename": "set2_03_qoyllur_stars.png"}, {"id": 16, "zh": "帕里亞卡卡風暴造山神", "en": "PARIACACA", "role": "擊退乾旱、開鑿引水渠水利之神", "symbols": "五隻神鷹羽毛冠, 降下滂沱甘雨, 滋潤乾涸安地斯梯田", "filename": "set2_04_pariacaca.png"}, {"id": 17, "zh": "金銀庫脈守護金蛇", "en": "URCAGUARY", "role": "珍寶掩藏地底、唯德行高尚者可獲之靈", "symbols": "鹿頭蛇身的黃金守護獸, 盤繞在純金印加雕像寶庫之中", "filename": "set2_05_urcaguary.png"}, {"id": 18, "zh": "滿載福氣埃克科矮神", "en": "EKEKO", "role": "有求必應、背負滿滿生活物資富足神", "symbols": "掛滿微縮房屋、鈔票、糧食與小鍋爐之可愛笑顏矮人, 嘴刁祈福香煙", "filename": "set2_06_ekeko.png"}, {"id": 19, "zh": "安地斯小羊駝金絲神使", "en": "VICUÑA", "role": "世間最細膩溫暖絨毛、純潔高原精靈", "symbols": "奔跑在金色草甸上的金黃小羊駝, 眼神溫柔如水, 藍天白雲襯托", "filename": "set2_07_vicuna_spirit.png"}, {"id": 20, "zh": "印加階梯聖十字靈", "en": "CHAKANA", "role": "下界人間天界三層宇宙和諧符號", "symbols": "十二個轉角階梯狀綠松石十字架, 中心圓孔直通宇宙本源", "filename": "set2_08_chakana_cross.png"}, {"id": 21, "zh": "馬丘比丘雲巔守護祭司", "en": "MACHU PICCHU", "role": "雲霧石城、天人合一奇蹟之守望者", "symbols": "懷納比丘雪山與馬丘比丘石城全景, 雲海翻騰, 手托太陽神石", "filename": "set2_09_machu_picchu.png"}, {"id": 22, "zh": "提提卡卡聖湖日光使", "en": "TITICACA SUN", "role": "印加始祖誕生聖地、平靜如鏡之湖靈", "symbols": "蘆葦浮島 (Uros), 搖曳蘆葦小艇, 蔚藍高原湖面倒映白雪皚皚", "filename": "set2_10_lake_titicaca.png"}, {"id": 23, "zh": "拴日石光陰守護神符", "en": "INTIHUATANA", "role": "定住太陽光輝、順應春分秋分天體律動", "symbols": "精確琢磨的天然原石日晷柱, 在冬至精準投射陰影, 牽住金色日光", "filename": "set2_11_intihuatana.png"}, {"id": 24, "zh": "奇普結繩大記事官", "en": "QUIPU MASTER", "role": "萬事有帳、秩序井然、精準記錄之官", "symbols": "手持五彩結繩奇普 (Quipu), 繩結記錄著星辰運轉與糧倉豐盛", "filename": "set2_12_quipu_master.png"}]}, "mesoamerica": {"name": "瑪雅與阿茲特克神諭 (Maya & Aztec)", "ancient_script": "Maya Glyphs (瑪雅象形文字塊)", "deities": [{"id": 1, "zh": "羽蛇神庫庫爾坎", "en": "QUETZALCOATL", "role": "風、知識、金星與創世至高守護神", "symbols": "生有一對純青綠羽翼的金色巨龍蛇身, 隨風盤旋金字塔頂, 祥和智慧面容", "filename": "set1_01_quetzalcoatl.png"}, {"id": 2, "zh": "甘霖雨神恰克", "en": "CHAAC", "role": "掌管雷電與及時雨水之瑪雅巨神", "symbols": "長有捲曲長鼻, 手持閃電金斧敲擊雲層降下甘霖, 碧藍水滴環繞", "filename": "set1_02_chaac.png"}, {"id": 3, "zh": "大賢天神伊察姆納", "en": "ITZAMNA", "role": "文字發明、醫藥曆法與至高天界統治者", "symbols": "慈祥長者容貌, 手捧瑪雅象形古折疊卷軸 (Codex), 點亮智慧之燭", "filename": "set1_03_itzamna.png"}, {"id": 4, "zh": "第五太陽神托納蒂烏", "en": "TONATIUH", "role": "阿茲特克太陽曆法核心、無盡生機與光熱", "symbols": "阿茲特克太陽石中心臉譜, 吐出象徵真理之舌, 照耀天地四方紅日", "filename": "set1_04_tonatiuh.png"}, {"id": 5, "zh": "蜂鳥戰神維齊洛波奇特利", "en": "HUITZILOPOCHTLI", "role": "堅定意志、太陽破曉迎敵之戰將", "symbols": "頭戴青綠蜂鳥羽冠, 手持熾焰火蛇之杖 (Xiuhcoatl), 守護特諾奇蒂特蘭", "filename": "set1_05_huitzilopochtli.png"}, {"id": 6, "zh": "黑曜石煙霧鏡之神", "en": "TEZCATLIPOCA", "role": "洞悉人心善惡、魔法、夜空與命運轉折", "symbols": "胸前佩戴拋光黑曜石圓鏡, 鏡中升起神秘煙霧, 敏銳美洲豹隨侍", "filename": "set1_06_tezcatlipoca.png"}, {"id": 7, "zh": "彩虹月亮女神伊絲契爾", "en": "IXCHEL", "role": "紡織、生育、草藥與天界彩虹女神", "symbols": "倒轉天壺傾倒恩賜雨水, 身披七色彩虹披巾, 伴隨聰慧白兔", "filename": "set1_07_ixchel.png"}, {"id": 8, "zh": "高山雷雨特拉洛克", "en": "TLALOC", "role": "阿茲特克大地滋潤、泉水與生命之泉主", "symbols": "圓圓眼鏡蛇環眼眸, 虎牙, 手中湧出純淨泉水, 滋養玉米梯田", "filename": "set1_08_tlaloc.png"}, {"id": 9, "zh": "蛇裙大地母神科特利奎", "en": "COATLICUE", "role": "誕生群星與萬物繁育之慈悲大地母體", "symbols": "交織雙蛇化為神聖守護面容, 繁育生機, 守護天地和諧", "filename": "set1_09_coatlicue.png"}, {"id": 10, "zh": "萬物復甦之神西佩托特克", "en": "XIPE TOTEC", "role": "脫去陳舊外殼、迎來破繭重生之春", "symbols": "身著象徵種子發芽的金黃外袍, 手握金黃玉米杖, 帶來萬物蓬勃生機", "filename": "set1_10_xipe_totec.png"}, {"id": 11, "zh": "玉米神森特奧特爾", "en": "CENTEOTL", "role": "主食滋養、純樸溫飽與民生守護神", "symbols": "頭戴長有飽滿金玉米頭飾, 手捧純金玉米棒, 笑容燦爛", "filename": "set1_11_centeotl.png"}, {"id": 12, "zh": "翡翠裙碧水女神", "en": "CHALCHIUHTLICUE", "role": "河流、清泉、新生兒洗滌祝福女神", "symbols": "由珍貴翡翠玉石串成的裙襬, 乘著清澈河流向前奔流, 護佑新生", "filename": "set1_12_chalchiuhtlicue.png"}, {"id": 13, "zh": "正陽獵鷹神基尼奇阿豪", "en": "KINICH AHAU", "role": "瑪雅白晝正午赤陽之神", "symbols": "獵鷹銳利金瞳, 吐出太陽花圖騰, 正午熾烈陽光驅散密林潮濕", "filename": "set2_01_kinich_ahau.png"}, {"id": 14, "zh": "密林野生動物之神", "en": "YUM KAAX", "role": "熱帶雨林生態和諧、保護獵人神", "symbols": "頭戴植物藤蔓花冠, 手持農作小鏟, 身邊圍繞野生小貘與鸚鵡", "filename": "set2_02_yum_kaax.png"}, {"id": 15, "zh": "繁花羽毛女神索奇奎察爾", "en": "XOCHIQUETZAL", "role": "美麗、繪畫、織錦與浪漫之女神", "symbols": "金萬壽菊花冠, 斑斕鳳蝶與蜂鳥環繞身旁, 巧手編織彩虹花環", "filename": "set2_03_xochiquetzal.png"}, {"id": 16, "zh": "古老郊狼音樂舞蹈之神", "en": "HUEHUECOYOTL", "role": "擺脫死板束縛、靈動應變與歡慶狂歡", "symbols": "敲著木鼓 (Huehuetl) 之可愛土狼面神, 吹響海螺號角, 載歌載舞", "filename": "set2_04_huehuecoyotl.png"}, {"id": 17, "zh": "鳳尾綠咬鵑天界神使", "en": "QUETZAL", "role": "自由自在、不容拘束之崇高靈羽神鳥", "symbols": "胸口赤紅、長長青翠碧綠尾羽在空中飄舞的珍貴神鳥, 翱翔金字塔", "filename": "set2_05_quetzal_bird.png"}, {"id": 18, "zh": "黑夜美洲豹戰將之魂", "en": "JAGUAR WARRIOR", "role": "暗夜潛行、處變不驚之定力勇士", "symbols": "身披斑斕美洲豹皮戰甲, 手握黑曜石木劍 (Macuahuitl), 目光炯炯", "filename": "set2_06_jaguar_warrior.png"}, {"id": 19, "zh": "破曉雄鷹勇士之靈", "en": "EAGLE WARRIOR", "role": "迎向朝陽、高空俯瞰戰局之統帥", "symbols": "戴著張開長喙的鷹頭金盔, 身負純白飛羽戰盾, 展翅凌空", "filename": "set2_07_eagle_warrior.png"}, {"id": 20, "zh": "瑪雅曆法神聖時輪使", "en": "CALENDAR WHEEL", "role": "洞見週期循環、天時節點掌握大師", "symbols": "雙重同心旋轉之瑪雅卓爾金曆法齒輪, 金色刻槽精準契合運轉", "filename": "set2_08_calendar_wheel.png"}, {"id": 21, "zh": "帕卡爾翡翠面具永生尊", "en": "JADE MASK", "role": "帕倫克古城王權永生、青翠不凋之英靈", "symbols": "由二百塊純綠翡翠拼組而成之帝王面具, 貝殼黑曜石鑲嵌深邃之眼", "filename": "set2_09_jade_mask.png"}, {"id": 22, "zh": "天然聖井甘泉水靈", "en": "HOLY CENOTE", "role": "通往地下神界、帶來滋養之藍寶石聖泉", "symbols": "圓形天然石灰岩溶洞, 垂下萬千常青樹藤, 陽光直射湛藍清泉湖心", "filename": "set2_10_cenote_well.png"}, {"id": 23, "zh": "波波卡特佩特火山雪山神", "en": "VOLCANO GOD", "role": "沉睡巨神、巍峨屹立、守護墨西哥谷地", "symbols": "頂部飄浮輕柔白煙之雪白火山, 伴隨沉睡美人雪山 (Iztaccihuatl)", "filename": "set2_11_popocatepetl.png"}, {"id": 24, "zh": "春分光影蛇梯神廟使", "en": "CHICHEN ITZA", "role": "天地精準對齊、春分降臨光蛇下凡吉兆", "symbols": "庫庫爾坎九層金字塔台階, 在夕陽下由陰影形成蛇身蜿蜒而下的奇蹟", "filename": "set2_12_chichen_itzan.png"}]}, "persian": {"name": "波斯瑣羅亞斯德光明神話 (Persian Zoroastrian Mythos)", "ancient_script": "Old Persian Cuneiform (古波斯楔形文字)", "deities": [{"id": 1, "zh": "阿胡拉·馬茲達", "en": "AHURA MAZDA", "role": "至高光明、全善、智慧與宇宙造化主", "symbols": "法拉瓦哈金色翼輪光環, 善思善言善行三層羽翼, 手持誓約金指環", "filename": "set1_01_ahura_mazda.png"}, {"id": 2, "zh": "密特拉太陽契約神", "en": "MITHRA", "role": "光芒、守信、盟約與驅散虛假神使", "symbols": "頭頂燦爛日光芒, 手持黃金雙頭釘頭槌 (Mace), 驅趕陰霾之金戰車", "filename": "set1_02_mithra.png"}, {"id": 3, "zh": "阿娜希塔清泉女神", "en": "ANAHITA", "role": "純潔、生命之水、繁衍與豐饒女神", "symbols": "頭戴八角金冠飾八星, 身披獺皮名貴斗篷, 傾倒純淨天界生命之水", "filename": "set1_03_anahita.png"}, {"id": 4, "zh": "席摩鳥神話醫藥鳳凰", "en": "SIMURGH", "role": "庇佑英雄、通曉古今之千年神鳥", "symbols": "長有孔雀般斑斕羽翎、獅頭雙爪之巨鳥, 落下可治癒百病之神聖羽毛", "filename": "set1_04_simurgh.png"}, {"id": 5, "zh": "阿塔爾永恆聖火之靈", "en": "ATAR", "role": "神聖純淨之火、照亮黑暗、直達神意", "symbols": "精緻黃金火壇 (Ateshgah), 燃燒不熄之純淨金紅火焰, 香木甘香", "filename": "set1_05_atar.png"}, {"id": 6, "zh": "斯彭塔·阿爾麥蒂大地母神", "en": "SPENTA ARMAITI", "role": "虔敬、博愛、寬容與大地之守護天使", "symbols": "雙手撫摸翠綠大地, 繁花自掌心萌發, 散發慈母般寧靜祥和", "filename": "set1_06_spenta_armaiti.png"}, {"id": 7, "zh": "沃胡·馬納善思天使", "en": "VOHU MANAH", "role": "善良意念、清晰思維與牲畜守護神", "symbols": "純白神聖法衣, 溫柔撫摸純白神牛, 心靈澄澈透明如水晶", "filename": "set1_07_vohu_manah.png"}, {"id": 8, "zh": "阿沙·瓦希什塔真理天使", "en": "ASHA VAHISHTA", "role": "至善真理、宇宙法則與烈火之主", "symbols": "象徵真理與秩序之金輪, 烈火護體, 照亮是非曲直", "filename": "set1_08_asha_vahishta.png"}, {"id": 9, "zh": "克沙特拉王權天使", "en": "KHSHATHRA", "role": "公義統治、堅定實力與金屬之主", "symbols": "精美黃金戰盔, 守護天下蒼生長盾, 象徵正義王權之節杖", "filename": "set1_09_khshathra_vairya.png"}, {"id": 10, "zh": "哈烏瓦塔特健全女神", "en": "HAURVATAT", "role": "身心完滿、健康無恙與水澤女神", "symbols": "清澈溪流湧泉, 蓮花水波, 帶來全方位圓滿無缺之神水", "filename": "set1_10_haurvatat.png"}, {"id": 11, "zh": "阿梅雷塔特長生女神", "en": "AMERETAT", "role": "不朽、常青生命與植物守護女神", "symbols": "手持常青不凋絲柏樹枝, 結滿甜蜜果實, 賦予生命永恆活力", "filename": "set1_11_ameretat.png"}, {"id": 12, "zh": "斯拉奧沙良知天使", "en": "SRAOSHA", "role": "傾聽善言、虔誠守戒、驅散夜魔天使", "symbols": "金雞破曉啼鳴 (象徵喚醒世人), 金色權杖, 晝夜守護凡人安睡", "filename": "set1_12_sraosha.png"}, {"id": 13, "zh": "蒂什特里亞天狼星雨神", "en": "TISHTRYA", "role": "擊退乾旱、帶來豐沛降雨之白馬星神", "symbols": "長有金蹄之純白神馬, 騰躍於浩瀚星海, 掀起傾盆甘霖化解旱象", "filename": "set2_01_tishtrya.png"}, {"id": 14, "zh": "豪麻長生仙草神", "en": "HAOMA", "role": "賜予清晰智慧、治癒疾病之神聖靈草", "symbols": "翠綠發光神聖草莖, 搗製長生仙汁之黃金臼杵, 馥郁清香", "filename": "set2_02_haoma.png"}, {"id": 15, "zh": "亞茲達光明守護天使聖眾", "en": "YAZATAS", "role": "光明助道、美德庇護與天界守護神聖使者", "symbols": "光輝羽翼, 金色光芒花環, 芬芳百合", "filename": "set1_15_yazatas.png"}, {"id": 16, "zh": "天狼星化身神駿雨神蒂什特里亞", "en": "TISHTRYA", "role": "破除旱災、甘霖降世與星辰之神", "symbols": "純白神駿天馬, 金鬃金蹄, 晶瑩甘霖", "filename": "set1_16_tishtrya.png"}, {"id": 17, "zh": "降伏幽暗神話古王塔赫穆拉斯", "en": "TAHMURAS", "role": "馴服猛獸、平息邪妄與文明守護之尊", "symbols": "神聖天馬鞍韁, 避邪金印, 威嚴神角", "filename": "set1_17_tahmuras.png"}, {"id": 18, "zh": "胡瑪吉祥幸福神鳥", "en": "HUMA BIRD", "role": "永不停歇飛翔、影子拂過即帶來好運", "symbols": "雙翼永恆翱翔高空之彩鳳, 誰的頭頂掠過其陰影便能加冕稱王", "filename": "set2_06_huma_bird.png"}, {"id": 19, "zh": "波斯波利斯雙頭雙翼獅鷲", "en": "HOMA GRIFFIN", "role": "宮殿樑柱頂端之守護神獸、王城尊嚴", "symbols": "背靠背雙鷹首雙翼獅身石雕柱頭, 昂首挺胸守護萬國之門", "filename": "set2_07_persepolis_griffin.png"}, {"id": 20, "zh": "法拉瓦哈善行靈魂神符", "en": "FARAVAHAR", "role": "善思善言善行、靈魂崇高與神聖光明光翼", "symbols": "雙翼太陽飛輪, 握持誓約金環, 智慧長者像", "filename": "set1_20_faravahar.png"}, {"id": 21, "zh": "設拉子夜鶯與玫瑰花神", "en": "NIGHTINGALE", "role": "哈菲茲詩歌中吟詠真愛之精靈", "symbols": "停在金黃玫瑰枝頭婉轉歌唱之小夜鶯, 花瓣芬芳, 詩卷流芳", "filename": "set2_09_shiraz_nightingale.png"}, {"id": 22, "zh": "良知化身美麗仙女達埃娜", "en": "DAENA", "role": "由個人一生善行凝聚而成之美麗導航者", "symbols": "純白長袍、散發芬芳清香之絕美少女, 牽引善行靈魂走過天橋", "filename": "set2_10_daena_maiden.png"}, {"id": 23, "zh": "欽瓦特裁決天橋使", "en": "CHINVAT BRIDGE", "role": "分辨善惡、使善良者平步青雲之橋", "symbols": "通向天堂樂園之金光大道橋樑, 善良者走過寬廣如原野", "filename": "set2_11_chinvat_bridge.png"}, {"id": 24, "zh": "卡什馬爾神聖常青古柏", "en": "SACRED CYPRESS", "role": "傲然挺拔、四季不凋、象徵自由與長壽", "symbols": "直插雲霄之翠綠筆直古柏樹, 枝葉長青, 抵禦風霜堅韌不拔", "filename": "set2_12_cypress_kashmar.png"}]}, "russian": {"name": "斯拉夫自然與精靈神話 (Slavic Native Mythology)", "ancient_script": "Old Cyrillic / Glagolitic (古格拉哥里/早期西里爾文字)", "deities": [{"id": 1, "zh": "雷電戰神佩倫", "en": "PERUN", "role": "雷鳴、斧鉞、正義與古老橡樹之主", "symbols": "佩倫戰斧 (Axe of Perun), 閃電霹靂火花, 神聖橡樹葉冠", "filename": "set1_01_perun.png"}, {"id": 2, "zh": "大地紡織母神莫科什", "en": "MOKOSH", "role": "命運編織、女性、羊毛與濕潤大地母神", "symbols": "手中金紡錘線軸, 盛裝豐收羊毛陶缽, 溫和母性面容", "filename": "set1_02_mokosh.png"}, {"id": 3, "zh": "森林牛羊財富神韋萊斯", "en": "VELES", "role": "大地低處、森林野獸、財富與音樂之神", "symbols": "頭戴長有茸毛之牛角冠, 抱著古老俄式古斯里琴 (Gusli), 伴隨黑熊", "filename": "set1_03_veles.png"}, {"id": 4, "zh": "賜福太陽神達日博格", "en": "DAZHBOG", "role": "陽光燦爛、賜予萬物財富與溫飽神", "symbols": "純金光芒圓形盾牌, 白馬金鬃日戰車, 帶來豐收麥田", "filename": "set1_04_dazhbog.png"}, {"id": 5, "zh": "春回大地美麗女神拉達", "en": "LADA", "role": "愛、青春、歡樂、和諧與婚姻女神", "symbols": "金黃麥穗編織花環, 懷抱一對白斑鳩, 盛開的白樺樹嫩葉", "filename": "set1_05_lada.png"}, {"id": 6, "zh": "天火鍛造之神斯瓦羅格", "en": "SVAROG", "role": "創造日月、金屬鍛造與天界鐵匠神", "symbols": "巨大的天火鐵砧, 敲打出星辰之鐵鎚, 鍛造神聖婚禮指環", "filename": "set1_06_svarog.png"}, {"id": 7, "zh": "八方狂風祖靈斯特里博格", "en": "STRIBOG", "role": "掌握四季風向、吹散烏雲之大風神", "symbols": "吹拂清風之大風袋, 飄散的白雲, 翱翔蒼空的金鷹", "filename": "set1_07_stribog.png"}, {"id": 8, "zh": "金羽火鳥願望使者", "en": "FIREBIRD", "role": "帶來無上幸運、照亮暗夜之神話火鳥", "symbols": "如純金烈焰般耀眼羽毛, 口中銜著長生金蘋果, 尾羽流光溢彩", "filename": "set1_08_firebird.png"}, {"id": 9, "zh": "家族血脈始祖羅德", "en": "ROD", "role": "生命種子、祖先庇佑與家族繁衍守護神", "symbols": "根深葉茂的生命之樹, 祖先守護光環, 牽引新生兒之金線", "filename": "set1_09_rod.png"}, {"id": 10, "zh": "命運星位雙姝女神", "en": "ROZHANITSY", "role": "降生祝福、賜予命運吉凶雙女神", "symbols": "手托天體星斗, 為新生兒鋪灑祝福鮮花, 白天鵝仙使", "filename": "set1_10_rozhanitsy.png"}, {"id": 11, "zh": "天堂拂曉歡喜鳥阿爾科諾斯特", "en": "ALKONOST", "role": "天籟歌聲撫平悲傷、平息海浪神鳥", "symbols": "人面鳥身天界仙鳥, 頭戴華麗寶石金冠, 雙翼溫柔撫慰海浪", "filename": "set1_11_alkonost.png"}, {"id": 12, "zh": "先知樂園神鳥西琳", "en": "SIRIN", "role": "洞見未來神性喜樂、吟唱永恆和諧", "symbols": "如夢如幻伊甸園蘋果樹枝, 絢爛尾羽, 歌聲使聽者忘卻一切煩憂", "filename": "set1_12_sirin.png"}, {"id": 13, "zh": "萬象玄機預言鳥加瑪雲", "en": "GAMAYUN", "role": "通曉天地起源與歷史奧秘之大智慧鳥", "symbols": "棲息在金石之上, 展開五彩羽翼, 智慧眼眸看透世間興衰", "filename": "set2_01_gamayun.png"}, {"id": 14, "zh": "霜雪老人慈愛嚴冬神", "en": "MOROZKO", "role": "考驗純真品格、厚賞善良謙遜霜神", "symbols": "長長潔白鬍鬚, 冰晶神杖輕觸大地覆上銀裝, 贈予善良者厚禮毛毯", "filename": "set2_02_morozko.png"}, {"id": 15, "zh": "純潔初雪春使雪姑娘", "en": "SNEGUROCHKA", "role": "融化冬日、迎來春暖花開純潔仙子", "symbols": "天藍色繡銀絲絨冬衣, 兔毛滾邊小帽, 伴隨小雪兔與紅腹灰雀", "filename": "set2_03_snegurochka.png"}, {"id": 16, "zh": "爐灶暖宅守護家神", "en": "DOMOVOY", "role": "看守家宅、保佑全家和睦平安小老頭", "symbols": "滿臉鬍鬚可愛小老爺爺, 穿著傳統草鞋 (Lapti), 抱著溫暖的大列巴麵包", "filename": "set2_04_domovoy.png"}, {"id": 17, "zh": "白樺林野精靈萊希", "en": "LESHY", "role": "森林保護者、引路善人避開沼澤", "symbols": "由白樺樹皮與松枝編織的外衣, 能夠與所有林中松鼠百鳥對話", "filename": "set2_05_leshy.png"}, {"id": 18, "zh": "夏至水火草藥之神庫帕拉", "en": "IVAN KUPALA", "role": "夏至淨化、水火平衡與神秘草藥之神", "symbols": "發光蕨類神花 (Fern Flower), 野花花環, 躍火聖水", "filename": "set1_18_kupala.png"}, {"id": 19, "zh": "斯拉夫造山始祖巨神沃洛特", "en": "VOLOT", "role": "開拓大地、舉起山脈與遠古洪荒巨神", "symbols": "開山巨石, 參天神木, 遠古巨足", "filename": "set1_19_volot.png"}, {"id": 20, "zh": "不朽之靈命運神卵守護使", "en": "MYTHIC EGG", "role": "藏於深海巨樹之生命秘奧神卵", "symbols": "橡樹木箱, 綠頭野鴨, 命運之針與神卵", "filename": "set1_20_koshchei_egg.png"}, {"id": 21, "zh": "明朗獵鷹勇士菲尼斯特", "en": "FINIST FALCON", "role": "突破千難萬險、真愛矢志不渝", "symbols": "展翅化為英俊青年的金色神鷹, 跨越三倍九個國度尋求真愛", "filename": "set2_09_finist.png"}, {"id": 22, "zh": "沉水浮聖城基捷日天使", "en": "KITEZH ANGEL", "role": "純潔無瑕、隱蔽於深湖避開兵災奇蹟", "symbols": "透過斯韋特洛亞爾湖倒映出的金色洋蔥頂金光, 迴盪平安鐘聲", "filename": "set2_10_kitezh.png"}, {"id": 23, "zh": "阿拉特爾世界之源神石", "en": "ALATYR STONE", "role": "世界中心、萬川生命源頭與治癒一切聖石", "symbols": "發散八角神光之白色聖石, 湧出治癒金泉, 斯拉夫古符", "filename": "set1_23_alatyr.png"}, {"id": 24, "zh": "貝加爾湖純淨藍冰老人", "en": "BAIKAL SPIRIT", "role": "深邃如海、純淨晶瑩世間第一深湖神", "symbols": "如同綠松石透明晶瑩的巨大藍冰塊, 伴隨圓滾滾海豹 (Nerpa), 浩瀚神湖", "filename": "set2_12_baikal_spirit.png"}]}, "africa": {"name": "西非約魯巴與奧里莎神諭 (West African Orisha)", "ancient_script": "Adinkra Symbols (阿丁克拉哲理符號)", "deities": [{"id": 1, "zh": "奧洛倫至高天主", "en": "OLORUN", "role": "宇宙造化至高主宰、無形無相光芒源頭", "symbols": "純白神聖天光, 太陽與清風之源, 賦予萬物呼吸生命之靈氣 (Ase)", "filename": "set1_01_olorun.png"}, {"id": 2, "zh": "奧倫米拉伊法大宗師", "en": "ORUNMILA", "role": "伊法神諭大宗師、命運真理與智慧神", "symbols": "伊法占卜木盤 (Opon Ifa), 象牙引路敲板 (Iroke), 棕櫚神聖堅果", "filename": "set1_02_orunmila.png"}, {"id": 3, "zh": "奧雄河神殿女祭司", "en": "OSHUN", "role": "甜蜜甘泉、慈愛、美麗、繁衍與黃金女神", "symbols": "黃金扇子, 奔流甘蜜靈泉, 佩戴金手鐲, 黃色絲絨羽衣, 孔雀神鳥", "filename": "set1_03_oshun.png"}, {"id": 4, "zh": "仙哥雷霆帝王尊神", "en": "SHANGO", "role": "雷電、正義審判、鼓樂與王者威儀之神", "symbols": "雙面雷霆石斧 (Oshe Shango), 紅白雙色串珠王冠, 敲響震撼戰鼓", "filename": "set1_04_shango.png"}, {"id": 5, "zh": "葉莫亞浩瀚海洋母神", "en": "YEMOJA", "role": "海水、眾生之母、撫慰疲憊與心靈庇護", "symbols": "七層海浪藍白百褶長裙, 手持純銀圓鏡, 貝殼珍珠項鍊, 護佑航行", "filename": "set1_05_yemoja.png"}, {"id": 6, "zh": "奧貢鋼鐵開疆拓土神", "en": "OGUN", "role": "鐵器、技術創新、開拓道路、保護工人神", "symbols": "鐵匠大砍刀 (Machete), 綠黑雙色英雄裝束, 劈開荊棘大道", "filename": "set1_06_ogun.png"}, {"id": 7, "zh": "巴巴魯·阿耶療癒神尊", "en": "BABALU AYE", "role": "大地淨化、戰勝瘟疫、賦予健康康復之神", "symbols": "棕櫚纖維草編披風 (Mariwo), 手持治癒拂塵 (Ja), 忠誠小斑點犬護衛", "filename": "set1_07_babalu_aye.png"}, {"id": 8, "zh": "奧巴塔拉和平老祖", "en": "OBATALA", "role": "捏塑人類、仁慈包容、純白和平之長老神", "symbols": "一身純白法袍, 象牙權杖, 銀白長鬚, 守護天下孩童之純潔", "filename": "set1_08_obatala.png"}, {"id": 9, "zh": "歐雅風暴彩虹戰神", "en": "OYA", "role": "疾風、驟雨、轉運開局、無畏守護女神", "symbols": "水牛神角, 揮舞九色轉運拂塵, 狂風吹散一切阻礙, 帶來雨後彩虹", "filename": "set1_09_oya.png"}, {"id": 10, "zh": "埃舒十字路口引路神", "en": "ESHU", "role": "機會之門、通達天地信使、機智解圍之神", "symbols": "雙向引路柺杖, 紅白雙色小帽, 掌管一切命運抉擇的關鍵鑰匙", "filename": "set1_10_eshu.png"}, {"id": 11, "zh": "奧喬西神箭獵手", "en": "OCHOSI", "role": "精準專注、追尋目標、林中獵神", "symbols": "百步穿楊金弓鐵箭, 森林鹿角, 鎖定目標絕不偏航", "filename": "set1_11_ochosi.png"}, {"id": 12, "zh": "奧珊因萬木草藥大宗師", "en": "OSANYIN", "role": "密林深處、辨識百草、配製靈藥仙師", "symbols": "頂端停駐小鳥之草藥鐵杖 (Osun Osanyin), 葫蘆藥瓶, 治癒綠葉", "filename": "set1_12_osanyin.png"}, {"id": 13, "zh": "阿甘朱荒野巨石火神", "en": "AGANJU", "role": "火山爆發、地心原力、橫渡大河力量之神", "symbols": "巨大雙面石斧, 熔岩紅金之氣, 揹負幼童安全涉過湍急大川", "filename": "set2_01_aganju.png"}, {"id": 14, "zh": "奧洛昆深海神秘之王", "en": "OLOKUN", "role": "千米海底幽深、無盡珍寶與心靈深處潛能", "symbols": "深邃藍黑雙色法袍, 托起巨大的深海珍珠貝, 掌握無量大海財富", "filename": "set2_02_olokun.png"}, {"id": 15, "zh": "娜娜·布魯庫古水澤祖母", "en": "NANA BURUKU", "role": "古老智慧、沼澤與平靜歸宿老祖母神", "symbols": "手工編織古老伊比利蘆葦杖, 溫柔撫平歲月波瀾, 賜予長者福壽", "filename": "set2_03_nana_buruku.png"}, {"id": 16, "zh": "伊貝吉吉祥雙生子", "en": "IBEJI", "role": "童真歡笑、雙喜臨門、家族興旺吉慶雙子", "symbols": "手牽手活潑跳躍之可愛雙胞胎, 佩戴鮮豔彩珠, 帶來加倍的財運福氣", "filename": "set2_04_ibeji.png"}, {"id": 17, "zh": "葉娃純真直覺女神", "en": "YEWA", "role": "純潔無瑕、第六感敏銳直覺之守護女仙", "symbols": "溫柔粉紅與酒紅薄紗, 純潔面紗, 洞悉人心真實善惡", "filename": "set2_05_yewa.png"}, {"id": 18, "zh": "歐巴忠貞河流女神", "en": "OBA", "role": "堅貞奉獻、家宅秩序與河流智慧守護", "symbols": "頭戴護耳花巾, 守護溫暖家庭灶火, 湍急清澈河流之波", "filename": "set2_06_oba.png"}, {"id": 19, "zh": "因勒健康釣者神使", "en": "INLE", "role": "醫術精湛、垂釣者安康與水岸富足之神", "symbols": "手持雙蛇盤繞之金釣竿, 佩戴優雅海貝項鍊, 兼具陸地與海洋恩澤", "filename": "set2_07_inle.png"}, {"id": 20, "zh": "神聖猴麵包樹古長老", "en": "BAOBAB TREE", "role": "非洲大地生命之樹、千年屹立不倒根基", "symbols": "巍峨巨大的猴麵包樹幹, 枝繁葉茂, 樹蔭下群眾歡歌, 結實累累", "filename": "set2_08_baobab.png"}, {"id": 21, "zh": "說話之鼓天界傳訊靈", "en": "TALKING DRUM", "role": "節奏傳遞萬里、心意相通、號令振奮", "symbols": "沙漏形狀皮繩說話鼓 (Dundun), 敲擊彎木鼓槌, 傳遞吉祥音波", "filename": "set2_09_talking_drum.png"}, {"id": 22, "zh": "阿散蒂純金神凳天降之靈", "en": "GOLDEN STOOL", "role": "民族靈魂所在、團結一心、從天而降金寶", "symbols": "橫臥純金雕花皇家寶凳 (Sika Dwa Kofi), 懸掛金色鐘鈴, 散發祥光", "filename": "set2_10_golden_stool.png"}, {"id": 23, "zh": "大辛巴威皂石神鷹雕", "en": "ZIMBABWE BIRD", "role": "古代石建帝國圖騰、天人合一守護神使", "symbols": "古老皂石雕刻的威嚴猛禽神像, 佇立於巨石無灰古城牆之上", "filename": "set2_11_zimbabwe_bird.png"}, {"id": 24, "zh": "塞倫蓋蒂草原獅王尊", "en": "SERENGETI LION", "role": "大地王者、雄獅威儀、平靜自如守護草原", "symbols": "威風凜凜蓬鬆金鬃, 盤臥在日落岩石之上, 護佑非洲無垠大地和平", "filename": "set2_12_serengeti_lion.png"}]}};
+
+    // 台灣常民 12 神 (Set 1)
+    const CHINESE_SET_1 = [
+      { id: 1, zh: "觀音菩薩", en: "GUANYIN", role: "觀音・大慈大悲", symbols: "淨瓶楊柳, 粉蓮, 保佑安康", filename: "set1_01_guanyin.png" },
+      { id: 2, zh: "福德正神", en: "TUDIGONG", role: "土地公・伯公", symbols: "金元寶, 如意拐杖, 守護財祿", filename: "set1_02_tudigong.png" },
+      { id: 3, zh: "天上聖母", en: "MAZU", role: "媽祖・天后娘娘", symbols: "珠簾鳳冠, 護持行舟, 風調雨順", filename: "set1_03_mazu.png" },
+      { id: 4, zh: "關聖帝君", en: "GUANGONG", role: "關公・協天大帝", symbols: "長髯, 青龍偃月刀, 鎮煞辟邪", filename: "set1_04_guangong.png" },
+      { id: 5, zh: "中壇元帥", en: "NEZHA", role: "哪吒・三太子", symbols: "雙髻, 風火輪, 火尖槍", filename: "set1_05_nezha.png" },
+      { id: 6, zh: "文昌帝君", en: "WENCHANG", role: "梓潼帝君・魁星", symbols: "狀元筆, 智慧貓頭鷹, 金榜題名", filename: "set1_06_wenchang.png" },
+      { id: 7, zh: "保生大帝", en: "BAOSHENG", role: "大道公・吳真人", symbols: "靈芝仙草, 金光葫蘆, 祛病延年", filename: "set1_07_baosheng.png" },
+      { id: 8, zh: "福祿壽三星", en: "FULUSHOU", role: "三星高照", symbols: "福星送子, 祿星執如意, 壽桃長生", filename: "set1_08_fulushou.png" },
+      { id: 9, zh: "玄天上帝", en: "XUANTIAN", role: "真武大帝・帝爺公", symbols: "靈龜神蛇, 七星寶劍, 鎮守北方", filename: "set1_09_xuantian.png" },
+      { id: 10, zh: "謝范將軍", en: "XIEFAN", role: "七爺八爺・黑白無常", symbols: "腳鐐手銬, 賞善罰惡令, 陰陽秩序", filename: "set1_10_xiefan.png" },
+      { id: 11, zh: "月下老人", en: "YUELAO", role: "月老仙翁", symbols: "千里紅絲線, 鴛鴦姻緣簿, 牽繫良緣", filename: "set1_11_yuelao.png" },
+      { id: 12, zh: "註生娘娘", en: "ZHUSHENG", role: "授子神・註生媽", symbols: "蓮花抱金孫, 百花圍繞, 護佑順利", filename: "set1_12_zhusheng.png" }
     ];
 
-    // 第 2 套：台灣宮廟守護 12 神明
-    const SET_2_DEITIES = [
-      { id: 0, row: 0, col: 0, name: "三官大帝", enName: "sanguan", alias: "三界公", desc: "天官賜福、地官赦罪、水官解厄，紫微紫氣福澤人間。", colors: ["#E0F2FE", "#0284C7", "#DC2626", "#F59E0B"] },
-      { id: 1, row: 0, col: 1, name: "王爺千歲", enName: "wangye", alias: "五府千歲・代天巡狩", desc: "頂插五色雉雞翎，按劍巡狩四方，驅瘟除煞保境平安。", colors: ["#FEF3C7", "#D97706", "#DC2626", "#1E293B"] },
-      { id: 2, row: 0, col: 2, name: "清水祖師", enName: "qingshui", alias: "落鼻祖師・蓬萊祖師", desc: "黑面法相，端坐石磯修持，呼風喚雨解除旱象、庇護鄉民。", colors: ["#E0F2FE", "#0F766E", "#334155", "#64748B"] },
-      { id: 3, row: 0, col: 3, name: "濟公活佛", enName: "jigong", alias: "降龍羅漢・濟顛", desc: "身穿百衲破僧衣，手搖蒲扇腰繫酒葫蘆，遊戲人間扶危濟困。", colors: ["#FEF3C7", "#B45309", "#78350F", "#64748B"] },
-      { id: 4, row: 1, col: 0, name: "臨水夫人", enName: "linshui", alias: "陳靖姑・順天聖母", desc: "手持紅線護佑婦幼產育，斬妖除魔驅邪安胎，民間婦孺守護神。", colors: ["#FCE7F3", "#EC4899", "#10B981", "#F59E0B"] },
-      { id: 5, row: 1, col: 1, name: "大眾爺", enName: "dazhongye", alias: "幽冥教主護法", desc: "端坐威嚴神案，面相剛毅，護衛境內無主孤幽，消災解難。", colors: ["#334155", "#64748B", "#DC2626", "#F59E0B"] },
-      { id: 6, row: 1, col: 2, name: "城隍爺", enName: "chenghuang", alias: "府城隍・轄境陰陽", desc: "明察秋毫明鏡高懸，文判武判隨侍，掌管人間善惡功過。", colors: ["#FEF3C7", "#9A3412", "#047857", "#1E293B"] },
-      { id: 7, row: 1, col: 3, name: "開漳聖王", enName: "kaizhang", alias: "陳元光將軍", desc: "文武全才佩劍持書，率軍開拓漳州澤被後世，閩南移民守護神。", colors: ["#FEF08A", "#CA8A04", "#15803D", "#991B1B"] },
-      { id: 8, row: 2, col: 0, name: "中壇元帥", enName: "zhongtan", alias: "太子爺・先鋒官", desc: "背插五方令旗，手執火尖槍，威武英挺陣頭之先鋒守護神。", colors: ["#FFEDD5", "#EA580C", "#DC2626", "#CA8A04"] },
-      { id: 9, row: 2, col: 1, name: "五穀先帝", enName: "shennong", alias: "神農大帝・藥王", desc: "手執金黃稻穗與草本靈藥，百草嚐遍教民農耕，守護農業與健康。", colors: ["#DCFCE7", "#16A34A", "#CA8A04", "#78350F"] },
-      { id: 10, row: 2, col: 2, name: "魁星爺", enName: "kuixing", alias: "大魁星君", desc: "赤足獨步鰲頭，右手執硃砂筆，左手握金斗，獨占鰲頭文運亨通。", colors: ["#FEE2E2", "#DC2626", "#0284C7", "#1E293B"] },
-      { id: 11, row: 2, col: 3, name: "虎爺將軍", enName: "huye", alias: "下壇將軍・黑虎大將軍", desc: "金元寶聚寶盆簇擁，萌態可掬咬錢招財，鎮宅避邪庇佑孩童。", colors: ["#FEF3C7", "#F59E0B", "#D97706", "#78350F"] }
+    // 台灣宮廟 12 神 (Set 2)
+    const CHINESE_SET_2 = [
+      { id: 13, zh: "三官大帝", en: "SANGUAN", role: "三界公", symbols: "賜福赦罪解厄, 紫微紫氣", filename: "set2_01_sanguan.png" },
+      { id: 14, zh: "王爺千歲", en: "WANGYE", role: "五府千歲・代天巡狩", symbols: "五色雉雞翎, 按劍巡狩, 驅瘟除煞", filename: "set2_02_wangye.png" },
+      { id: 15, zh: "清水祖師", en: "QINGSHUI", role: "蓬萊祖師", symbols: "黑面法相, 石磯修持, 呼風喚雨", filename: "set2_03_qingshui.png" },
+      { id: 16, zh: "濟公活佛", en: "JIGONG", role: "降龍羅漢・濟顛", symbols: "百衲破僧衣, 蒲扇酒葫蘆, 扶危濟困", filename: "set2_04_jigong.png" },
+      { id: 17, zh: "臨水夫人", en: "LINSHUI", role: "陳靖姑・順天聖母", symbols: "紅線護婦幼, 斬妖除魔, 安胎庇佑", filename: "set2_05_linshui.png" },
+      { id: 18, zh: "大眾爺", en: "DAZHONGYE", role: "幽冥教主護法", symbols: "威嚴神案, 剛毅面相, 消災解難", filename: "set2_06_dazhongye.png" },
+      { id: 19, zh: "城隍爺", en: "CHENGHUANG", role: "府城隍・陰陽明鏡", symbols: "明鏡高懸, 文武判隨侍, 善惡功過", filename: "set2_07_chenghuang.png" },
+      { id: 20, zh: "開漳聖王", en: "KAIZHANG", role: "陳元光將軍", symbols: "佩劍持書, 率軍開拓, 閩南守護", filename: "set2_08_kaizhang.png" },
+      { id: 21, zh: "中壇元帥", en: "ZHONGTAN", role: "太子爺・先鋒官", symbols: "五方令旗, 火尖槍, 陣頭先鋒", filename: "set2_09_zhongtan.png" },
+      { id: 22, zh: "五穀先帝", en: "SHENNONG", role: "神農大帝・藥王", symbols: "金黃稻穗, 草本靈藥, 嚐百草教民", filename: "set2_10_shennong.png" },
+      { id: 23, zh: "魁星爺", en: "KUIXING", role: "大魁星君", symbols: "獨步鰲頭, 右手硃砂筆, 左手金斗", filename: "set2_11_kuixing.png" },
+      { id: 24, zh: "虎爺將軍", en: "HUYE", role: "下壇將軍・黑虎大將軍", symbols: "金元寶聚寶盆, 咬錢招財, 鎮宅避邪", filename: "set2_12_huye.png" }
     ];
 
-    let currentSetId = 1;
-    let activeDeities = SET_1_DEITIES;
+    // 全域狀態
+    let currentCultureKey = 'chinese_1';
+    let currentSetIndex = 1; // 1: 1~12, 2: 13~24
+    let currentGridRows = 3;
+    let currentGridCols = 4;
+    let namingMode = 'manifest'; // 'auto_file' | 'manifest' | 'custom'
+    let uploadedFileBaseName = 'cards';
     let loadedImageGlobal = null;
-    const croppedImages = {};
+    let croppedImages = {}; // id -> dataUrl
+    let generatedFilenames = {}; // id -> string
 
-    // 雙重防越界與像素精確鎖定參數
+    // 裁切參數
     let sliceParams = {
       mode: 'auto',
-      padding: 2,           // 邊框外留白 2px
-      whiteThresh: 242,     // 白色背景判定閥值
-      resScale: 2           // 2.0X Retina
+      padding: 2,
+      whiteThresh: 242,
+      resScale: 2
     };
-  </script>
 
-  <script>
-    function switchDeitySet(setId) {
-      currentSetId = setId;
-      const btn1 = document.getElementById('btn-set-1');
-      const btn2 = document.getElementById('btn-set-2');
+    // 智慧產生清晰明確的卡牌檔名 (包含神明名稱)
+    function computeCardFilename(idx) {
+      const cardList = getCurrentCardList();
+      const item = cardList[idx];
+      const numStr = String(idx + 1).padStart(2, '0');
+      const enName = item ? (item.en ? item.en.toLowerCase().replace(/[^a-z0-9_]/g, '_') : 'card') : 'card';
+      const zhName = item ? (item.zh || '') : '';
+      const setPrefix = currentSetIndex === 1 ? 'set1' : 'set2';
 
-      if (setId === 1) {
-        activeDeities = SET_1_DEITIES;
-        btn1.className = "px-3 py-1.5 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
-        btn2.className = "px-3 py-1.5 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
-        document.getElementById('gallery-title').innerText = "常民 12 神明：觀音、土地公、媽祖、關公、哪吒、文昌、保生、福祿壽、玄天、七爺八爺、月老、註生娘娘";
-        loadImageSource("12_chinese_god1.jpg");
+      if (namingMode === 'manifest') {
+        if (item && item.filename) {
+          return item.filename;
+        }
+        return `${setPrefix}_${numStr}_${enName}.png`;
+      } else if (namingMode === 'bilingual') {
+        return `${setPrefix}_${numStr}_${zhName}_${enName}.png`;
+      } else if (namingMode === 'file_deity') {
+        return `${uploadedFileBaseName}_${numStr}_${enName}.png`;
+      } else if (namingMode === 'custom') {
+        const pfx = document.getElementById('input-custom-prefix').value.trim() || 'card';
+        return `${pfx}_${numStr}_${enName}.png`;
       } else {
-        activeDeities = SET_2_DEITIES;
-        btn2.className = "px-3 py-1.5 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
-        btn1.className = "px-3 py-1.5 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
-        document.getElementById('gallery-title').innerText = "宮廟守護 12 神明：三官大帝、王爺、清水祖師、濟公、臨水夫人、大眾爺、城隍爺、開漳聖王、中壇元帥、五穀先帝、魁星爺、虎爺";
-        loadImageSource("12_chinese_god2.jpg");
+        // auto_file
+        return `${uploadedFileBaseName}_${numStr}.png`;
       }
     }
 
+    // 取得當前網格選中文化的卡牌列表
+    function getCurrentCardList() {
+      if (currentCultureKey === 'chinese_1') {
+        return CHINESE_SET_1;
+      } else if (currentCultureKey === 'chinese_2') {
+        return CHINESE_SET_2;
+      }
+      
+      const culture = MANIFEST_DATA[currentCultureKey];
+      if (!culture) return [];
+
+      if (currentSetIndex === 1) {
+        return culture.deities.slice(0, 12);
+      } else {
+        return culture.deities.slice(12, 24);
+      }
+    }
+
+    // 文化切換
+    function onCultureChange() {
+      const select = document.getElementById('select-culture');
+      currentCultureKey = select.value;
+
+      const setTabs = document.getElementById('set-tabs');
+      if (currentCultureKey === 'chinese_1' || currentCultureKey === 'chinese_2') {
+        setTabs.classList.add('hidden');
+        if (currentCultureKey === 'chinese_1') {
+          uploadedFileBaseName = '12_chinese_god1';
+          loadImageSource("12_chinese_god1.jpg");
+        } else {
+          uploadedFileBaseName = '12_chinese_god2';
+          loadImageSource("12_chinese_god2.jpg");
+        }
+      } else {
+        setTabs.classList.remove('hidden');
+        uploadedFileBaseName = `${currentCultureKey}_set${currentSetIndex}`;
+        // 嘗試載入預設可能產出的圖
+        if (loadedImageGlobal) {
+          sliceAndRender(loadedImageGlobal);
+        }
+      }
+      updateStatusTag();
+    }
+
+    // 套號切換 (Set 1 vs Set 2)
+    function switchDeitySet(setIdx) {
+      currentSetIndex = setIdx;
+      const btn1 = document.getElementById('btn-set-1');
+      const btn2 = document.getElementById('btn-set-2');
+
+      if (setIdx === 1) {
+        btn1.className = "px-2.5 py-1 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
+        btn2.className = "px-2.5 py-1 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
+      } else {
+        btn2.className = "px-2.5 py-1 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
+        btn1.className = "px-2.5 py-1 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
+      }
+
+      if (currentCultureKey !== 'chinese_1' && currentCultureKey !== 'chinese_2') {
+        uploadedFileBaseName = `${currentCultureKey}_set${currentSetIndex}`;
+      }
+
+      if (loadedImageGlobal) {
+        sliceAndRender(loadedImageGlobal);
+      }
+      updateStatusTag();
+    }
+
+    // 網格模式切換 (3x4, 4x4, 4x3, 4x6, 2x3)
+    function onGridChange() {
+      const val = document.getElementById('select-grid').value;
+      const [r, c] = val.split('x').map(Number);
+      currentGridRows = r;
+      currentGridCols = c;
+
+      updateStatusTag();
+      if (loadedImageGlobal) {
+        sliceAndRender(loadedImageGlobal);
+      }
+    }
+
+    // 命名模式切換
+    function onNamingModeChange() {
+      namingMode = document.getElementById('select-naming-mode').value;
+      const customBar = document.getElementById('custom-prefix-bar');
+      if (namingMode === 'custom') {
+        customBar.classList.remove('hidden');
+      } else {
+        customBar.classList.add('hidden');
+      }
+      updateStatusTag();
+      if (loadedImageGlobal) {
+        renderGallery();
+      }
+    }
+
+    function onCustomPrefixInput() {
+      const val = document.getElementById('input-custom-prefix').value.trim() || 'card';
+      document.getElementById('prefix-preview').innerText = `${val}_01.png`;
+      if (loadedImageGlobal) {
+        renderGallery();
+      }
+    }
+
+    function updateStatusTag() {
+      const statusTag = document.getElementById('status-tag');
+      const namingTag = document.getElementById('naming-tag');
+      const totalCards = currentGridRows * currentGridCols;
+      statusTag.innerText = `當前網格：${currentGridRows} 排 × ${currentGridCols} 欄 (共 ${totalCards} 格)`;
+
+      const sampleName = computeCardFilename(0);
+      namingTag.innerText = `命名預覽：${sampleName}`;
+    }
+
     function toggleAdjuster() {
-      const panel = document.getElementById('adjuster-panel');
-      panel.classList.toggle('hidden');
+      document.getElementById('adjuster-panel').classList.toggle('hidden');
     }
 
     function resetDefaults() {
@@ -329,8 +511,8 @@
       document.getElementById('val-res-scale').innerText = "2.0X (超清 1600px)";
 
       if (loadedImageGlobal) {
-        sliceDeityImage(loadedImageGlobal);
-        showToast("已重設為最佳防越界參數！");
+        sliceAndRender(loadedImageGlobal);
+        showToast("已重設為最佳裁切參數！");
       }
     }
 
@@ -345,29 +527,31 @@
       sliceParams.whiteThresh = thresh;
       sliceParams.resScale = rScale;
 
-      document.getElementById('val-mode').innerText = mode === 'auto' ? "✨ 像素四向緊縮" : "📐 等比幾何校準";
+      document.getElementById('val-mode').innerText = mode === 'auto' ? "✨ 像素四向緊縮" : "📐 等比幾何均分";
       document.getElementById('val-padding').innerText = `+${pad} px`;
       document.getElementById('val-white-thresh').innerText = `${thresh}`;
       document.getElementById('val-res-scale').innerText = `${rScale}.0X (${rScale === 1 ? '標準' : (rScale === 2 ? '超清 1600px' : '4K 極致')})`;
 
       if (loadedImageGlobal) {
-        sliceDeityImage(loadedImageGlobal);
+        sliceAndRender(loadedImageGlobal);
       }
     }
 
-    // 智慧尋找白溝分界點（絕對保證各排、各欄互不越界）
-    function findValleyDividers(projection, totalLen, countExpected, searchRanges) {
+    // 動態自適應白溝尋找器 (支援任意行數與欄數)
+    function findAdaptiveDividers(density, totalLen, count) {
       const dividers = [];
-      for (let i = 0; i < searchRanges.length; i++) {
-        const [minRatio, maxRatio] = searchRanges[i];
-        const start = Math.floor(totalLen * minRatio);
-        const end = Math.floor(totalLen * maxRatio);
+      for (let i = 1; i <= count; i++) {
+        const centerRatio = i / (count + 1);
+        const windowHalf = (0.5 / (count + 1)) * 0.75;
+        const start = Math.floor(totalLen * Math.max(0.01, centerRatio - windowHalf));
+        const end = Math.floor(totalLen * Math.min(0.99, centerRatio + windowHalf));
+        
         let minVal = Infinity;
         let bestIdx = Math.floor((start + end) / 2);
 
         for (let idx = start; idx <= end; idx++) {
-          if (projection[idx] < minVal) {
-            minVal = projection[idx];
+          if (density[idx] < minVal) {
+            minVal = density[idx];
             bestIdx = idx;
           }
         }
@@ -376,8 +560,8 @@
       return dividers;
     }
 
-    // 核心精確切圖引擎：雙重隔離與內縮緊縮盒
-    function sliceDeityImage(imgElement) {
+    // 核心切圖引擎
+    function sliceAndRender(imgElement) {
       const imgW = imgElement.naturalWidth || imgElement.width;
       const imgH = imgElement.naturalHeight || imgElement.height;
 
@@ -389,15 +573,15 @@
 
       const imgData = baseCtx.getImageData(0, 0, imgW, imgH);
       const data = imgData.data;
-
       const thresh = sliceParams.whiteThresh;
+
       function isWhite(x, y) {
         const idx = (y * imgW + x) * 4;
         const r = data[idx], g = data[idx + 1], b = data[idx + 2], a = data[idx + 3];
         return a < 40 || (r >= thresh && g >= thresh && b >= thresh);
       }
 
-      // 1. 建立垂直行與水平列的非白像素密度分佈
+      // 1. 投影密度
       const rowDensity = new Float32Array(imgH);
       for (let y = 0; y < imgH; y++) {
         let count = 0;
@@ -416,92 +600,92 @@
         colDensity[x] = count;
       }
 
-      // 2. 透過山谷搜尋精確切開 3 排的 2 條絕對水平隔離線，以及 4 欄的 3 條絕對垂直隔離線
-      const yDividers = findValleyDividers(rowDensity, imgH, 2, [
-        [0.29, 0.38], // 第 1 排與第 2 排之間的白溝
-        [0.62, 0.71]  // 第 2 排與第 3 排之間的白溝
-      ]);
+      // 2. 計算動態水平與垂直隔離線
+      const R = currentGridRows;
+      const C = currentGridCols;
 
-      const xDividers = findValleyDividers(colDensity, imgW, 3, [
-        [0.21, 0.28], // 第 1 欄與第 2 欄之間的白溝
-        [0.46, 0.54], // 第 2 欄與第 3 欄之間的白溝
-        [0.71, 0.79]  // 第 3 欄與第 4 欄之間的白溝
-      ]);
+      const yDividers = findAdaptiveDividers(rowDensity, imgH, R - 1);
+      const xDividers = findAdaptiveDividers(colDensity, imgW, C - 1);
 
-      // 建立 3 排的絕對不越界上下區間
-      const rowBounds = [
-        { start: 0, end: yDividers[0] },
-        { start: yDividers[0], end: yDividers[1] },
-        { start: yDividers[1], end: imgH }
-      ];
+      // 上下行區間
+      const rowBounds = [];
+      let lastY = 0;
+      for (let r = 0; r < R; r++) {
+        const nextY = r < R - 1 ? yDividers[r] : imgH;
+        rowBounds.push({ start: lastY, end: nextY });
+        lastY = nextY;
+      }
 
-      // 建立 4 欄的絕對不越界左右區間
-      const colBounds = [
-        { start: 0, end: xDividers[0] },
-        { start: xDividers[0], end: xDividers[1] },
-        { start: xDividers[1], end: xDividers[2] },
-        { start: xDividers[2], end: imgW }
-      ];
+      // 左右列區間
+      const colBounds = [];
+      let lastX = 0;
+      for (let c = 0; c < C; c++) {
+        const nextX = c < C - 1 ? xDividers[c] : imgW;
+        colBounds.push({ start: lastX, end: nextX });
+        lastX = nextX;
+      }
 
       const baseOutputW = 800;
       const targetW = baseOutputW * sliceParams.resScale;
       const pad = sliceParams.padding;
 
-      activeDeities.forEach(deity => {
-        const rBox = rowBounds[deity.row];
-        const cBox = colBounds[deity.col];
+      croppedImages = {};
+      generatedFilenames = {};
+      const cardList = getCurrentCardList();
+      const totalCells = R * C;
+
+      for (let idx = 0; idx < totalCells; idx++) {
+        const r = Math.floor(idx / C);
+        const c = idx % C;
+        const rBox = rowBounds[r];
+        const cBox = colBounds[c];
 
         let minX = cBox.end, maxX = cBox.start;
         let minY = rBox.end, maxY = rBox.start;
 
         if (sliceParams.mode === 'auto') {
-          // 四向內縮掃描：在該卡片專屬的隔離區間內，尋找真正的卡牌外框頂點
-          // 頂部 (Top) 掃描
+          // 四向緊縮掃描
           for (let y = rBox.start; y < rBox.end; y++) {
             let hits = 0;
             for (let x = cBox.start; x < cBox.end; x++) {
               if (!isWhite(x, y)) hits++;
             }
-            if (hits >= 8) { minY = y; break; }
+            if (hits >= 6) { minY = y; break; }
           }
 
-          // 底部 (Bottom) 向上掃描（因受限在 rBox.end，絕對不會跨進下一排！）
           for (let y = rBox.end - 1; y >= rBox.start; y--) {
             let hits = 0;
             for (let x = cBox.start; x < cBox.end; x++) {
               if (!isWhite(x, y)) hits++;
             }
-            if (hits >= 8) { maxY = y; break; }
+            if (hits >= 6) { maxY = y; break; }
           }
 
-          // 左邊 (Left) 掃描
           for (let x = cBox.start; x < cBox.end; x++) {
             let hits = 0;
             for (let y = rBox.start; y < rBox.end; y++) {
               if (!isWhite(x, y)) hits++;
             }
-            if (hits >= 8) { minX = x; break; }
+            if (hits >= 6) { minX = x; break; }
           }
 
-          // 右邊 (Right) 掃描
           for (let x = cBox.end - 1; x >= cBox.start; x--) {
             let hits = 0;
             for (let y = rBox.start; y < rBox.end; y++) {
               if (!isWhite(x, y)) hits++;
             }
-            if (hits >= 8) { maxX = x; break; }
+            if (hits >= 6) { maxX = x; break; }
           }
         }
 
-        // 容錯防禦（若掃描異常則退回比例邊界）
+        // 容錯防禦
         if (minX >= maxX || minY >= maxY) {
-          minX = cBox.start + 10;
-          maxX = cBox.end - 10;
-          minY = rBox.start + 10;
-          maxY = rBox.end - 10;
+          minX = cBox.start + 8;
+          maxX = cBox.end - 8;
+          minY = rBox.start + 8;
+          maxY = rBox.end - 8;
         }
 
-        // 施加安全 Padding，但嚴格限制在 rBox 與 cBox 隔離帶內，絕不外溢
         const sx = Math.max(cBox.start, minX - pad);
         const sy = Math.max(rBox.start, minY - pad);
         const sw = Math.min(cBox.end - sx, (maxX - minX) + pad * 2);
@@ -513,110 +697,110 @@
         canvas.width = targetW;
         canvas.height = targetH;
         const ctx = canvas.getContext('2d');
-
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(imgElement, sx, sy, sw, sh, 0, 0, targetW, targetH);
 
-        croppedImages[deity.id] = canvas.toDataURL('image/png', 1.0);
-      });
+        croppedImages[idx] = canvas.toDataURL('image/png', 1.0);
+
+        // 決定檔名 (使用智慧檔名產生器)
+        const fname = computeCardFilename(idx);
+        generatedFilenames[idx] = fname;
+      }
 
       renderGallery();
       document.getElementById('loading-spinner').classList.add('hidden');
       document.getElementById('deities-gallery').classList.remove('hidden');
     }
 
+    // 渲染卡片展間
     function renderGallery() {
       const container = document.getElementById('deities-gallery');
       container.innerHTML = '';
+      const cardList = getCurrentCardList();
+      const totalCells = currentGridRows * currentGridCols;
 
-      activeDeities.forEach(item => {
-        const imgSrc = croppedImages[item.id] || '';
+      for (let idx = 0; idx < totalCells; idx++) {
+        const imgSrc = croppedImages[idx] || '';
+        const item = cardList[idx] || {
+          zh: `卡牌 #${String(idx + 1).padStart(2, '0')}`,
+          en: `CARD_${String(idx + 1).padStart(2, '0')}`,
+          role: '自訂匯入卡牌',
+          symbols: '自訂圖形'
+        };
+
+        const numStr = String(idx + 1).padStart(2, '0');
+        const fname = computeCardFilename(idx);
+        generatedFilenames[idx] = fname;
+
         const card = document.createElement('div');
-        card.className = `card-frame bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 deity-card`;
+        card.className = `card-frame bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300`;
 
         card.innerHTML = `
-          <!-- 獨立卡片預覽區 -->
-          <div class="relative bg-stone-950 p-2 overflow-hidden cursor-pointer flex justify-center items-center aspect-[15/10]" onclick="openModal(${item.id})">
-            <img src="${imgSrc}" alt="${item.name}" class="w-full h-full object-contain rounded-xl transition duration-500 group-hover:scale-105 ultra-crisp" loading="lazy">
-            <span class="absolute top-3 left-3 bg-stone-950/85 backdrop-blur-md text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-md shadow">
-              #0${item.id + 1}
+          <div class="relative bg-stone-950 p-2 overflow-hidden cursor-pointer flex justify-center items-center aspect-[15/10]" onclick="openModal(${idx})">
+            <img src="${imgSrc}" alt="${item.zh}" class="w-full h-full object-contain rounded-xl transition duration-500 group-hover:scale-105 ultra-crisp" loading="lazy">
+            <span class="absolute top-2.5 left-2.5 bg-stone-950/85 backdrop-blur-md text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-md shadow">
+              #${numStr}
             </span>
             <div class="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
               <span class="bg-stone-900/90 text-amber-300 text-xs px-3 py-1.5 rounded-full border border-amber-500/50 font-medium shadow-lg">點擊放大檢視</span>
             </div>
           </div>
 
-          <!-- 卡片資訊與操作按鈕 -->
-          <div class="p-4 flex-1 flex flex-col justify-between border-t border-stone-800/80 bg-gradient-to-b from-stone-900 to-stone-950">
+          <div class="p-3.5 flex-1 flex flex-col justify-between border-t border-stone-800/80 bg-gradient-to-b from-stone-900 to-stone-950">
             <div>
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs text-amber-400 font-serif font-bold tracking-wide">${item.alias}</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-800 border border-stone-700 text-stone-300">底部完整無截切</span>
+                <span class="text-xs text-amber-400 font-serif font-bold tracking-wide">${item.zh}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-800 border border-stone-700 text-stone-400 font-mono">${item.en}</span>
               </div>
-              <h3 class="text-lg font-bold font-serif text-white group-hover:text-amber-300 transition">${item.name}</h3>
-              <p class="text-xs text-stone-400 mt-1.5 line-clamp-2 leading-relaxed">${item.desc}</p>
+              <p class="text-xs text-stone-300 mt-1 line-clamp-1">${item.role}</p>
+              <p class="text-[11px] text-stone-500 mt-0.5 line-clamp-1">象徵：${item.symbols}</p>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-stone-800/60">
-              <!-- 代表色調 -->
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-[10px] text-stone-500">代表色票</span>
-                <div class="flex items-center space-x-1.5">
-                  ${item.colors.map(c => `
-                    <span onclick="copyColor('${c}')" class="w-4 h-4 rounded-full border border-stone-700 cursor-pointer hover:scale-125 transition" style="background:${c}" title="點擊複製 ${c}"></span>
-                  `).join('')}
-                </div>
-              </div>
-
-              <!-- 下載與複製按鈕 -->
-              <div class="flex items-center space-x-2">
-                <a href="${imgSrc}" download="set${currentSetId}_${String(item.id + 1).padStart(2, '0')}_${item.enName}.png" class="flex-1 py-2 px-3 bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-stone-950 border border-amber-500/40 rounded-xl text-xs font-bold transition text-center flex items-center justify-center space-x-1 cursor-pointer">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                  <span>下載獨立超清 PNG</span>
-                </a>
-                <button onclick="copyImgDataUrl(${item.id})" class="px-3 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-xl border border-stone-700 text-xs transition cursor-pointer" title="複製 Base64 代碼">
-                  代碼
-                </button>
-              </div>
+            <div class="mt-3 pt-2.5 border-t border-stone-800/60 flex items-center justify-between gap-2">
+              <span class="text-[10px] text-emerald-400 font-mono truncate flex-1" title="${fname}">
+                📄 ${fname}
+              </span>
+              <a href="${imgSrc}" download="${fname}" class="py-1.5 px-2.5 bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-stone-950 border border-amber-500/40 rounded-lg text-xs font-bold transition flex items-center space-x-1 cursor-pointer">
+                <span>下載</span>
+              </a>
             </div>
           </div>
         `;
         container.appendChild(card);
-      });
+      }
     }
 
-    // 載入圖片邏輯 (安全處理本機 DataURL 與外部 URL)
+    // 載入圖片來源
     function loadImageSource(src) {
       document.getElementById('loading-spinner').classList.remove('hidden');
       document.getElementById('deities-gallery').classList.add('hidden');
 
       const img = new Image();
-      // 僅在外部 HTTP(S) 請求時添加 crossOrigin，避免 data: 或 blob: 產生安全例外
       if (src.startsWith('http://') || src.startsWith('https://')) {
         img.crossOrigin = "anonymous";
       }
-      
+
       img.onload = () => {
         loadedImageGlobal = img;
-        sliceDeityImage(img);
-        showToast("已成功載入！中間排與底部完整收錄，畫質已升級為超高解析度！");
+        sliceAndRender(img);
+        showToast("已成功載入圖片並完成超清切圖！");
       };
 
       img.onerror = () => {
         document.getElementById('loading-spinner').innerHTML = `
-          <div class="bg-stone-900 border border-amber-500/50 p-8 rounded-2xl max-w-lg mx-auto text-center space-y-4 shadow-2xl">
-            <div class="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-2xl mx-auto flex items-center justify-center text-3xl text-amber-400">
+          <div class="bg-stone-900 border border-amber-500/50 p-6 rounded-2xl max-w-lg mx-auto text-center space-y-3 shadow-2xl">
+            <div class="w-14 h-14 bg-amber-500/10 border border-amber-500/30 rounded-2xl mx-auto flex items-center justify-center text-2xl text-amber-400">
               🖼️
             </div>
             <div>
-              <h4 class="text-amber-300 font-bold text-lg font-serif">請上傳您的 12 尊神明插畫原圖</h4>
-              <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">
-                支援 <strong class="text-stone-200">點擊上傳</strong>、<strong class="text-stone-200">直接拖曳圖片到網頁</strong>，或在鍵盤按下 <kbd class="px-1.5 py-0.5 bg-stone-800 text-amber-300 rounded border border-stone-700 font-mono text-[11px]">Ctrl+V</kbd> 貼上！
+              <h4 class="text-amber-300 font-bold text-base font-serif">請上傳您的卡牌合輯圖片</h4>
+              <p class="text-xs text-stone-400 mt-1 leading-relaxed">
+                支援 <strong class="text-stone-200">點擊上傳</strong>、<strong class="text-stone-200">直接拖曳到網頁</strong>，或鍵盤按 <kbd class="px-1.5 py-0.5 bg-stone-800 text-amber-300 rounded border border-stone-700 font-mono text-[11px]">Ctrl+V</kbd> 貼上！
               </p>
             </div>
             <div class="pt-2 flex justify-center gap-3">
-              <button onclick="triggerFileInput()" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-black text-xs rounded-xl shadow-lg cursor-pointer transform active:scale-95 transition">
+              <button onclick="triggerFileInput()" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-black text-xs rounded-xl shadow-lg cursor-pointer transform active:scale-95 transition">
                 📂 立即選取圖片檔案
               </button>
             </div>
@@ -627,8 +811,7 @@
     }
 
     function triggerFileInput() {
-      const fileInput = document.getElementById('file-input');
-      fileInput.click();
+      document.getElementById('file-input').click();
     }
 
     function handleFileSelect(e) {
@@ -636,17 +819,71 @@
       if (file) {
         processUploadedImage(file);
       }
-      // 重設 value 確保同一檔案可重複被選取觸發
       e.target.value = '';
     }
 
     function processUploadedImage(file) {
       if (!file.type.startsWith('image/')) {
-        showToast("請上傳 JPG、PNG 或 WebP 等圖片格式檔案！");
+        showToast("請上傳 JPG、PNG 或 WebP 圖片！");
         return;
       }
+      
+      // 自動擷取檔名（不帶副檔名）作為基底檔名
+      const fullName = file.name;
+      const lastDot = fullName.lastIndexOf('.');
+      uploadedFileBaseName = lastDot !== -1 ? fullName.substring(0, lastDot) : fullName;
+
+      // 智慧辨識文化與套號 (自動切換下拉與 Set1/Set2)
+      const lower = fullName.toLowerCase();
+      if (lower.includes('set2') || lower.includes('part2') || lower.includes('13-24') || lower.includes('13_24')) {
+        currentSetIndex = 2;
+        const btn1 = document.getElementById('btn-set-1');
+        const btn2 = document.getElementById('btn-set-2');
+        if (btn1 && btn2) {
+          btn2.className = "px-2.5 py-1 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
+          btn1.className = "px-2.5 py-1 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
+        }
+      } else if (lower.includes('set1') || lower.includes('part1') || lower.includes('01-12') || lower.includes('1-12')) {
+        currentSetIndex = 1;
+        const btn1 = document.getElementById('btn-set-1');
+        const btn2 = document.getElementById('btn-set-2');
+        if (btn1 && btn2) {
+          btn1.className = "px-2.5 py-1 rounded-lg font-medium transition bg-amber-500 text-stone-950 font-bold cursor-pointer";
+          btn2.className = "px-2.5 py-1 rounded-lg font-medium transition text-stone-300 hover:text-white cursor-pointer";
+        }
+      }
+
+      for (const cKey of Object.keys(MANIFEST_DATA)) {
+        if (lower.includes(cKey) || lower.includes(cKey.replace('_', ''))) {
+          currentCultureKey = cKey;
+          document.getElementById('select-culture').value = cKey;
+          document.getElementById('set-tabs').classList.remove('hidden');
+          break;
+        }
+      }
+      if (lower.includes('egypt')) {
+        currentCultureKey = 'egyptian';
+        document.getElementById('select-culture').value = 'egyptian';
+        document.getElementById('set-tabs').classList.remove('hidden');
+      } else if (lower.includes('greek')) {
+        currentCultureKey = 'greek';
+        document.getElementById('select-culture').value = 'greek';
+        document.getElementById('set-tabs').classList.remove('hidden');
+      } else if (lower.includes('japan')) {
+        currentCultureKey = 'japanese';
+        document.getElementById('select-culture').value = 'japanese';
+        document.getElementById('set-tabs').classList.remove('hidden');
+      } else if (lower.includes('norse')) {
+        currentCultureKey = 'norse_german';
+        document.getElementById('select-culture').value = 'norse_german';
+        document.getElementById('set-tabs').classList.remove('hidden');
+      }
+
+      updateStatusTag();
+
       document.getElementById('loading-spinner').classList.remove('hidden');
       document.getElementById('deities-gallery').classList.add('hidden');
+
       const reader = new FileReader();
       reader.onload = (evt) => {
         loadImageSource(evt.target.result);
@@ -654,7 +891,7 @@
       reader.readAsDataURL(file);
     }
 
-    // 全域鍵盤貼上監聽 (Ctrl+V)
+    // 鍵盤 Ctrl+V 貼上監聽
     window.addEventListener('paste', (e) => {
       const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items;
       if (!items) return;
@@ -662,47 +899,51 @@
         if (item.type.indexOf('image') !== -1) {
           const blob = item.getAsFile();
           if (blob) {
+            uploadedFileBaseName = `clipboard_${Date.now()}`;
             processUploadedImage(blob);
-            showToast("已從剪貼簿載入圖片並完成無損切圖！");
+            showToast("已從剪貼簿接收圖片並自動校準切圖！");
             break;
           }
         }
       }
     });
 
-    // 全域拖曳上傳支援 (Drag & Drop)
-    window.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-    });
-
+    // 拖曳上傳
+    window.addEventListener('dragover', (e) => { e.preventDefault(); e.stopPropagation(); });
     window.addEventListener('drop', (e) => {
       e.preventDefault();
       e.stopPropagation();
       const files = e.dataTransfer?.files;
       if (files && files.length > 0) {
         processUploadedImage(files[0]);
-        showToast("已接收拖曳圖片，正在進行智慧邊界校準切圖！");
       }
     });
 
-    // 大圖檢視 Modal
+    // Modal 大圖檢視
     let currentModalId = 0;
-    function openModal(id) {
-      currentModalId = id;
-      const item = activeDeities[id];
-      const imgSrc = croppedImages[id];
+    function openModal(idx) {
+      currentModalId = idx;
+      const cardList = getCurrentCardList();
+      const item = cardList[idx] || {
+        zh: `卡牌 #${String(idx + 1).padStart(2, '0')}`,
+        en: `CARD_${String(idx + 1).padStart(2, '0')}`,
+        role: '自訂卡牌',
+        symbols: '無額外描述'
+      };
 
-      document.getElementById('modal-title').innerText = `${item.name}（${item.alias}）`;
-      document.getElementById('modal-desc').innerText = item.desc;
-      
+      const imgSrc = croppedImages[idx];
+      const fname = generatedFilenames[idx] || `card_${String(idx + 1).padStart(2, '0')}.png`;
+
+      document.getElementById('modal-title').innerText = `${item.zh}（${item.en}）`;
+      document.getElementById('modal-desc').innerText = `司職職能：${item.role} ｜ 專屬象徵：${item.symbols}`;
+
       const modalImg = document.getElementById('modal-img');
       modalImg.src = imgSrc;
 
       const dl = document.getElementById('modal-download');
       dl.href = imgSrc;
-      const num = String(item.id + 1).padStart(2, '0');
-      dl.download = `set${currentSetId}_${num}_${item.enName}.png`;
+      dl.download = fname;
+      document.getElementById('modal-download-text').innerText = `下載 ${fname}`;
 
       document.getElementById('preview-modal').classList.remove('hidden');
     }
@@ -711,9 +952,8 @@
       document.getElementById('preview-modal').classList.add('hidden');
     }
 
-    // 複製圖片 Data URL
-    function copyImgDataUrl(id) {
-      const dataUrl = croppedImages[id];
+    function copyImgData() {
+      const dataUrl = croppedImages[currentModalId];
       if (!dataUrl) return;
       const dummy = document.createElement('textarea');
       dummy.value = dataUrl;
@@ -721,50 +961,35 @@
       dummy.select();
       document.execCommand('copy');
       document.body.removeChild(dummy);
-      showToast("已複製該張神明獨立卡牌的 Base64 圖片編碼！");
+      showToast("已複製該張卡牌的 Base64 圖片編碼！");
     }
 
-    function copyImgData() {
-      copyImgDataUrl(currentModalId);
-    }
-
-    function copyColor(hex) {
-      const dummy = document.createElement('textarea');
-      dummy.value = hex;
-      document.body.appendChild(dummy);
-      dummy.select();
-      document.execCommand('copy');
-      document.body.removeChild(dummy);
-      showToast(`已複製色票代碼：${hex}`);
-    }
-
-    // 一鍵打包下載全部 12 張超清圖 (ZIP)
+    // 一鍵打包 ZIP
     async function downloadAllAsZip() {
       const btnText = document.getElementById('zip-btn-text');
       const originalText = btnText.innerText;
 
       if (Object.keys(croppedImages).length === 0) {
-        showToast("尚未完成切圖，請稍候或重新上傳原圖！");
+        showToast("尚未切出圖片，請先載入或上傳原圖！");
         return;
       }
 
       try {
-        btnText.innerText = "⏳ 正在打包超清圖庫中...";
-        showToast("正在建立超高解析度 ZIP 壓縮包，請稍候...");
+        btnText.innerText = "⏳ 正在打包 ZIP...";
+        showToast("正在建立超清 ZIP 壓縮檔，請稍候...");
 
         const zip = new JSZip();
-        const folderName = currentSetId === 1 ? "set1_folk_deities" : "set2_temple_deities";
-        const folder = zip.folder(folderName);
+        const zipFolder = zip.folder(uploadedFileBaseName);
+        const totalCells = currentGridRows * currentGridCols;
 
-        activeDeities.forEach(item => {
-          const dataUrl = croppedImages[item.id];
+        for (let idx = 0; idx < totalCells; idx++) {
+          const dataUrl = croppedImages[idx];
+          const fname = generatedFilenames[idx] || `card_${String(idx + 1).padStart(2, '0')}.png`;
           if (dataUrl) {
             const base64Data = dataUrl.split(',')[1];
-            const num = String(item.id + 1).padStart(2, '0');
-            const fileName = `set${currentSetId}_${num}_${item.enName}.png`;
-            folder.file(fileName, base64Data, { base64: true });
+            zipFolder.file(fname, base64Data, { base64: true });
           }
-        });
+        }
 
         const content = await zip.generateAsync({
           type: "blob",
@@ -774,18 +999,60 @@
 
         const a = document.createElement('a');
         a.href = URL.createObjectURL(content);
-        a.download = `${folderName}.zip`;
+        a.download = `${uploadedFileBaseName}_cards.zip`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(a.href);
 
         btnText.innerText = originalText;
-        showToast("🎉 已成功一鍵打包下載 12 張超清獨立圖庫！");
+        showToast(`🎉 成功打包下載 ${uploadedFileBaseName}_cards.zip！`);
       } catch (err) {
         console.error(err);
         btnText.innerText = originalText;
-        showToast("打包失敗，請使用個別下載按鈕");
+        showToast("打包失敗，請單張下載或重試！");
+      }
+    }
+
+    // 一鍵連續下載所有獨立 PNG 圖檔 (免解壓縮)
+    async function downloadAllDirectPng() {
+      const btnText = document.getElementById('direct-btn-text');
+      const originalText = btnText.innerText;
+      const totalCells = currentGridRows * currentGridCols;
+
+      if (Object.keys(croppedImages).length === 0) {
+        showToast("尚未切出圖片，請先載入或上傳原圖！");
+        return;
+      }
+
+      try {
+        showToast("正在自動連續下載 PNG 圖檔（若瀏覽器跳出「允許多檔案下載」請按允許）");
+
+        for (let idx = 0; idx < totalCells; idx++) {
+          const dataUrl = croppedImages[idx];
+          const fname = generatedFilenames[idx] || `card_${String(idx + 1).padStart(2, '0')}.png`;
+          if (dataUrl) {
+            btnText.innerText = `⏳ 下載中 (${idx + 1}/${totalCells})...`;
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = fname;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            // 延遲 180ms，避免瀏覽器防毒阻擋連擊
+            await new Promise(resolve => setTimeout(resolve, 180));
+          }
+        }
+
+        btnText.innerText = `✅ 完成 (${totalCells}張)`;
+        setTimeout(() => {
+          btnText.innerText = originalText;
+        }, 2500);
+        showToast(`🎉 成功連續下載全部 ${totalCells} 張獨立超清 PNG 圖片！`);
+      } catch (err) {
+        console.error(err);
+        btnText.innerText = originalText;
+        showToast("下載異常，請改用打包 ZIP 或單張下載！");
       }
     }
 
@@ -799,9 +1066,9 @@
       }, 2800);
     }
 
-    // 初始化執行：載入第 1 套神明原圖
+    // 初始化：預設載入台灣常民 12 神
     window.onload = function() {
-      switchDeitySet(1);
+      onCultureChange();
     };
   </script>
 </body>

@@ -1,0 +1,53 @@
+================================================================================
+📊 籤詩批次改寫進度儀表板 (最後更新: 2026-09-26 23:43:28)
+當前狀態: QUOTA_EXCEEDED
+總體進度: 1789 / 2040 首 (87.7%) | 完成檔案: 14 / 17 份
+================================================================================
+
+✅ 【已全數改寫完成】:
+  - oracle_africa_120.json              (120/120) [100%]
+  - oracle_arabic_120.json              (120/120) [100%]
+  - oracle_chinese_120.json             (120/120) [100%]
+  - oracle_egyptian_120.json            (120/120) [100%]
+  - oracle_english_120.json             (120/120) [100%]
+  - oracle_french_120.json              (120/120) [100%]
+  - oracle_german_120.json              (120/120) [100%]
+  - oracle_grecolatin_120.json          (120/120) [100%]
+  - oracle_inca_quechua_120.json        (120/120) [100%]
+  - oracle_indigenous_taiwan_120.json   (120/120) [100%]
+  - oracle_italian_120.json             (120/120) [100%]
+  - oracle_japanese_120.json            (120/120) [100%]
+  - oracle_mesoamerica_120.json         (120/120) [100%]
+  - oracle_persian_120.json             (120/120) [100%]
+
+⚠️ 【改寫中斷，需接續處理】:
+  - oracle_russian_120.json            
+    * 已完成: 1-109 (共 109 首)
+    * 待改寫: 110-120
+    * 失敗項: 無
+
+⏳ 【排隊中，尚未開始】:
+  - oracle_sanskrit_120.json            (待處理: 120 首)
+  - oracle_spanish_120.json             (待處理: 120 首)
+
+================================================================================
+💡 系統建議的接續黑名單 (可直接複製至 batch_rewrite_all.py 的 IGNORE_TASKS):
+IGNORE_TASKS = {
+    "manifest.json": "",
+    "oracle_africa_120.json": "",
+    "oracle_arabic_120.json": "",
+    "oracle_chinese_120.json": "",
+    "oracle_egyptian_120.json": "",
+    "oracle_english_120.json": "",
+    "oracle_french_120.json": "",
+    "oracle_german_120.json": "",
+    "oracle_grecolatin_120.json": "",
+    "oracle_inca_quechua_120.json": "",
+    "oracle_indigenous_taiwan_120.json": "",
+    "oracle_italian_120.json": "",
+    "oracle_japanese_120.json": "",
+    "oracle_mesoamerica_120.json": "",
+    "oracle_persian_120.json": "",
+    "oracle_russian_120.json": "1-109",
+}
+================================================================================

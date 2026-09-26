@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "last_updated": "2026-09-26 23:43:28",
+    "last_status": "QUOTA_EXCEEDED",
+    "total_files": 17,
+    "completed_files": 14,
+    "total_oracles": 2040,
+    "completed_oracles": 1789,
+    "stopped_at": {
+      "file": "oracle_russian_120.json",
+      "index": 110,
+      "title": "第110籤"
+    }
+  },
+  "files": {
+    "oracle_africa_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_arabic_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": [
+        77
+      ]
+    },
+    "oracle_chinese_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": [
+        53
+      ]
+    },
+    "oracle_egyptian_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_english_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": [
+        79
+      ]
+    },
+    "oracle_french_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_german_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_grecolatin_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_inca_quechua_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_indigenous_taiwan_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_italian_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_japanese_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_mesoamerica_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_persian_120.json": {
+      "status": "COMPLETED",
+      "total": 120,
+      "completed_count": 120,
+      "completed_range": "1-120",
+      "pending_range": "",
+      "failed_indices": []
+    },
+    "oracle_russian_120.json": {
+      "status": "PARTIAL",
+      "total": 120,
+      "completed_count": 109,
+      "completed_range": "1-109",
+      "pending_range": "110-120",
+      "failed_indices": []
+    },
+    "oracle_sanskrit_120.json": {
+      "status": "PENDING",
+      "total": 120,
+      "completed_count": 0,
+      "completed_range": "",
+      "pending_range": "1-120",
+      "failed_indices": []
+    },
+    "oracle_spanish_120.json": {
+      "status": "PENDING",
+      "total": 120,
+      "completed_count": 0,
+      "completed_range": "",
+      "pending_range": "1-120",
+      "failed_indices": []
+    }
+  }
+}

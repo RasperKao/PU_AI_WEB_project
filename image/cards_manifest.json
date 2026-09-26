@@ -1,0 +1,3822 @@
+{
+  "project": "World Mythological & Spiritual Deity Card Deck",
+  "total_cultures": 17,
+  "total_cards": 408,
+  "style_guideline": {
+    "aspect_ratio": "4:3",
+    "art_style": "Kawaii Chibi Q-version illustration, soft pastel palette, clean vector lineart, soft gradients",
+    "frame_design": "Rounded rectangular card border, decorative corner rivets and cultural motifs",
+    "name_plaque": "Bilingual plaque in upper right corner [Traditional Chinese + English]",
+    "background_engravings": "Subtle authentic cultural sacred symbols or ancient script etched in background/pillars"
+  },
+  "cultures": {
+    "chinese": {
+      "folder": "image/chinese",
+      "culture_name": "中華與台灣民俗信仰 (Chinese Traditional)",
+      "ancient_script": "甲骨文 (Oracle Bone Script) 與道教神聖雲篆符文",
+      "border_motifs": "太極八卦 (Bagua)、祥雲如意紋、四神獸 (青龍白虎朱雀玄武)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_guanyin.png",
+          "zh": "觀音菩薩",
+          "en": "GUANYIN",
+          "role": "大慈大悲、尋聲救苦與護佑眾生",
+          "symbols": "淨瓶楊柳, 粉紅蓮花座, 慈悲佛光",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_tudigong.png",
+          "zh": "福德正神",
+          "en": "TUDIGONG",
+          "role": "土地公・守護鄉里田園與賜予財祿",
+          "symbols": "金元寶, 如意拐杖, 慈祥白鬚, 萌虎相隨",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_mazu.png",
+          "zh": "天上聖母",
+          "en": "MAZU",
+          "role": "媽祖天后・護國庇民與守護航海行舟",
+          "symbols": "珠簾鳳冠, 祥雲如意, 護海神燈, 千里眼順風耳",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_guangong.png",
+          "zh": "關聖帝君",
+          "en": "GUANGONG",
+          "role": "協天大帝・忠義正氣、鎮煞除魔與商貿財神",
+          "symbols": "青龍偃月刀, 紅臉美髯, 春秋古卷, 赤兔神駒",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_nezha.png",
+          "zh": "中壇元帥",
+          "en": "NEZHA",
+          "role": "三太子・降妖除魔、護佑孩童與先鋒大將",
+          "symbols": "乾坤圈, 混天綾, 風火輪, 火尖槍",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_wenchang.png",
+          "zh": "文昌帝君",
+          "en": "WENCHANG",
+          "role": "掌管天下功名、文運利祿與金榜題名",
+          "symbols": "硃砂狀元筆, 桂花花枝, 智慧如意, 魁星踢斗圖",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_baosheng.png",
+          "zh": "保生大帝",
+          "en": "BAOSHENG",
+          "role": "大道公・醫道通神、治癒疾苦與延年益壽",
+          "symbols": "靈芝仙草, 藥王金葫蘆, 針灸金針, 杏林神木",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_caishen.png",
+          "zh": "武財神趙公明",
+          "en": "CAISHEN",
+          "role": "玄壇真君・招財進寶、聚寶聚財與守護商賈",
+          "symbols": "九節金鞭, 聚寶盆, 滿地金元寶, 威武黑虎",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_xuantian.png",
+          "zh": "玄天上帝",
+          "en": "XUANTIAN",
+          "role": "真武大帝・鎮守北方、蕩魔安邦與延壽福神",
+          "symbols": "七星寶劍, 腳踏靈龜神蛇, 披髮皂袍, 玄武神光",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_yuelao.png",
+          "zh": "月下老人",
+          "en": "YUELAO",
+          "role": "月老仙翁・締結良緣、牽引情愛與圓滿家庭",
+          "symbols": "千里紅絲線, 鴛鴦姻緣簿, 拐杖繫紅葫蘆, 圓滿明月",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_zhusheng.png",
+          "zh": "註生娘娘",
+          "en": "ZHUSHENG",
+          "role": "授子母神・護佑婦女懷胎、順產與幼兒安康",
+          "symbols": "懷抱金童玉女, 百花寶盆, 執祥雲如意, 慈愛母儀",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_huye.png",
+          "zh": "虎爺將軍",
+          "en": "HUYE",
+          "role": "下壇將軍・鎮宅避邪、咬錢聚財與守護兒童",
+          "symbols": "可愛威武黑虎, 嘴咬金元寶, 守護生蛋, 聚寶盆金幣",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_yuhuang.png",
+          "zh": "玉皇上帝",
+          "en": "YUDI",
+          "role": "天公至尊・統領萬神、執掌三界十方至高天帝",
+          "symbols": "九龍九鳳金冠, 萬神朝會玉圭, 昊天金闕琉璃光",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_sanguan.png",
+          "zh": "三官大帝",
+          "en": "SANGUAN",
+          "role": "三界公・天官賜福、地官赦罪、水官解厄",
+          "symbols": "賜福祥雲金榜, 赦罪照妖鏡, 解厄甘霖神瓶, 紫微紫氣",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_chenghuang.png",
+          "zh": "城隍爺",
+          "en": "CHENGHUANG",
+          "role": "府城隍・明察秋毫、掌管人間陰陽善惡與功過",
+          "symbols": "生死善惡簿, 明鏡高懸牌, 文判官筆, 武判官鐧",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_baogong.png",
+          "zh": "包府千歲",
+          "en": "BAOGONG",
+          "role": "包公閻羅天子・大公無私、鐵面昭雪與伸張人間正義",
+          "symbols": "額前皎潔月牙, 威嚴官帽長袍, 明鏡高懸印, 護法金龍鍘",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_wangye.png",
+          "zh": "王爺千歲",
+          "en": "WANGYE",
+          "role": "五府千歲・代天巡狩、掃除瘟疫與護國祐民",
+          "symbols": "五色雉雞翎冠, 神聖王船, 降魔斬疫寶劍, 巡狩大令",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_shennong.png",
+          "zh": "神農大帝",
+          "en": "SHENNONG",
+          "role": "五穀先帝・教民耕作、嚐遍百草與農業醫藥之祖",
+          "symbols": "琉璃水晶透骨身, 金黃飽滿稻穗, 仙草靈芝, 藥草簍",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_kuixing.png",
+          "zh": "魁星爺",
+          "en": "KUIXING",
+          "role": "大魁夫子・文運昌隆、獨占鰲頭與金榜科名點題",
+          "symbols": "赤足獨步鰲頭, 右手硃砂文魁筆, 左手金斗, 踢斗北斗七星",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_qingshui.png",
+          "zh": "清水祖師",
+          "en": "QINGSHUI",
+          "role": "落鼻祖師・黑面法相、修持伏魔與祈雨濟民",
+          "symbols": "黑面法相, 沉思石磯座, 呼風喚雨甘霖劍, 禪杖佛珠",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_jigong.png",
+          "zh": "濟公活佛",
+          "en": "JIGONG",
+          "role": "降龍羅漢・扶危濟困、遊戲人間與無拘大智慧",
+          "symbols": "百衲破僧衣, 破蒲扇, 濟世酒葫蘆, 慈悲歡喜笑顏",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_linshui.png",
+          "zh": "臨水夫人",
+          "en": "LINSHUI",
+          "role": "陳靖姑・斬妖除怪、保產安胎與婦幼平安母神",
+          "symbols": "手持牛角龍笛, 斬妖七星劍, 護胎紅線百花, 鳳凰羽衣",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_kaizhang.png",
+          "zh": "開漳聖王",
+          "en": "KAIZHANG",
+          "role": "陳元光將軍・開闢疆土、施仁布政與閩南移民守護神",
+          "symbols": "武將龍鱗戰甲, 佩長劍握兵書, 開拓輿圖, 仁慈帥印",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_fulushou.png",
+          "zh": "福祿壽三星",
+          "en": "FULUSHOU",
+          "role": "天官賜福、祿位榮顯與長生延壽三仙吉星",
+          "symbols": "福星懷抱天賜金童, 祿星手持玉如意, 壽星捧萬年仙桃靈芝杖",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "egyptian": {
+      "folder": "image/egyptian",
+      "culture_name": "古埃及神話神諭 (Ancient Egyptian)",
+      "ancient_script": "Hieroglyphs (埃及象形聖書體)",
+      "border_motifs": "Scarab (聖甲蟲), Lotus (尼羅河聖蓮)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_anubis.png",
+          "zh": "阿努比斯",
+          "en": "ANUBIS",
+          "role": "靈魂引渡與守護犬神",
+          "symbols": "生命之符 Ankh, 黑色胡狼頭, 金色寶座",
+          "status": "COMPLETED"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_horus.png",
+          "zh": "荷魯斯",
+          "en": "HORUS",
+          "role": "天空與王權獵鷹神",
+          "symbols": "紅白雙冠 Pschent, 荷魯斯之眼 Wedjat, 瓦斯神杖",
+          "status": "COMPLETED"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_bastet.png",
+          "zh": "芭絲特",
+          "en": "BASTET",
+          "role": "喜樂與家庭貓女神",
+          "symbols": "黑貓頭, 西斯特鈴 Sistrum, 金耳環, 庇護之盾",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_ra.png",
+          "zh": "拉神",
+          "en": "RA",
+          "role": "至高太陽神",
+          "symbols": "赤紅日輪, 聖蛇烏賴烏斯, 太陽之舟",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_isis.png",
+          "zh": "伊西斯",
+          "en": "ISIS",
+          "role": "魔法與慈愛母性女神",
+          "symbols": "金色守護羽翼, 王座頭飾, 魔法結",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_osiris.png",
+          "zh": "奧西里斯",
+          "en": "OSIRIS",
+          "role": "重生與冥界之王",
+          "symbols": "曲柄杖 Crook, 連枷 Flail, 阿特夫王冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_thoth.png",
+          "zh": "托特",
+          "en": "THOTH",
+          "role": "智慧與文字朱鷺神",
+          "symbols": "朱鷺鳥首, 蘆葦書寫筆, 莎草紙卷軸",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_hathor.png",
+          "zh": "哈索爾",
+          "en": "HATHOR",
+          "role": "愛與美麗天母女神",
+          "symbols": "牛角日輪頭飾, 綠松石項鍊, 喜樂之鏡",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_sekhmet.png",
+          "zh": "塞赫麥特",
+          "en": "SEKHMET",
+          "role": "威嚴與勇氣母獅神",
+          "symbols": "雌獅面容, 烈日金光, 勇氣蓮花權杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_sobek.png",
+          "zh": "索貝克",
+          "en": "SOBEK",
+          "role": "尼羅河豐饒鱷魚神",
+          "symbols": "鱷魚首, 荷角日輪冠, 奔流甘泉",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_ptah.png",
+          "zh": "普塔",
+          "en": "PTAH",
+          "role": "工藝與造物真理神",
+          "symbols": "青金石頭巾, 三合一造物神杖 Djed/Was/Ankh",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_atum.png",
+          "zh": "阿圖姆",
+          "en": "ATUM",
+          "role": "創世初升與黃昏之神",
+          "symbols": "雙重王冠, 初生原丘 Benben, 創世金光",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_maat.png",
+          "zh": "瑪特",
+          "en": "MAAT",
+          "role": "真理與宇宙正義女神",
+          "symbols": "潔白鴕鳥羽毛, 真理天秤, 彩虹雙翼",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_nephthys.png",
+          "zh": "奈芙蒂斯",
+          "en": "NEPHTHYS",
+          "role": "靈性安寧與守護女神",
+          "symbols": "宮殿頂飾, 晨曦薄霧, 安眠香油瓶",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_khnum.png",
+          "zh": "庫奴姆",
+          "en": "KHNUM",
+          "role": "生命陶輪造人羊角神",
+          "symbols": "橫向羊角, 生命之泥陶輪, 尼羅河瀑布",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_tefnut.png",
+          "zh": "泰芙努特",
+          "en": "TEFNUT",
+          "role": "雨露與滋潤水氣女神",
+          "symbols": "清涼晨露, 獅首冠飾, 甘霖水滴",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_shu.png",
+          "zh": "舒",
+          "en": "SHU",
+          "role": "大氣與微風之神",
+          "symbols": "托天手印, 鴕鳥單羽, 晴朗長空微風",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_geb.png",
+          "zh": "蓋布",
+          "en": "GEB",
+          "role": "大地與生機之神",
+          "symbols": "綠色大地之膚, 守護大雁, 繁花蔓藤",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_nut.png",
+          "zh": "努特",
+          "en": "NUT",
+          "role": "星空蒼穹宇宙女神",
+          "symbols": "漫天星斗斗篷, 拱形銀河, 深藍夜空",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_khepri.png",
+          "zh": "凱布利",
+          "en": "KHEPRI",
+          "role": "晨曦與重生聖甲蟲神",
+          "symbols": "金色聖甲蟲面, 推動初升紅日, 破曉晨曦",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_bes.png",
+          "zh": "貝斯",
+          "en": "BES",
+          "role": "家庭與歡樂驅邪矮人神",
+          "symbols": "歡喜獅鬃面容, 守護手鼓, 驅散噩夢羽冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_serket.png",
+          "zh": "塞爾凱特",
+          "en": "SERKET",
+          "role": "療癒與呼吸金蠍女神",
+          "symbols": "頭頂金蠍, 療癒藥草瓶, 生命呼吸之符",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_amon.png",
+          "zh": "阿蒙",
+          "en": "AMON",
+          "role": "隱密之王與萬神之首",
+          "symbols": "高聳雙羽金冠, 隱密神聖之息, 皇家公羊首",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_khonsu.png",
+          "zh": "孔斯",
+          "en": "KHONSU",
+          "role": "夜空旅人守護月神",
+          "symbols": "銀白月牙冠, 孩童側髮辮, 治癒旅人光杖",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "greek": {
+      "folder": "image/greek",
+      "culture_name": "希臘羅馬神話神諭 (Greco-Roman)",
+      "ancient_script": "Ancient Greek (古希臘銘文)",
+      "border_motifs": "Laurel Wreath (月桂冠), Meander (希臘迴紋)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_zeus.png",
+          "zh": "宙斯",
+          "en": "ZEUS",
+          "role": "眾神之王與雷霆主宰",
+          "symbols": "雷霆霹靂權杖, 金鷹神使, 奧林匹斯雲端王座",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_athena.png",
+          "zh": "雅典娜",
+          "en": "ATHENA",
+          "role": "智慧、戰略與公理女神",
+          "symbols": "金頭盔, 埃癸斯羊皮神盾, 貓頭鷹神使, 橄欖枝",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_poseidon.png",
+          "zh": "波賽頓",
+          "en": "POSEIDON",
+          "role": "海洋與風暴霸主",
+          "symbols": "三叉戟 Trident, 奔騰白馬海浪, 海豚躍動",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_apollo.png",
+          "zh": "阿波羅",
+          "en": "APOLLO",
+          "role": "光明、詩歌、音樂與真理神",
+          "symbols": "七弦里拉琴 Lyre, 金色月桂冠, 太陽金箭",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_artemis.png",
+          "zh": "阿耳忒彌斯",
+          "en": "ARTEMIS",
+          "role": "月亮、狩獵與純潔森林女神",
+          "symbols": "銀色新月短弓, 金角牝鹿, 森林百合",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_aphrodite.png",
+          "zh": "阿芙蘿黛蒂",
+          "en": "APHRODITE",
+          "role": "愛與極致美麗女神",
+          "symbols": "海貝貝殼王座, 白鴿雙棲, 盛放紅玫瑰, 珍珠光暈",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_hermes.png",
+          "zh": "荷米斯",
+          "en": "HERMES",
+          "role": "商貿、旅人與天界神使",
+          "symbols": "雙蛇雙翼雙杖 Caduceus, 飛天翼靴, 金幣錢袋",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_hera.png",
+          "zh": "赫拉",
+          "en": "HERA",
+          "role": "天后、婚姻與家庭守護女神",
+          "symbols": "孔雀羽翎, 蓮花王杖, 石榴多子果實",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_ares.png",
+          "zh": "阿瑞斯",
+          "en": "ARES",
+          "role": "勇氣與戰意神",
+          "symbols": "紅纓頭盔, 青銅長矛, 雄鷹戰盾",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_demeter.png",
+          "zh": "狄蜜特",
+          "en": "DEMETER",
+          "role": "農業、大地與豐饒女神",
+          "symbols": "金黃麥穗花環, 豐饒之角, 點亮大地火把",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_hephaestus.png",
+          "zh": "赫菲斯托斯",
+          "en": "HEPHAESTUS",
+          "role": "鍛造、工藝與匠心火神",
+          "symbols": "鐵砧與鐵錘, 鍛造神火, 齒輪工藝之作",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_dionysus.png",
+          "zh": "戴歐尼修斯",
+          "en": "DIONYSUS",
+          "role": "歡慶、酒神與生命熱情之神",
+          "symbols": "紫葡萄藤蔓冠, 雙耳金酒杯, 松果權杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_hades.png",
+          "zh": "黑帝斯",
+          "en": "HADES",
+          "role": "冥界、寶藏與幽冥之王",
+          "symbols": "雙叉戟 Bident, 隱形頭盔, 地底黑曜石寶石, 刻耳柏洛斯小狗",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_persephone.png",
+          "zh": "波瑟芬妮",
+          "en": "PERSEPHONE",
+          "role": "春回大地與冥界之后",
+          "symbols": "紅寶石石榴果, 春天初開水仙花, 晨曦薄紗",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_hestia.png",
+          "zh": "赫斯提亞",
+          "en": "HESTIA",
+          "role": "爐灶、聖火與溫馨安寧女神",
+          "symbols": "永恆不滅溫暖聖火, 純白頭巾, 盛載供果之陶缽",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_eros.png",
+          "zh": "愛羅斯",
+          "en": "EROS",
+          "role": "真摯心靈愛神丘比特",
+          "symbols": "可愛金色羽翼, 金心愛之弓箭, 點亮心靈金炬",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_nike.png",
+          "zh": "尼克",
+          "en": "NIKE",
+          "role": "勝利與榮耀飛天女神",
+          "symbols": "伸展勝利大雙翼, 月桂花冠, 榮耀棕櫚枝",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_iris.png",
+          "zh": "伊里斯",
+          "en": "IRIS",
+          "role": "彩虹之橋與天界信使女神",
+          "symbols": "七彩虹霓羽衣, 盛裝朝露之神壺, 輕盈彩虹飄帶",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_pan.png",
+          "zh": "潘神",
+          "en": "PAN",
+          "role": "荒野、牧羊與自然音樂仙神",
+          "symbols": "七管潘笛排簫, 羚羊小角, 歡欣森林橡木葉",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_tyche.png",
+          "zh": "堤喀",
+          "en": "TYCHE",
+          "role": "命運、好運與轉機女神",
+          "symbols": "命運命盤車輪, 滿溢金幣豐饒角, 舵輪",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_hypnos.png",
+          "zh": "修普諾斯",
+          "en": "HYPNOS",
+          "role": "安眠、寧靜與好夢之神",
+          "symbols": "罌粟花枝, 散播安寧之夜霧羽翼, 忘憂泉滴",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_helios.png",
+          "zh": "赫利俄斯",
+          "en": "HELIOS",
+          "role": "烈日與光明巡天日神",
+          "symbols": "十二道金芒金冠, 四匹天馬金戰車, 耀眼火炬",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_selene.png",
+          "zh": "塞勒涅",
+          "en": "SELENE",
+          "role": "夜空清涼與靜謐月神",
+          "symbols": "頭頂銀白彎月, 白色天牛夜車, 星空斗篷",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_nemesis.png",
+          "zh": "涅墨西斯",
+          "en": "NEMESIS",
+          "role": "因果平衡與公正女神",
+          "symbols": "黃金天秤, 平衡量尺, 審判長劍",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "japanese": {
+      "folder": "image/japanese",
+      "culture_name": "日本神道神諭 (Japanese Shinto)",
+      "ancient_script": "Shinto Kamiyo Moji (神代文字/祝詞)",
+      "border_motifs": "Torii Gate (鳥居), Cherry Blossom (櫻紋), Magatama (勾玉)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_amaterasu.png",
+          "zh": "天照大神",
+          "en": "AMATERASU",
+          "role": "高天原至高太陽皇祖神",
+          "symbols": "八咫鏡, 散發和煦金光的太陽光輪, 櫻花神巫羽織",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_susanoo.png",
+          "zh": "須佐之男",
+          "en": "SUSANOO",
+          "role": "勇武破邪與滄海風暴神",
+          "symbols": "天叢雲劍 (草薙劍), 湧動波浪, 斬除邪祟神威",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_tsukuyomi.png",
+          "zh": "月讀命",
+          "en": "TSUKUYOMI",
+          "role": "夜之統御與靜謐月神",
+          "symbols": "八坂瓊勾玉, 滿月清輝, 深藍夜空祥雲",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_inari.png",
+          "zh": "稻荷神",
+          "en": "INARI",
+          "role": "五穀豐登、商貿繁榮神",
+          "symbols": "可愛白狐使者, 金黃稻穗束, 寶珠與穀倉鑰匙",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_hachiman.png",
+          "zh": "八幡神",
+          "en": "HACHIMAN",
+          "role": "武運亨通、安寧守護神",
+          "symbols": "三巴紋軍旗, 破魔神弓, 白鴿神使",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_ebisu.png",
+          "zh": "惠比壽",
+          "en": "EBISU",
+          "role": "海洋商貿、豐漁開運福神",
+          "symbols": "歡笑笑顏, 釣竿與大鯛魚, 烏帽子",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_daikokuten.png",
+          "zh": "大黑天",
+          "en": "DAIKOKUTEN",
+          "role": "財富聚寶、家宅平安福神",
+          "symbols": "萬寶槌 (打出小槌), 大米袋, 圓滾滾金幣",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_benzaiten.png",
+          "zh": "弁財天",
+          "en": "BENZAITEN",
+          "role": "福德、藝術、美音與才智女神",
+          "symbols": "雅致琵琶, 白蛇神使, 蓮花水波清泉",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_bishamonten.png",
+          "zh": "毘沙門天",
+          "en": "BISHAMONTEN",
+          "role": "守護正法、降魔除障戰神",
+          "symbols": "寶塔 (舍利塔), 三叉金戟, 威武兜甲",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_fukurokuju.png",
+          "zh": "福祿壽",
+          "en": "FUKUROKUJU",
+          "role": "長壽、幸福與智慧之仙神",
+          "symbols": "高長仙鶴額, 仙杖長卷軸, 伴隨仙鶴",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_jurojin.png",
+          "zh": "壽老人",
+          "en": "JUROJIN",
+          "role": "身心康健、延年益壽之神",
+          "symbols": "長生桃, 溫馴靈鹿使者, 養生神杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_hotei.png",
+          "zh": "布袋尊",
+          "en": "HOTEI",
+          "role": "大肚包容、和氣生財歡喜神",
+          "symbols": "大布袋, 招財芭蕉扇, 慈悲開懷大笑",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_izanagi.png",
+          "zh": "伊邪那岐",
+          "en": "IZANAGI",
+          "role": "國土開闢與父性造化之神",
+          "symbols": "天之瓊矛 (滴落鹽晶成島), 白袍神冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_izanami.png",
+          "zh": "伊邪那美",
+          "en": "IZANAMI",
+          "role": "萬物化育母性創生之神",
+          "symbols": "造化神鏡, 櫻花枝, 創生天地雲霧",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_sarutahiko.png",
+          "zh": "猿田彥",
+          "en": "SARUTAHIKO",
+          "role": "指引前路、開運啟程大道神",
+          "symbols": "天之八衢引路神杖, 赤面長鼻威儀, 神道指南印",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_amenouzume.png",
+          "zh": "天宇受賣命",
+          "en": "AME-NO-UZUME",
+          "role": "演藝、歡喜歌舞天女",
+          "symbols": "神樂鈴, 笹竹枝, 迎向晨曦之歡舞姿",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_konohana.png",
+          "zh": "木花開耶姬",
+          "en": "KONOHANA",
+          "role": "富士山鎮山與櫻花盛開女神",
+          "symbols": "滿開粉櫻枝, 富士山雪冠背景, 守護之鏡",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_raijin.png",
+          "zh": "雷神",
+          "en": "RAIJIN",
+          "role": "生機春雷與降福雷電神",
+          "symbols": "環形雷鼓圈, 敲擊雷槌, 騰躍祥雲",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_fujin.png",
+          "zh": "風神",
+          "en": "FUJIN",
+          "role": "吹拂祥瑞與驅散邪瘴風神",
+          "symbols": "鼓鼓大風袋, 席捲吉祥清風, 綠色身姿",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_takemikazuchi.png",
+          "zh": "建御雷",
+          "en": "TAKEMIKAZUCHI",
+          "role": "鹿島神宮正義武道破邪神",
+          "symbols": "布都御魂長劍, 守護白鹿神使, 金色雷光",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_kagutsuchi.png",
+          "zh": "迦具土",
+          "en": "KAGUTSUCHI",
+          "role": "鍛造、守護家庭溫暖火神",
+          "symbols": "火之寶珠, 溫暖紅金火焰, 爐灶守護神印",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_toyotama.png",
+          "zh": "豐玉姬",
+          "en": "TOYOTAMA",
+          "role": "龍宮乙姬、純淨海神寶珠之女神",
+          "symbols": "潮盈珠與潮乾珠, 珍珠珊瑚寶座, 溫和海浪",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_sukunabikona.png",
+          "zh": "少彥名命",
+          "en": "SUKUNA-BIKONA",
+          "role": "醫藥療癒、溫泉開拓矮仙神",
+          "symbols": "小巧葫蘆藥壺, 鵝毛小舟, 溫泉甘泉蒸氣",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_omoikane.png",
+          "zh": "思兼神",
+          "en": "OMOIKANE",
+          "role": "策劃大計、集思廣益智慧之神",
+          "symbols": "智慧神卷, 點亮黑暗神燭, 思考者沈穩手印",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "norse_german": {
+      "folder": "image/norse_german",
+      "culture_name": "北歐日耳曼神話神諭 (Norse Germanic)",
+      "ancient_script": "Elder Futhark Runes (古盧恩文字)",
+      "border_motifs": "Valknut (三角神結), Celtic/Norse Knotwork (北歐藤蔓編織)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_odin.png",
+          "zh": "奧丁",
+          "en": "ODIN",
+          "role": "全父、智慧與盧恩文字主宰",
+          "symbols": "岡格尼爾永恆之槍, 雙渡鴉 (福金與霧尼), 智慧獨眼金兜",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_thor.png",
+          "zh": "索爾",
+          "en": "THOR",
+          "role": "雷霆、力量與凡間守護神",
+          "symbols": "妙爾尼爾雷神之錘 (Mjolnir), 雷電閃爍, 鐵手套與力量腰帶",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_freya.png",
+          "zh": "芙蕾雅",
+          "en": "FREYA",
+          "role": "愛、美麗、豐饒與賽德魔法女神",
+          "symbols": "布里希嘉曼金項鍊, 兩隻毛茸茸藍貓坐騎, 獵鷹羽毛斗篷",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_baldr.png",
+          "zh": "巴德爾",
+          "en": "BALDR",
+          "role": "光明、純潔與重生光輝之神",
+          "symbols": "散發溫暖金光白芒, 盛開白花, 仁慈笑容",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_frigg.png",
+          "zh": "芙麗嘉",
+          "en": "FRIGG",
+          "role": "天后、家庭與洞悉命運女神",
+          "symbols": "金紡車與雲朵線軸, 守護鑰匙串, 寧靜天鵝座",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_heimdall.png",
+          "zh": "海姆達爾",
+          "en": "HEIMDALL",
+          "role": "彩虹橋守衛、破曉洞察守護神",
+          "symbols": "加拉爾金號角 (Gjallarhorn), 閃耀彩虹橋 Bifrost, 守護巨劍",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_tyr.png",
+          "zh": "提爾",
+          "en": "TYR",
+          "role": "誓言、正義與勇敢裁決戰神",
+          "symbols": "正義之天秤, 誓言鐵劍, 堅毅無畏表情",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_freyr.png",
+          "zh": "弗雷",
+          "en": "FREYR",
+          "role": "陽光、雨露與大地豐收祥和神",
+          "symbols": "金鬃野豬格林博斯帝, 自行戰鬥神劍, 豐收麥穗",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_njord.png",
+          "zh": "尼約德",
+          "en": "NJORD",
+          "role": "海洋、順風與商貿航行守護神",
+          "symbols": "帆船船舵, 平靜海潮水波, 伴隨海鷗",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_skadi.png",
+          "zh": "絲卡蒂",
+          "en": "SKADI",
+          "role": "雪山、滑雪與獨立狩獵女神",
+          "symbols": "白雪滑雪板, 冰晶雪弓, 白雪狼伴侶",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_idun.png",
+          "zh": "伊登",
+          "en": "IDUN",
+          "role": "青春永駐、活力與蘋果女神",
+          "symbols": "金蘋果木籃, 咬一口的金色甜蘋果, 翠綠樹葉",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_bragi.png",
+          "zh": "布拉基",
+          "en": "BRAGI",
+          "role": "詩歌、口才與智慧吟遊神",
+          "symbols": "金色古豎琴, 雕刻盧恩文字的舌狀符文, 吟遊斗篷",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_valkyrie.png",
+          "zh": "女武神",
+          "en": "VALKYRIE",
+          "role": "引渡英靈、榮耀天界戰鬥仙使",
+          "symbols": "天鵝羽翼頭盔, 純白飛馬, 閃耀光輝之銀盾",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_mimir.png",
+          "zh": "密米爾",
+          "en": "MIMIR",
+          "role": "智慧之泉、遠古記憶守護賢者",
+          "symbols": "清澈智慧之泉水壺, 盛滿知識古角杯, 凝思眼神",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_forseti.png",
+          "zh": "福爾賽提",
+          "en": "FORSETI",
+          "role": "調解是非、和平共處仲裁之神",
+          "symbols": "黃金雙面斧, 潔淨審判之殿 Glitnir, 和平橄欖色光暈",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_vidar.png",
+          "zh": "維達",
+          "en": "VIDAR",
+          "role": "沉靜、深林守護與重塑力量神",
+          "symbols": "厚實結實神靴, 茂密森林古木, 堅定沉穩雙手",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_ullr.png",
+          "zh": "烏勒爾",
+          "en": "ULLR",
+          "role": "冬日獵手、精準射箭守護神",
+          "symbols": "巨大紫杉長弓, 盾形雪橇, 冰原極光",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_gefjon.png",
+          "zh": "葛馮",
+          "en": "GEFJON",
+          "role": "土地開拓、純潔與繁衍女神",
+          "symbols": "四頭強壯神牛犁田, 金色肥沃泥土, 耕作豐收",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_eir.png",
+          "zh": "埃爾",
+          "en": "EIR",
+          "role": "療癒、草藥與溫柔安撫醫術女神",
+          "symbols": "療癒清泉小瓶, 白銅草藥刀, 溫柔撫慰手印",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_sif.png",
+          "zh": "希芙",
+          "en": "SIF",
+          "role": "大地豐收、金黃秀髮女神",
+          "symbols": "如瀑布般閃耀的純金髮絲, 金黃麥田, 豐收祥瑞",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_norns.png",
+          "zh": "諾倫命運女神",
+          "en": "NORNS",
+          "role": "過去、現在與未來命運編織三女神",
+          "symbols": "生命命運之紡線, 兀兒德之泉木桶, 命運刻字木板",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_yggdrasil.png",
+          "zh": "世界樹之靈",
+          "en": "YGGDRASIL",
+          "role": "連通九界、生命繁衍神木巨靈",
+          "symbols": "巍峨世界樹幼苗, 翠綠常青樹葉, 九界星輝微光",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_kvasir.png",
+          "zh": "克瓦希爾",
+          "en": "KVASIR",
+          "role": "融會貫通、解答一切疑惑智慧神",
+          "symbols": "啟蒙知識靈感之蜜酒 (Kvasir Mead), 智慧火花",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_loki.png",
+          "zh": "洛基 (良善智謀相)",
+          "en": "LOKI",
+          "role": "機敏、應變、破局與奇思妙想神",
+          "symbols": "狡黠可愛笑意, 金色跳躍火苗, 替換困局之魔法羽毛",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "indigenous_taiwan": {
+      "folder": "image/indigenous_taiwan",
+      "culture_name": "台灣原住民族神聖祖靈與圖騰神諭 (Taiwan Indigenous)",
+      "ancient_script": "Tribal Sacred Glyphs (百步蛇菱形紋/太陽同心圓)",
+      "border_motifs": "Diamond Rhombus (菱形紋), Sun Wheel (太陽輪), Pottery Pattern (陶壺紋)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_paiwan_vorun.png",
+          "zh": "百步蛇神靈",
+          "en": "VORUN",
+          "role": "排灣族與魯凱族祖靈守護聖獸",
+          "symbols": "溫和Q版百步蛇環繞, 陶壺紋樣, 琉璃珠項鍊",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_tao_flyingfish.png",
+          "zh": "飛魚神尊",
+          "en": "FLYING FISH",
+          "role": "達悟族海洋黑潮恩賜與季節信使",
+          "symbols": "展翅飛翔的銀白飛魚, 藍白浪花, 拼板舟紋飾",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_atayal_rainbow.png",
+          "zh": "彩虹橋祖靈",
+          "en": "RAINBOW BRIDGE",
+          "role": "泰雅族純潔靈魂歸宿守護先祖",
+          "symbols": "七彩彩虹橋, 祖靈之眼菱形紋, 泰雅紅白織布",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_bunun_millet.png",
+          "zh": "小米守護靈",
+          "en": "MILLET SPIRIT",
+          "role": "布農族倉儲豐盈與歲時祈禱之靈",
+          "symbols": "金黃下垂小米穗, 豐收祈禱木刻畫曆符號",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_rukai_leopard.png",
+          "zh": "台灣雲豹靈",
+          "en": "CLOUD LEOPARD",
+          "role": "魯凱族大鬼湖林野尋獵帶路仙使",
+          "symbols": "美麗斑紋台灣雲豹, 盛開百合花冠, 聖山大武山景",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_amis_kawas.png",
+          "zh": "海神卡瓦斯",
+          "en": "KAWAS",
+          "role": "阿美族浩瀚太平洋潮汐守護之神",
+          "symbols": "大海螺金號, 蔚藍太平洋巨浪, 太陽神羽冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_puyuma_sundisc.png",
+          "zh": "太陽金輪神",
+          "en": "PUYUMA SUN",
+          "role": "卑南族光明、繁盛與大地生機神",
+          "symbols": "發光金色太陽同心圓, 檳榔花串, 少年英姿神杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_tsou_silvergrass.png",
+          "zh": "玉山聖樹神",
+          "en": "TSOU YUSHAN",
+          "role": "鄒族玉山之巔與神木庫巴之靈",
+          "symbols": "神聖雀榕枝葉, 雄鷹羽飾, 玉山初升日出",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_saisiyat_peace.png",
+          "zh": "巴斯達隘和平使",
+          "en": "PASTA'AY",
+          "role": "賽夏族感恩、團結與和解守護靈",
+          "symbols": "臀鈴 (Tatengel) 叮噹作響, 芒草編織結, 守護月光",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_truku_gaya.png",
+          "zh": "祖訓真理靈",
+          "en": "GAYA",
+          "role": "太魯閣族崇高規律與正道守護神",
+          "symbols": "太魯閣峽谷雄奇石壁, 象徵純潔的彩虹羽織, 獵刀",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_seediq_mountain.png",
+          "zh": "奇萊山獵靈",
+          "en": "SEEDIQ MOUNTAIN",
+          "role": "賽德克族山嶺敏捷獵人守護靈",
+          "symbols": "奇萊連峰白雪背景, 守護弓矢, 傳統英雄織巾",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_kavalan_ocean.png",
+          "zh": "蘭陽海神靈",
+          "en": "KAVALAN OCEAN",
+          "role": "噶瑪蘭族冬山河出海口潮水保護使",
+          "symbols": "香蕉絲精緻編織, 龜山島日出晨曦, 飛躍海燕",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_sakizaya_fire.png",
+          "zh": "火神祝禱使",
+          "en": "FIRE SPIRIT",
+          "role": "撒奇萊雅族重生、鳳凰浴火傳承神靈",
+          "symbols": "溫暖神聖紅金火燄, 刺竹守護之盾, 豐收米糕",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_thao_whitedeer.png",
+          "zh": "日月潭白鹿",
+          "en": "WHITE DEER",
+          "role": "邵族引領抵達美麗水沙連仙獸",
+          "symbols": "純白發光仙角神鹿, 日月潭拉魯島水波, 靈芝祥雲",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_hlaalua_shell.png",
+          "zh": "十二貝神聖靈",
+          "en": "SHELL SPIRIT",
+          "role": "拉阿魯哇族賜予勇敢與智慧古貝神",
+          "symbols": "純潔圓潤白海貝串, 迎風飄揚紅羽, 高雄美濃荖濃溪水",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_kanakanavu.png",
+          "zh": "河川滋養神",
+          "en": "RIVER SPIRIT",
+          "role": "卡那卡那富族楠梓仙溪自然保育河神",
+          "symbols": "清澈溪流悠游鯝魚 (苦花魚), 魚藤編織, 豐沛山泉",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_paiwan_pottery.png",
+          "zh": "神聖公壺靈",
+          "en": "SACRED POT",
+          "role": "排灣族貴族繁衍生生不息之靈物",
+          "symbols": "立體百步蛇浮雕陶壺, 蜻蜓之珠琉璃項鍊, 尊貴青銅刀",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_tao_tatala.png",
+          "zh": "拼板舟舵使",
+          "en": "TATALA BOAT",
+          "role": "蘭嶼勇渡黑潮風浪之平安舵靈",
+          "symbols": "紅白黑三色拼板舟, 船眼紋 (Mata-no-tatala), 飛魚乾",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_atayal_weaving.png",
+          "zh": "織布巧手仙",
+          "en": "WEAVING SPIRIT",
+          "role": "泰雅族女性智慧、巧藝與耐心庇護靈",
+          "symbols": "傳統地織機杼, 紅白幾何菱形紋織錦, 苧麻纖維",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_bunun_harmony.png",
+          "zh": "八部天音靈",
+          "en": "PASIBUTBUT",
+          "role": "布農族通達天聽之和諧音樂聖使",
+          "symbols": "環抱祈禱姿態, 向上昇華之金音波紋, 蒼翠中央山脈",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_yushan_giant.png",
+          "zh": "玉山巨靈尊",
+          "en": "YUSHAN GIANT",
+          "role": "台灣最高峰脊梁山脈鎮島厚德巨靈",
+          "symbols": "雄偉玉山主峰全景, 高山杜鵑盛開, 翻騰壯闊雲海",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_dawu_turtle.png",
+          "zh": "海龜長壽神",
+          "en": "SEA TURTLE",
+          "role": "綠島與蘭嶼珊瑚礁深海引航靈龜",
+          "symbols": "青綠海龜伴游, 彩色珊瑚礁花園, 透亮海水波光",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_whale_guardian.png",
+          "zh": "鯨波引路神",
+          "en": "WHALE GUARDIAN",
+          "role": "東海岸浩瀚巨鯨噴泉祥瑞使者",
+          "symbols": "噴出水柱之抹香鯨, 太平洋晨曦朝霞, 翱翔軍艦鳥",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_formosan_bear.png",
+          "zh": "黑熊大地尊",
+          "en": "BLACK BEAR",
+          "role": "台灣森林強壯、忠厚與正義守護熊仙",
+          "symbols": "胸前潔白 V 字紋, 咬著甜美野生櫟實, 原始檜木巨林",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "arabic": {
+      "folder": "image/arabic",
+      "culture_name": "阿拉伯古典與靈性蘇菲象徵 (Classical Arabic & Sufi)",
+      "ancient_script": "Sacred Calligraphy (神聖阿拉伯書法/庫法體)",
+      "border_motifs": "Arabesque (阿拉伯藤蔓幾何紋), Star Octagon (八角星星紋)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_nur_al_huda.png",
+          "zh": "真理指引靈燈",
+          "en": "NUR AL-HUDA",
+          "role": "破除黑暗與心靈迷霧之神聖光芒",
+          "symbols": "純金雕花懸掛天燈, 柔和聖光, 八角星幾何光圈",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_qalam_al_qudra.png",
+          "zh": "天命金羽神筆",
+          "en": "AL-QALAM",
+          "role": "宇宙真理與智識書寫之神聖筆桿",
+          "symbols": "純金羽毛蘆葦筆, 散發金色墨水星光, 羊皮真理卷軸",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_al_mizan.png",
+          "zh": "天秤星度之秤",
+          "en": "AL-MIZAN",
+          "role": "宇宙公理、正義與因果衡量天秤",
+          "symbols": "雕花黃金雙盤天秤, 托起明亮北辰星, 均衡幾何雲紋",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_astrolabe.png",
+          "zh": "智慧黃銅星盤",
+          "en": "ASTROLABE",
+          "role": "探索未知、星空航行指路之靈器",
+          "symbols": "精緻旋轉黃銅天球儀星盤, 古代經緯刻度, 星宿星軌",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_oasis.png",
+          "zh": "沙漠慈悲甘泉",
+          "en": "OASIS OF MERCY",
+          "role": "絕境逢生、久旱逢霖之靈性綠洲",
+          "symbols": "碧綠倒映棕櫚樹之沙漠泉眼, 甜美椰棗枝, 漫天璀璨星空",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_buraq_constellation.png",
+          "zh": "極光星宿祥駿",
+          "en": "BURAQ STAR",
+          "role": "穿越七重天界、超拔心靈之星象",
+          "symbols": "由無數星光凝聚之天馬神駿星宿輪廓, 雙翼星雲流光",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_celestial_globe.png",
+          "zh": "七重天金球儀",
+          "en": "CELESTIAL GLOBE",
+          "role": "宇宙萬象和諧運轉之天球星象儀",
+          "symbols": "多層旋轉同心黃金天球, 標示古阿拉伯二十八星宿",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_crescent_dawn.png",
+          "zh": "破曉銀月朝星",
+          "en": "CRESCENT DAWN",
+          "role": "新生、啟程、節日喜樂之新月吉兆",
+          "symbols": "纖細優雅銀白新月, 依偎單顆閃亮金星, 暮藍朝霞微光",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_dome_of_peace.png",
+          "zh": "安寧幾何穹頂",
+          "en": "DOME OF PEACE",
+          "role": "神聖空間、心靈澄澈之萬花幾何拱頂",
+          "symbols": "藍綠金三色交織萬花筒幾何蜂巢穹頂 (Muqarnas), 天窗投射光柱",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_book_eternity.png",
+          "zh": "永恆真理古卷",
+          "en": "SACRED BOOK",
+          "role": "經典傳承、不朽智慧文字之聚寶",
+          "symbols": "鑲嵌青金石皮革封面古書, 展開華麗阿拉伯金色書法頁",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_lamp_of_sufi.png",
+          "zh": "蘇菲靈修油燈",
+          "en": "SUFI LAMP",
+          "role": "內在明心見性、純粹奉獻之愛之火",
+          "symbols": "透明水晶雕花玻璃油燈, 燃燒不熄之溫暖柔光, 幾何底座",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_rose_baghdad.png",
+          "zh": "設拉子靈智玫瑰",
+          "en": "MYSTIC ROSE",
+          "role": "心靈綻放、詩篇與崇高之愛之花",
+          "symbols": "盛開赤金深紅大馬士革玫瑰, 凝結晨曦甘露, 翡翠綠葉",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_solomon_seal.png",
+          "zh": "所羅門智慧印章",
+          "en": "SEAL OF WISDOM",
+          "role": "降伏心魔、調和萬物自然之神印",
+          "symbols": "黃金刻劃八角雙正方形星形符號, 圍繞古老保護銘文",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_falcon_crest.png",
+          "zh": "青雲浩瀚金隼",
+          "en": "FALCON CREST",
+          "role": "高瞻遠矚、翱翔天際直指蒼穹雄心",
+          "symbols": "振翅高飛金雕紋章, 站在黃金馬鞍形架座, 銳利敏慧雙眸",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_frankincense.png",
+          "zh": "乳香祈禱金爐",
+          "en": "INCENSE CENSER",
+          "role": "淨化身心、祝禱直達天際之芬芳香氣",
+          "symbols": "雕刻鏤空黃金乳香香爐, 裊裊升起優雅盤旋白煙, 乳香淚珠樹脂",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_zamzam_well.png",
+          "zh": "生命清冽聖泉水",
+          "en": "HOLY WATER JUG",
+          "role": "滌蕩疲憊、帶來生機活力之純淨甘泉",
+          "symbols": "雕花純銀雙耳水壺, 傾倒純淨剔透水流, 激起晶瑩水花",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_caravan_star.png",
+          "zh": "絲路北辰引路星",
+          "en": "CARAVAN STAR",
+          "role": "茫茫沙漠暗夜中永不偏離之導航之星",
+          "symbols": "散發四道耀眼光芒之巨大金色北辰星, 映照駝鈴沙漠剪影",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_tuba_tree.png",
+          "zh": "天界圖巴樂園樹",
+          "en": "TUBA TREE",
+          "role": "極樂安詳、福澤萬世之神聖生命之樹",
+          "symbols": "黃金樹幹珍珠枝葉之神木, 結滿紅寶石石榴與甜無花果",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_golden_arch.png",
+          "zh": "安達魯斯馬蹄拱門",
+          "en": "GOLDEN ARCH",
+          "role": "通往嶄新境界、機會之門的宏偉入口",
+          "symbols": "經典紅白相間雙層馬蹄形拱門, 通向遠方陽光明媚之花園",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_sufi_orbit.png",
+          "zh": "旋轉蘇菲能量環",
+          "en": "WHIRLING ORBIT",
+          "role": "天地同頻共振、天體運行和諧之舞",
+          "symbols": "純白飄逸圓裙旋轉軌跡金光, 一手向天接引天恩, 一手向地布施福氣",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_hourglass.png",
+          "zh": "命運流轉金沙漏",
+          "en": "HOURGLASS",
+          "role": "把握當下、敬畏天時歲月之神器",
+          "symbols": "鑲金細雕沙漏, 晶瑩黃金細沙緩緩下淌, 象徵歷史歷史沈澱",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_mirror_truth.png",
+          "zh": "澄清真理銅鏡",
+          "en": "MIRROR OF TRUTH",
+          "role": "洗淨塵世虛妄、照見清明自性之鏡",
+          "symbols": "光滑如水純金圓銅鏡, 鏡面如池水不起一絲波瀾, 散發祥和柔光",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_shield_patience.png",
+          "zh": "堅忍達觀鐵盾",
+          "en": "SHIELD OF SABR",
+          "role": "抵禦風浪考驗、處變不驚之定力徽章",
+          "symbols": "圓形大馬士革鋼花紋盾牌, 刻印「堅忍 (Sabr)」書法字樣, 堅不可摧",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_morning_breeze.png",
+          "zh": "晨曦清風納西姆",
+          "en": "NASEEM BREEZE",
+          "role": "帶來喜訊、解凍僵局之溫柔微風",
+          "symbols": "金色如絲絹般飄動之微風線條, 拂過金色麥浪與沙漠睡蓮",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "sanskrit": {
+      "folder": "image/sanskrit",
+      "culture_name": "古印度吠陀梵文神諭 (Vedic Sanskrit)",
+      "ancient_script": "Devanagari (梵文天城體/種子字)",
+      "border_motifs": "Mandala (曼陀羅), Sacred Lotus (吉祥蓮花), Om (唵字徽記)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_ganesha.png",
+          "zh": "象頭神迦尼薩",
+          "en": "GANESHA",
+          "role": "破除一切障礙、帶來智慧與吉祥之神",
+          "symbols": "圓潤可愛象頭, 斷牙, 托著甜點莫達克 (Modak), 溫順小鼠使者",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_lakshmi.png",
+          "zh": "吉祥天女拉克什米",
+          "en": "LAKSHMI",
+          "role": "財富、繁榮、美麗與恩典之女神",
+          "symbols": "端坐粉紅千葉蓮花, 手中源源不絕灑落金幣, 伴隨純白神象",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_saraswati.png",
+          "zh": "辯才天女娑羅室伐底",
+          "en": "SARASWATI",
+          "role": "音樂、學問、知識與藝術之女神",
+          "symbols": "純白紗麗, 彈奏維納琴 (Veena), 伴隨優雅白孔雀與天鵝",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_shiva.png",
+          "zh": "濕婆",
+          "en": "SHIVA",
+          "role": "冥想、轉化、重生與宇宙舞蹈之神",
+          "symbols": "三叉戟 (Trishula), 手鼓 (Damaru), 額頭新月與第三隻眼, 南迪聖牛",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_vishnu.png",
+          "zh": "毗濕奴",
+          "en": "VISHNU",
+          "role": "維護宇宙秩序、和平守護至高神",
+          "symbols": "法螺 (Shankha), 金剛輪 (Sudarshana Chakra), 神弓, 臥於千頭巨蛇舍沙",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_brahma.png",
+          "zh": "梵天",
+          "en": "BRAHMA",
+          "role": "宇宙創世之主、吠陀智慧源頭",
+          "symbols": "四面慈祥臉龐, 手持吠陀經卷, 水瓶, 坐於白鵝漢莎之上",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_hanuman.png",
+          "zh": "哈奴曼神猴",
+          "en": "HANUMAN",
+          "role": "忠誠、無畏勇氣、神通與護佑神",
+          "symbols": "手托草藥神山, 拿著金剛寶杵 (Gada), 胸中展現羅摩聖像",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_durga.png",
+          "zh": "杜爾迦女神",
+          "en": "DURGA",
+          "role": "無敵正義、戰勝心魔守護母神",
+          "symbols": "騎乘威嚴金色雄獅, 八臂持有各式吉祥法器, 散發降魔金光",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_krishna.png",
+          "zh": "黑天克里希那",
+          "en": "KRISHNA",
+          "role": "神聖喜悅、愛與博伽梵歌智者",
+          "symbols": "孔雀羽毛頭冠, 吹奏吸引萬物之竹笛, 溫馴小牛依偎身旁",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_rama.png",
+          "zh": "羅摩神聖王者",
+          "en": "RAMA",
+          "role": "崇高德行、守法持道典範聖王",
+          "symbols": "背負神聖科丹達長弓 (Kodanda), 王者威儀, 仁德慈愛之光",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_parvati.png",
+          "zh": "雪山神女帕爾瓦蒂",
+          "en": "PARVATI",
+          "role": "慈愛、力量、奉獻與家庭母神",
+          "symbols": "溫柔端莊面容, 托著象頭神小時候, 喜馬拉雅雪山金蓮花",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_kartikeya.png",
+          "zh": "室建陀戰神",
+          "en": "KARTIKEYA",
+          "role": "掃除阻礙、純潔武德與統帥之神",
+          "symbols": "手持天神之矛 (Vel), 騎乘美麗開屏孔雀, 英氣勃發少俠姿態",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_indra.png",
+          "zh": "因陀羅帝釋天",
+          "en": "INDRA",
+          "role": "天界雷雨、眾神之領袖",
+          "symbols": "金剛杵 (Vajra), 騎乘六牙白象艾拉瓦達, 彩虹天門",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_agni.png",
+          "zh": "阿耆尼火神",
+          "en": "AGNI",
+          "role": "傳遞祈禱、淨化萬物神聖火神",
+          "symbols": "雙面燃燒熾熱火炬, 騎乘金角公羊, 淨化一切雜質之神聖火焰",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_varuna.png",
+          "zh": "伐樓那水天",
+          "en": "VARUNA",
+          "role": "天空與浩瀚海洋秩序主宰",
+          "symbols": "神聖套索 (Pasha), 騎乘神獸摩伽羅 (Makara), 奔流清泉",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_surya.png",
+          "zh": "蘇利耶太陽神",
+          "en": "SURYA",
+          "role": "生命活力、光明健康賜予者",
+          "symbols": "七匹駿馬牽引之太陽金戰車, 雙手盛放金色蓮花",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_vayu.png",
+          "zh": "伐由風神",
+          "en": "VAYU",
+          "role": "生命氣息普拉納 (Prana) 與清風之神",
+          "symbols": "飄逸飛舞五彩飄帶, 騎乘奔騰敏捷羚羊, 手持白玉幡旗",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_kubera.png",
+          "zh": "俱吠陀北方財神",
+          "en": "KUBERA",
+          "role": "寶藏庫存、金銀珍寶守護主",
+          "symbols": "抱著吐出寶石珍珠之鼬鼠 (Nakula), 滿溢金石袋, 寶冠富態喜相",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_yama.png",
+          "zh": "閻摩法王",
+          "en": "YAMA",
+          "role": "正義守護、公平律法衡量之主",
+          "symbols": "公正之法杖 (Danda), 騎乘沉穩大水牛, 澄澈不偏之心境",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_garuda.png",
+          "zh": "迦樓羅大鵬金翅鳥",
+          "en": "GARUDA",
+          "role": "除毒避邪、天界翱翔神鳥使者",
+          "symbols": "展開遮天蔽日純金雙翼, 威嚴金色鷹喙, 騰躍祥雲天界",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_nandi.png",
+          "zh": "南迪聖牛",
+          "en": "NANDI",
+          "role": "堅定信念、純真耐心伺服守護獸",
+          "symbols": "佩戴銅鈴與花環之可愛純白公牛, 溫馴盤臥, 象徵無限忠實",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_kama.png",
+          "zh": "伽摩愛神",
+          "en": "KAMA",
+          "role": "心靈吸引、真愛與浪漫和諧之神",
+          "symbols": "以甘蔗製成的甜心弓, 蜜蜂連成的弓弦, 繁花五色愛之花箭",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_dhanvantari.png",
+          "zh": "檀梵陀梨阿育吠陀醫神",
+          "en": "DHANVANTARI",
+          "role": "治癒百病、長生不老仙露守護神",
+          "symbols": "手托盛滿長生仙露甘露壺 (Amrita), 各色天然草藥, 慈愛白袍",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_aditi.png",
+          "zh": "阿底提宇宙母神",
+          "en": "ADITI",
+          "role": "無邊無際、孕育星漢萬千之大母神",
+          "symbols": "雙手托起璀璨星宿星系, 慈母光輝, 包容天地萬物之胸襟",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "english": {
+      "folder": "image/english",
+      "culture_name": "不列顛與凱爾特阿瓦隆神話 (British & Celtic Arthurian Mythos)",
+      "ancient_script": "歐甘樹文 (Ogham) 與古不列顛符號",
+      "border_motifs": "阿瓦隆金蘋果、凱爾特三結 (Triquetra)、橡樹葉與槲寄生",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_dagda.png",
+          "zh": "眾神之父達格達",
+          "en": "DAGDA",
+          "role": "豐產大鍋、生命轉化與大自然至高主神",
+          "symbols": "無盡生命之鍋 (Coire Ansic), 生死巨木槌, 橡樹長袍",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_lugh.png",
+          "zh": "光輝萬藝之神盧格",
+          "en": "LUGH",
+          "role": "全能技藝、閃電投槍與百戰百勝光明神",
+          "symbols": "不敗轟烈長矛 (Gáe Assail), 陽光盾牌, 金彩披風",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_danu.png",
+          "zh": "凱爾特眾神之母達努",
+          "en": "DANU",
+          "role": "大地母親、生命清流與滋養繁衍母神",
+          "symbols": "河流清泉, 滿載果實編籃, 翡翠大地冠冕",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_brigid.png",
+          "zh": "聖火與詩意女神布莉姬特",
+          "en": "BRIGID",
+          "role": "永恆聖火、治癒藥草、詩歌靈感與鍛造女神",
+          "symbols": "三叉金火焰, 聖十字麥草編 (Brigid's Cross), 治癒井",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_morrigan.png",
+          "zh": "命運與三面預言烏鴉女神莫莉甘",
+          "en": "MORRIGAN",
+          "role": "預言、命運裁決與勇士守護幻化烏鴉之神",
+          "symbols": "漆黑羽翼, 預言靈水, 雙手短劍",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_nuada.png",
+          "zh": "銀手神王努阿達",
+          "en": "NUADA",
+          "role": "誓約王權、正義公正與不拔之神王",
+          "symbols": "純銀打造神之義手, 光芒之劍 (Claíomh Solais), 王冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_ogma.png",
+          "zh": "歐甘文字與勇力之神奧格馬",
+          "en": "OGMA",
+          "role": "文字創造、符號奧秘與剛強意志之尊",
+          "symbols": "刻有歐甘樹文的神木, 陽光之弓, 金色力帶",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_manannan.png",
+          "zh": "海濤與迷霧之王瑪納諾",
+          "en": "MANANNÁN MAC LIR",
+          "role": "浪花駿馬、神隱迷霧與彼世寶物守護神",
+          "symbols": "海浪神駿寶馬, 隱形迷霧斗篷, 搖動平息風暴的金杯",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_cernunnos.png",
+          "zh": "綠野獸群之王塞爾努諾斯",
+          "en": "CERNUNNOS",
+          "role": "原始荒野、野獸守護與草木榮枯角神",
+          "symbols": "巨大雄鹿雙角, 靈蛇, 金質頸環",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_rhiannon.png",
+          "zh": "白馬天后與仙鳥女神里安儂",
+          "en": "RHIANNON",
+          "role": "靈性駿馬、忍耐真情與撫慰仙樂天后",
+          "symbols": "神駿純白飛馬, 治癒哀傷仙鳥, 金光羽翼",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_bran.png",
+          "zh": "護國巨人之王布蘭",
+          "en": "BRAN THE BLESSED",
+          "role": "群島防衛、智慧長存與大愛犧牲巨人之尊",
+          "symbols": "高聳入雲巨人身軀, 護佑城邦大盾, 琴樂豎琴",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_arawn.png",
+          "zh": "彼世冥界之主阿拉溫",
+          "en": "ARAWN",
+          "role": "安溫淨土、靈魂歸宿與灰獵犬狩獵神王",
+          "symbols": "紅耳白身神獵犬, 冥界灰袍, 霜角金權杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set1_13_green_man.png",
+          "zh": "萬木回春守護綠人",
+          "en": "GREEN MAN",
+          "role": "大自然呼吸、森林繁茂與生命循環生機之靈",
+          "symbols": "綠葉交織神顏, 萌發藤蔓, 森林晨露",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set1_14_lady_of_lake.png",
+          "zh": "湖中仙女薇薇安",
+          "en": "LADY OF THE LAKE",
+          "role": "聖泉守護、神劍交付與湖光深邃仙后",
+          "symbols": "托出水面之王者神劍, 水晶波紋, 睡蓮神冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set1_15_morgan_le_fay.png",
+          "zh": "阿瓦隆九仙女首座摩根勒菲",
+          "en": "MORGAN LE FAY",
+          "role": "靈魂療癒、草藥仙術與迷霧島嶼引路仙姑",
+          "symbols": "神聖九仙女法杖, 療癒百草藥鼎, 迷霧之舟",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set1_16_myrddin.png",
+          "zh": "橡樹林野大先知梅林原形",
+          "en": "MYRDDIN WYLLT",
+          "role": "觀星預言、自然溝通與萬古智慧賢者神靈",
+          "symbols": "古老橡樹拐杖, 繁星占星盤, 貓頭鷹長老",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set1_17_red_dragon.png",
+          "zh": "不列顛地脈守護紅龍",
+          "en": "RED DRAGON",
+          "role": "大地熱能、民族堅毅與守衛家國神龍",
+          "symbols": "赤紅鱗甲神翼, 守護地心之火, 威嚴龍角",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set1_18_stonehenge.png",
+          "zh": "索爾茲伯里巨石星輪靈",
+          "en": "STONEHENGE",
+          "role": "夏至初陽、巨石長存與宇宙對齊古神靈",
+          "symbols": "環形巨石門, 夏至穿透光柱, 星軌玉球",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set1_19_white_stag.png",
+          "zh": "指引彼世純白神鹿",
+          "en": "WHITE STAG",
+          "role": "靈性追求、純潔引導與穿越維度神聖使者",
+          "symbols": "發光純白毛皮, 如林神聖鹿角, 踏水如鏡蹄足",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set1_20_avalon_apple.png",
+          "zh": "阿瓦隆常青金蘋果之靈",
+          "en": "AVALON APPLE",
+          "role": "青春永駐、療癒無憂與至福安詳果神靈",
+          "symbols": "黃金蘋果樹枝, 銀鈴微響, 芳香仙氣",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set1_21_triquetra.png",
+          "zh": "凱爾特天地海三元神結靈",
+          "en": "TRIQUETRA SPIRIT",
+          "role": "過去現在未來、海陸空三界平衡神符之靈",
+          "symbols": "永不中斷三葉結, 旋轉金環, 元素光球",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set1_22_lia_fail.png",
+          "zh": "命運呼嘯之石利亞法爾",
+          "en": "LIA FÁIL",
+          "role": "真王認定、大地認同與命運巨鳴聖石之靈",
+          "symbols": "塔拉古老立石, 迴盪雲霄鳴響, 王者金光",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set1_23_excalibur.png",
+          "zh": "誓約勝利聖劍之魂",
+          "en": "EXCALIBUR SPIRIT",
+          "role": "驅逐邪妄、光明裁決與正義王道聖劍之魂",
+          "symbols": "黃金鑲寶石聖劍, 永不流血劍鞘, 破曉耀光",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set1_24_holy_grail.png",
+          "zh": "至善光明神聖金杯之靈",
+          "en": "HOLY GRAIL SPIRIT",
+          "role": "心靈圓滿、永恆恩典與至高智慧聖杯之靈",
+          "symbols": "散發七彩純淨聖光之金杯, 白鴿銜枝, 靈性甘泉",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "french": {
+      "folder": "image/french",
+      "culture_name": "高盧凱爾特古代萬神殿 (Gallic Celtic Pantheon)",
+      "ancient_script": "高盧文字 (Gaulish Lepontic Script) 與德魯伊古銘",
+      "border_motifs": "神聖槲寄生 (Mistletoe)、卡爾尼克斯野豬號 (Carnyx)、凱爾特螺旋紋",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_belenus.png",
+          "zh": "太陽神貝勒努斯",
+          "en": "BELENUS",
+          "role": "光明、太陽與日光溫泉療癒之神",
+          "symbols": "日光金輪, 耀眼金冠, 治癒神泉",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_cernunnos.png",
+          "zh": "萬獸角神塞爾努諾斯",
+          "en": "CERNUNNOS",
+          "role": "自然、森林野獸與萬物豐饒之神",
+          "symbols": "雄鹿巨角, 金色扭力項圈 (Torc), 羊頭神蛇",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_epona.png",
+          "zh": "馬匹與旅者守護母神埃波娜",
+          "en": "EPONA",
+          "role": "白馬守護、旅行與靈魂引渡母神",
+          "symbols": "純白神駿白馬, 豐饒角, 麥穗束",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_taranis.png",
+          "zh": "雷霆與神輪之神塔拉尼斯",
+          "en": "TARANIS",
+          "role": "天宇雷暴與宇宙天輪掌管者",
+          "symbols": "八輻輻條神輪, 閃電神矛, 烈焰風暴",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_teutates.png",
+          "zh": "部落誓約守護戰神圖塔蒂斯",
+          "en": "TEUTATES",
+          "role": "部族團結、誓約與防衛守護戰神",
+          "symbols": "高盧青銅盾, 誓約神劍, 部落聖壇",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_sucellus.png",
+          "zh": "豐收大地槌神蘇瑟洛斯",
+          "en": "SUCELLUS",
+          "role": "大地、森林酒釀與長壽恩典之神",
+          "symbols": "長柄巨木槌, 小陶罐 (Olla), 狼皮斗篷",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_nantosuelta.png",
+          "zh": "聖谷家園水神南托蘇埃塔",
+          "en": "NANTOSUELTA",
+          "role": "河流山谷、家庭安定與繁榮女神",
+          "symbols": "微型小屋神杖, 烏鴉, 蜜蜂與泉水",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_sequana.png",
+          "zh": "塞納河源頭醫藥女神塞誇娜",
+          "en": "SEQUANA",
+          "role": "清澈聖泉、健康與除病水神",
+          "symbols": "鴨型小神舟, 碧水玉瓶, 蓮花",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_rosmerta.png",
+          "zh": "富饒恩賜女神羅斯梅塔",
+          "en": "ROSMERTA",
+          "role": "商業繁盛、財富與穀物恩典女神",
+          "symbols": "滿溢豐饒角, 神聖提籃, 雙翼使杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_ogmios.png",
+          "zh": "雄辯雄音之神歐格米奧斯",
+          "en": "OGMIOS",
+          "role": "智慧口才、文字符文與指路明神",
+          "symbols": "獅皮斗篷, 金鏈相連靈魂之耳, 弓箭",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_maponos.png",
+          "zh": "青春與音樂神子馬普諾斯",
+          "en": "MAPONOS",
+          "role": "朝氣青春、音樂旋律與狩獵神尊",
+          "symbols": "豎琴, 金色神弓, 森林獵犬",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_artio.png",
+          "zh": "母熊山林守護女神阿爾提奧",
+          "en": "ARTIO",
+          "role": "荒野、熊族生機與勇氣守護女神",
+          "symbols": "守護母熊, 果實籃, 橡樹枝",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set1_13_sulis.png",
+          "zh": "智慧暖陽神泉女神蘇利斯",
+          "en": "SULIS",
+          "role": "地熱溫泉、洞察與眼疾治癒之神",
+          "symbols": "冒泡熱泉神水, 貓頭鷹, 太陽光芒面具",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set1_14_grannus.png",
+          "zh": "日光療癒之神格蘭諾斯",
+          "en": "GRANNUS",
+          "role": "清晨日光、藥草與溫泉健康之神",
+          "symbols": "光芒長矛, 藥草花環, 銅盆聖火",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set1_15_lugus.png",
+          "zh": "全能百藝之光盧格斯",
+          "en": "LUGUS",
+          "role": "千藝大宗師、商業與天界耀光神",
+          "symbols": "貫穿雲霄長槍, 雙鴉神使, 工匠神錘",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set1_16_catubodua.png",
+          "zh": "正義凱旋戰鴉女神卡圖波杜亞",
+          "en": "CATUBODUA",
+          "role": "守衛家園與驅逐黑暗烏鴉女神",
+          "symbols": "漆黑神聖渡鴉, 青銅戰矛, 榮耀紫冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set1_17_nehalennia.png",
+          "zh": "海港護航忠犬女神涅哈蓮尼亞",
+          "en": "NEHALENNIA",
+          "role": "航海安全、豐獲與忠誠守護女神",
+          "symbols": "守護忠犬, 蘋果籃, 船舵與海浪",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set1_18_deva.png",
+          "zh": "神聖純溪甘露水靈德瓦",
+          "en": "DEVA",
+          "role": "純淨水質、靈性沐浴與滋養水靈",
+          "symbols": "水晶水滴, 睡蓮, 輕柔水霧",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set1_19_mistletoe.png",
+          "zh": "德魯伊金色槲寄生靈",
+          "en": "GOLDEN MISTLETOE",
+          "role": "萬病解藥、神聖橡樹與宇宙連繫之靈",
+          "symbols": "德魯伊金鐮刀, 白果槲寄生, 橡樹葉",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set1_20_gallic_rooster.png",
+          "zh": "破曉警醒高盧神雞",
+          "en": "GALLIC ROOSTER",
+          "role": "刺破黑暗、正氣與警覺光明聖禽",
+          "symbols": "金色羽冠, 破曉朝陽, 高盧晨啼",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set1_21_carnyx.png",
+          "zh": "卡爾尼克斯野豬戰號之靈",
+          "en": "CARNYX SPIRIT",
+          "role": "振奮勇氣、威懾敵害與天地共鳴之號",
+          "symbols": "青銅長號, 咆哮野豬頭, 戰意金光",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set1_22_tarasque.png",
+          "zh": "普羅旺斯塔拉斯克守護靈獸",
+          "en": "TARASQUE",
+          "role": "河岸巨力、大地安定與伏魔靈獸",
+          "symbols": "厚甲背刺, 獅首熊爪, 守護巨尾",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set1_23_carnac.png",
+          "zh": "卡納克巨石陣星軌長老靈",
+          "en": "CARNAC ALIGNMENTS",
+          "role": "大地經絡、萬年巨石與星象對齊之靈",
+          "symbols": "千枚立石花崗岩, 銀河星輝, 地脈靈光",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set1_24_broceliande.png",
+          "zh": "布羅塞良德精靈森林仙靈",
+          "en": "BROCÉLIANDE FAIRY",
+          "role": "魔法清泉、永恆林海與希望幻化仙子",
+          "symbols": "巴倫頓魔法之泉, 飄揚仙羽, 螢火光點",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "italian": {
+      "folder": "image/italian",
+      "culture_name": "古羅馬與伊特魯里亞原生萬神殿 (Roman & Etruscan Pantheon)",
+      "ancient_script": "古拉丁金石銘文 (Archaic Latin) 與伊特魯里亞古文字",
+      "border_motifs": "羅馬月桂冠 (Laurel Wreath)、雙面神鑰 (Janus Key)、古羅馬多立克柱",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_janus.png",
+          "zh": "雙面門戶始祖雅努斯",
+          "en": "JANUS",
+          "role": "開端、轉折、門戶與未來過去守護神",
+          "symbols": "雙面威嚴神顏, 金鑰匙, 指引權杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_saturn.png",
+          "zh": "黃金時代農神薩圖恩",
+          "en": "SATURN",
+          "role": "豐盛農業、時光循環與和平盛世之神",
+          "symbols": "彎月大鐮刀, 麥穗束, 歲月漏斗",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_vesta.png",
+          "zh": "永恆聖火灶神維斯塔",
+          "en": "VESTA",
+          "role": "家宅平安、不熄聖火與純潔凝聚女神",
+          "symbols": "金杯聖火, 奉獻水罐, 白面紗",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_flora.png",
+          "zh": "繁花盛開春神芙羅拉",
+          "en": "FLORA",
+          "role": "萬花吐蕊、青春欣欣向榮與大地生機女神",
+          "symbols": "萬花冠冕, 盛開玫瑰花籃, 飄散花瓣",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_ceres.png",
+          "zh": "五穀豐登大地母神刻瑞斯",
+          "en": "CERES",
+          "role": "農業繁榮、母性慈愛與秋收豐收母神",
+          "symbols": "金色小麥穗, 罌粟花, 照耀夜空火把",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_mars.png",
+          "zh": "正義防禦戰神瑪爾斯",
+          "en": "MARS",
+          "role": "農田邊界守護、勇氣與正義庇護神",
+          "symbols": "羅馬長槍, 圓形圓盾, 神聖啄木鳥",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_quirinus.png",
+          "zh": "建城和平長老奎利努斯",
+          "en": "QUIRINUS",
+          "role": "城邦秩序、公民安居與誓約之神",
+          "symbols": "和平橄欖權杖, 公民長袍, 榮譽冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_pomona.png",
+          "zh": "果園林木女神波摩娜",
+          "en": "POMONA",
+          "role": "果樹修剪、果實成熟與園藝女神",
+          "symbols": "果園修枝彎刀, 滿籃鮮果, 蘋果枝",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_vertumnus.png",
+          "zh": "四季變幻之神威圖努斯",
+          "en": "VERTUMNUS",
+          "role": "季節流轉、自然蛻變與繁花結果之神",
+          "symbols": "葡萄藤冠, 四季果實, 變幻披風",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_fortuna.png",
+          "zh": "命運之輪女神福爾圖娜",
+          "en": "FORTUNA",
+          "role": "機遇、好運流轉與命運之輪掌控女神",
+          "symbols": "命運之輪 (Rota Fortunae), 豐饒角, 船舵",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_tiberinus.png",
+          "zh": "台伯河聖水神父提伯里努斯",
+          "en": "TIBERINUS",
+          "role": "台伯河奔流、羅馬水源與渡船保護神",
+          "symbols": "長鬚長袍水神, 蘆葦冠冕, 湧泉陶甕",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_faunus.png",
+          "zh": "森林牧群靈神福恩努斯",
+          "en": "FAUNUS",
+          "role": "山野荒林、牛羊繁殖與山歌神尊",
+          "symbols": "七管排簫, 羚羊角, 綠葉林木",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set1_13_tinia.png",
+          "zh": "伊特魯里亞雷天神忒妮雅",
+          "en": "TINIA",
+          "role": "至高天空、雷霆霹靂與至尊王權天神",
+          "symbols": "三叉雷霆電戟, 鷹杖, 紫金天袍",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set1_14_uni.png",
+          "zh": "伊特魯里亞至高母后烏妮",
+          "en": "UNI",
+          "role": "宇宙庇護、婚姻、母愛與城邦守護母神",
+          "symbols": "石榴, 鳳凰羽扇, 金星冠冕",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set1_15_menrva.png",
+          "zh": "伊特魯里亞藝匠智慧曼爾瓦",
+          "en": "MENRVA",
+          "role": "巧手手工藝、發明、智慧與策劃女神",
+          "symbols": "長矛盾牌, 織梭, 智慧貓頭鷹",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set1_16_carmenta.png",
+          "zh": "誕生預言歌詠女神卡門塔",
+          "en": "CARMENTA",
+          "role": "新生兒祝福、母性安康與命運詩歌女神",
+          "symbols": "羊皮紙預言卷軸, 搖籃, 晨星光環",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set1_17_pales.png",
+          "zh": "牧野牧民安康神帕勒斯",
+          "en": "PALES",
+          "role": "牧草茂盛、牲畜無病與牧野節慶守護神",
+          "symbols": "迷迭香枝, 牧羊杖, 燃起驅病草火",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set1_18_diana.png",
+          "zh": "湖畔林野月光仙神狄亞娜",
+          "en": "DIANA",
+          "role": "內米林地、純潔月色與野生動物之神",
+          "symbols": "銀色月光神弓, 林中牝鹿, 獵犬",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set1_19_pluto.png",
+          "zh": "地脈地寶富饒神普魯托",
+          "en": "PLUTO",
+          "role": "地底寶藏、礦脈富足與大地歸宿之尊",
+          "symbols": "雙叉黃金戟, 閃爍寶石, 地底金鑰",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set1_20_sibyl.png",
+          "zh": "庫瑪依神諭先知之靈",
+          "en": "CUMAEAN SIBYL",
+          "role": "太陽神諭、預知未來與智慧聖言女先知",
+          "symbols": "九卷神諭之書, 金色月桂葉, 預言神煙",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set1_21_she_wolf.png",
+          "zh": "羅馬母狼守護神獸靈",
+          "en": "CAPITOLINE WOLF",
+          "role": "堅韌哺育、族裔庇佑與守護之靈",
+          "symbols": "威嚴青銅母狼, 守護雙童, 榕樹綠蔭",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set1_22_aquila.png",
+          "zh": "羅馬神聖鷹旗天界戰靈",
+          "en": "AQUILA",
+          "role": "萬里遠瞻、榮耀必勝與凌霄威儀神鷹",
+          "symbols": "純金展翅軍鷹, 閃電抓爪, 桂冠基座",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set1_23_dioscuri.png",
+          "zh": "雙子星守護騎神卡斯托耳與波魯克斯",
+          "en": "DIOSCURI",
+          "role": "航海指南、兄弟守護與騎術神將",
+          "symbols": "雙子頂上晨星, 純白雙戰馬, 騎兵長矛",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set1_24_vanth.png",
+          "zh": "伊特魯里亞慈悲引渡翼女凡特",
+          "en": "VANTH",
+          "role": "靈魂撫慰、生死轉化與平靜引渡翼之女神",
+          "symbols": "展開大雙翼, 照亮歸途火炬, 守護靈蛇",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "spanish": {
+      "folder": "image/spanish",
+      "culture_name": "伊比利與巴斯克古代山海神話 (Iberian & Basque Mythology)",
+      "ancient_script": "伊比利古代提形文字 (Iberian Script) 與巴斯克古符",
+      "border_motifs": "太陽神花埃古茲基 (Eguzki-lore)、巴斯克十字 (Lauburu)、青銅牛頭",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_mari.png",
+          "zh": "巴斯克萬物大地母神瑪麗",
+          "en": "MARI",
+          "role": "掌控氣象、群山雷雲與自然法則至高母神",
+          "symbols": "雷電雲霧, 金色長髮, 雄偉山巒洞窟",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_sugaar.png",
+          "zh": "雷霆火龍風暴神蘇加爾",
+          "en": "SUGAAR",
+          "role": "雷電之火、暴風雨與群山貫通烈火神龍",
+          "symbols": "環繞烈焰之龍蛇, 劈開山石霹靂, 火球",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_basajaun.png",
+          "zh": "密林守護巨靈巴薩璜",
+          "en": "BASAJAUN",
+          "role": "森林林木、農耕鐵器智慧與羊群守護巨人",
+          "symbols": "茂密林木長鬚, 守護巨木杖, 金黃小麥種子",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_gaueko.png",
+          "zh": "黑夜守序之神高特修",
+          "en": "GAUEKO",
+          "role": "黑夜寧靜、星空守望與不可逾越規則之尊",
+          "symbols": "漆黑斗篷, 夜行黑牛或神犬, 星光之眼",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_eguzki.png",
+          "zh": "朝陽普照女神埃古茲基",
+          "en": "EGUZKI",
+          "role": "破除幽暗、溫暖大地與賜福生機太陽女神",
+          "symbols": "燦爛朝陽金輪, 驅邪金光, 向日葵芒",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_ilargi.png",
+          "zh": "安魂銀月女神伊拉爾吉",
+          "en": "ILARGI",
+          "role": "照亮歸途、亡魂安息與夢境指引月亮女神",
+          "symbols": "皎潔銀月牙, 靜謐夜空, 水晶明鏡",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_ortzi.png",
+          "zh": "遠古天界雷霆巨尊奧爾齊",
+          "en": "ORTZI",
+          "role": "穹頂之天、雷雲轟鳴與晴雨主宰大天神",
+          "symbols": "青天神弓, 滾滾雷雲, 天際金光",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_endovellicus.png",
+          "zh": "盧西塔尼亞療癒神恩達羅",
+          "en": "ENDOVELLICUS",
+          "role": "預言夢境、醫藥除病與心靈平安主神",
+          "symbols": "聖林野豬守護獸, 泉水藥草, 預言神床",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_ataecina.png",
+          "zh": "伊比利復甦與冥府女神阿塔埃西娜",
+          "en": "ATAECINA",
+          "role": "冬去春來、生命復甦與地底安寧女神",
+          "symbols": "柏樹枝, 守護母山羊, 綻放春花",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_bandua.png",
+          "zh": "聚落守護盟約戰神班迪亞",
+          "en": "BANDUA",
+          "role": "誓言立約、族群庇佑與防衛戰神",
+          "symbols": "伊比利弧形短劍 (Falcata), 圓盾, 守護界石",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_nabia.png",
+          "zh": "崇山聖水甘泉女神納比亞",
+          "en": "NABIA",
+          "role": "瀑布清泉、山溪與森林豐饒女神",
+          "symbols": "甘泉石罐, 林間白鹿, 水波靈光",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_trebaruna.png",
+          "zh": "家園地界守護女神特雷巴倫納",
+          "en": "TREBARUNA",
+          "role": "宗族庇護、圍牆堅實與門前平安女神",
+          "symbols": "石造城垛微縮, 守護神燭, 橄欖枝",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set1_13_tartalo.png",
+          "zh": "牧群獨眼巨靈塔爾塔洛",
+          "en": "TARTALO",
+          "role": "巨大山巒、高山牧場與放牧神靈",
+          "symbols": "額前洞察獨眼, 牧羊大金鈴, 巨石石堆",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set1_14_chinchestro.png",
+          "zh": "山嵐呼嘯風之精靈琴切斯特羅",
+          "en": "CHINCHESTRO",
+          "role": "山谷微風、推散陰霾與送爽氣流精靈",
+          "symbols": "旋轉風車葉, 輕盈飛羽, 山嵐氣息",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set1_15_lamiak.png",
+          "zh": "金梳梳髮溪流仙女拉米亞",
+          "en": "LAMIAK",
+          "role": "山溪水潭、建造石橋與歌聲療癒仙靈",
+          "symbols": "純金神梳, 柔順金髮, 清澈潭水",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set1_16_eguzki_lore.png",
+          "zh": "門楣辟邪金花埃古茲基洛雷",
+          "en": "EGUZKI-LORE",
+          "role": "抵禦邪祟、安宅避險與太陽神力化身神花",
+          "symbols": "銀薊乾花 (Carlina), 守護大門, 金芒光盾",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set1_17_tower_hercules.png",
+          "zh": "赫庫利斯之塔燈塔海靈",
+          "en": "TOWER OF HERCULES",
+          "role": "大洋航程、永恆指引與燈火守護海神靈",
+          "symbols": "千載石塔燈火, 奔騰大西洋海浪, 領航海燕",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set1_18_moura.png",
+          "zh": "巨石金泉施咒仙女穆拉",
+          "en": "MOURA",
+          "role": "古石寶藏、魔法試煉與命運賜福山泉女仙",
+          "symbols": "花崗巨石巨石陣, 金絲線團, 清泉倒影",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set1_19_duende.png",
+          "zh": "熱情守家綠精靈杜恩德",
+          "en": "DUENDE",
+          "role": "家園靈動、佛朗明哥神秘靈魂與狂熱精靈",
+          "symbols": "尖頂小紅帽, 撥動吉他木琴, 躍動金火花",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set1_20_tartessos_bull.png",
+          "zh": "塔爾提索斯黃金神牛",
+          "en": "TARTESSOS BULL",
+          "role": "遠古富裕、大洋寶藏與無盡豐沛神牛尊",
+          "symbols": "純金牛角, 雙斧神符 (Labrys), 金銀飾牌",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set1_21_pyrene.png",
+          "zh": "庇里牛斯山脈雪峰仙靈",
+          "en": "PYRENE",
+          "role": "萬年雪山、純潔冰川與高峰庇護仙靈",
+          "symbols": "白雪山巔冠冕, 高山雪絨花, 冰藍氣流",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set1_22_numantia.png",
+          "zh": "努曼西亞不屈守護盾靈",
+          "en": "NUMANTIA SHIELD",
+          "role": "堅貞勇氣、永不屈服與英勇護衛之魂",
+          "symbols": "紅銅鑲嵌圓盾, 燃燒不滅之火, 勇士羽飾",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set1_23_betis.png",
+          "zh": "瓜達爾基維爾聖河水神靈",
+          "en": "BETIS RIVER SPIRIT",
+          "role": "橄欖油豐產、灌溉平原與金黃橘林水神",
+          "symbols": "橄欖花環, 金黃甜橙, 碧綠灌溉渠",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set1_24_finisterre.png",
+          "zh": "世界盡頭費尼斯特雷落日靈",
+          "en": "FINISTERRE SUN",
+          "role": "旅程圓滿、洗滌塵勞與明日新生海角神靈",
+          "symbols": "陸地終點界石, 金黃墜海夕陽, 淨化貝殼",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "inca_quechua": {
+      "folder": "image/inca_quechua",
+      "culture_name": "印加帝國與安地斯山神諭 (Inca Quechua)",
+      "ancient_script": "Quipu Knots & Tocapu (奇普結繩文字/幾何方格織紋)",
+      "border_motifs": "Chakana (印加南十字星梯級十字), Sun Disc with Rays (金日輪紋)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_inti.png",
+          "zh": "太陽神印蒂",
+          "en": "INTI",
+          "role": "印加至高尊神、生命與光照萬代之源",
+          "symbols": "純金光芒面盤 (Inti Sun Mask), 射出二十四道烈焰金芒, 庫斯科太陽神殿",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_pachamama.png",
+          "zh": "大地之母帕查瑪瑪",
+          "en": "PACHAMAMA",
+          "role": "哺育萬物、孕育大地與山川生命之母",
+          "symbols": "懷抱高原彩色玉米與五彩馬鈴薯, 梯田蔓延至天際, 慈祥母性眼眸",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_viracocha.png",
+          "zh": "創世神維拉科查",
+          "en": "VIRACOCHA",
+          "role": "從提提卡卡湖走出的萬物創造者",
+          "symbols": "手持雙神杖, 伴隨太陽與月亮, 頭戴太陽皇冠從聖湖波濤中昇華",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_mama_killa.png",
+          "zh": "月亮女神瑪瑪基亞",
+          "en": "MAMA KILLA",
+          "role": "銀白夜空、潮汐與守護女性安康之神",
+          "symbols": "純銀月亮圓盤面飾, 溫柔散發清涼銀輝, 銀色紡錘",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_illapa.png",
+          "zh": "雷電風雨伊利亞帕",
+          "en": "ILLAPA",
+          "role": "掌握天際閃電、降下及時甘霖雨神",
+          "symbols": "揮動金投石索 (Sling) 擊打出雷鳴, 閃電劃破天際, 雨露潤澤梯田",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_mama_cocha.png",
+          "zh": "海洋湖泊瑪瑪科查",
+          "en": "MAMA COCHA",
+          "role": "寧靜湖水、漁業與水域之母",
+          "symbols": "提提卡卡湖蘆葦小舟, 晶瑩剔透藍寶石湖水波光, 守護海鷗",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_apu_ausangate.png",
+          "zh": "奧桑加特聖山之靈",
+          "en": "APU AUSANGATE",
+          "role": "守護安地斯高原羊駝、純淨雪山之神",
+          "symbols": "彩虹山七彩岩層, 巍峨白雪皚皚雪峰, 守護金色羊駝群",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_condor_huanacauri.png",
+          "zh": "安地斯天界神鷹",
+          "en": "ANDES CONDOR",
+          "role": "連通天界與人間之至高神鳥使者",
+          "symbols": "展開巨大雙翼盤旋於深邃科爾卡大峽谷之上, 潔白頸羽, 銳利天眼",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_puma_cusco.png",
+          "zh": "庫斯科神聖美洲獅",
+          "en": "PUMA",
+          "role": "人間現世實力、敏捷與力量守護神",
+          "symbols": "庫斯科古城俯瞰美洲獅輪廓, 敏捷矯健身姿, 薩克塞華曼巨石陣",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_amaru_serpent.png",
+          "zh": "阿馬魯雙頭羽龍",
+          "en": "AMARU",
+          "role": "地下世界與通天甘霖智慧之神龍",
+          "symbols": "長有鳥首羽翼的巨大水龍, 盤繞在雪山與彩虹之間, 掌管深泉",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_supay.png",
+          "zh": "地下寶藏蘇帕伊",
+          "en": "SUPAY",
+          "role": "安地斯山地底金銀礦脈保護神",
+          "symbols": "手持金礦原石與白銀結晶, 洞穴神秘晶石微光, 守護採礦者安全",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_mama_sara.png",
+          "zh": "玉米豐盛女神瑪瑪薩拉",
+          "en": "MAMA SARA",
+          "role": "安地斯主食、家庭溫飽與滋養女神",
+          "symbols": "包裹在彩色外皮中的黃金大玉米, 穿著傳統安地斯毛毯披肩 (Aguayo)",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_mama_coca.png",
+          "zh": "古柯葉靈性健康女神",
+          "en": "MAMA COCA",
+          "role": "消除疲勞、高山適應與祈福占卜之靈",
+          "symbols": "翠綠圓潤古柯葉片, 用於祈禱的傳統小布袋, 治癒身心溫暖微風",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_chaska_dawn.png",
+          "zh": "晨星金星女神查斯卡",
+          "en": "CHASKA",
+          "role": "拂曉第一道曙光、希望與黎明使者",
+          "symbols": "金色晨星閃爍於額頭, 梳理黎明微光金髮, 驅散高山寒冷暗夜",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_qoyllur_stars.png",
+          "zh": "銀河繁星女神",
+          "en": "QOYLLUR",
+          "role": "夜空星漢星座、導航歲時農耕之星",
+          "symbols": "由黑色美洲駝星座組成的銀河拱橋, 灑下萬千繁星鑽石微光",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_pariacaca.png",
+          "zh": "帕里亞卡卡風暴造山神",
+          "en": "PARIACACA",
+          "role": "擊退乾旱、開鑿引水渠水利之神",
+          "symbols": "五隻神鷹羽毛冠, 降下滂沱甘雨, 滋潤乾涸安地斯梯田",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_urcaguary.png",
+          "zh": "金銀庫脈守護金蛇",
+          "en": "URCAGUARY",
+          "role": "珍寶掩藏地底、唯德行高尚者可獲之靈",
+          "symbols": "鹿頭蛇身的黃金守護獸, 盤繞在純金印加雕像寶庫之中",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_ekeko.png",
+          "zh": "滿載福氣埃克科矮神",
+          "en": "EKEKO",
+          "role": "有求必應、背負滿滿生活物資富足神",
+          "symbols": "掛滿微縮房屋、鈔票、糧食與小鍋爐之可愛笑顏矮人, 嘴刁祈福香煙",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_vicuna_spirit.png",
+          "zh": "安地斯小羊駝金絲神使",
+          "en": "VICUÑA",
+          "role": "世間最細膩溫暖絨毛、純潔高原精靈",
+          "symbols": "奔跑在金色草甸上的金黃小羊駝, 眼神溫柔如水, 藍天白雲襯托",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_chakana_cross.png",
+          "zh": "印加階梯聖十字靈",
+          "en": "CHAKANA",
+          "role": "下界人間天界三層宇宙和諧符號",
+          "symbols": "十二個轉角階梯狀綠松石十字架, 中心圓孔直通宇宙本源",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_machu_picchu.png",
+          "zh": "馬丘比丘雲巔守護祭司",
+          "en": "MACHU PICCHU",
+          "role": "雲霧石城、天人合一奇蹟之守望者",
+          "symbols": "懷納比丘雪山與馬丘比丘石城全景, 雲海翻騰, 手托太陽神石",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_lake_titicaca.png",
+          "zh": "提提卡卡聖湖日光使",
+          "en": "TITICACA SUN",
+          "role": "印加始祖誕生聖地、平靜如鏡之湖靈",
+          "symbols": "蘆葦浮島 (Uros), 搖曳蘆葦小艇, 蔚藍高原湖面倒映白雪皚皚",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_intihuatana.png",
+          "zh": "拴日石光陰守護神符",
+          "en": "INTIHUATANA",
+          "role": "定住太陽光輝、順應春分秋分天體律動",
+          "symbols": "精確琢磨的天然原石日晷柱, 在冬至精準投射陰影, 牽住金色日光",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_quipu_master.png",
+          "zh": "奇普結繩大記事官",
+          "en": "QUIPU MASTER",
+          "role": "萬事有帳、秩序井然、精準記錄之官",
+          "symbols": "手持五彩結繩奇普 (Quipu), 繩結記錄著星辰運轉與糧倉豐盛",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "mesoamerica": {
+      "folder": "image/mesoamerica",
+      "culture_name": "瑪雅與阿茲特克神諭 (Maya & Aztec)",
+      "ancient_script": "Maya Glyphs (瑪雅象形文字塊)",
+      "border_motifs": "Stepped Pyramid (階梯金字塔紋), Feathered Serpent Scale (羽蛇鱗甲紋)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_quetzalcoatl.png",
+          "zh": "羽蛇神庫庫爾坎",
+          "en": "QUETZALCOATL",
+          "role": "風、知識、金星與創世至高守護神",
+          "symbols": "生有一對純青綠羽翼的金色巨龍蛇身, 隨風盤旋金字塔頂, 祥和智慧面容",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_chaac.png",
+          "zh": "甘霖雨神恰克",
+          "en": "CHAAC",
+          "role": "掌管雷電與及時雨水之瑪雅巨神",
+          "symbols": "長有捲曲長鼻, 手持閃電金斧敲擊雲層降下甘霖, 碧藍水滴環繞",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_itzamna.png",
+          "zh": "大賢天神伊察姆納",
+          "en": "ITZAMNA",
+          "role": "文字發明、醫藥曆法與至高天界統治者",
+          "symbols": "慈祥長者容貌, 手捧瑪雅象形古折疊卷軸 (Codex), 點亮智慧之燭",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_tonatiuh.png",
+          "zh": "第五太陽神托納蒂烏",
+          "en": "TONATIUH",
+          "role": "阿茲特克太陽曆法核心、無盡生機與光熱",
+          "symbols": "阿茲特克太陽石中心臉譜, 吐出象徵真理之舌, 照耀天地四方紅日",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_huitzilopochtli.png",
+          "zh": "蜂鳥戰神維齊洛波奇特利",
+          "en": "HUITZILOPOCHTLI",
+          "role": "堅定意志、太陽破曉迎敵之戰將",
+          "symbols": "頭戴青綠蜂鳥羽冠, 手持熾焰火蛇之杖 (Xiuhcoatl), 守護特諾奇蒂特蘭",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_tezcatlipoca.png",
+          "zh": "黑曜石煙霧鏡之神",
+          "en": "TEZCATLIPOCA",
+          "role": "洞悉人心善惡、魔法、夜空與命運轉折",
+          "symbols": "胸前佩戴拋光黑曜石圓鏡, 鏡中升起神秘煙霧, 敏銳美洲豹隨侍",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_ixchel.png",
+          "zh": "彩虹月亮女神伊絲契爾",
+          "en": "IXCHEL",
+          "role": "紡織、生育、草藥與天界彩虹女神",
+          "symbols": "倒轉天壺傾倒恩賜雨水, 身披七色彩虹披巾, 伴隨聰慧白兔",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_tlaloc.png",
+          "zh": "高山雷雨特拉洛克",
+          "en": "TLALOC",
+          "role": "阿茲特克大地滋潤、泉水與生命之泉主",
+          "symbols": "圓圓眼鏡蛇環眼眸, 虎牙, 手中湧出純淨泉水, 滋養玉米梯田",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_coatlicue.png",
+          "zh": "蛇裙大地母神科特利奎",
+          "en": "COATLICUE",
+          "role": "誕生群星與萬物繁育之慈悲大地母體",
+          "symbols": "交織雙蛇化為神聖守護面容, 繁育生機, 守護天地和諧",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_xipe_totec.png",
+          "zh": "萬物復甦之神西佩托特克",
+          "en": "XIPE TOTEC",
+          "role": "脫去陳舊外殼、迎來破繭重生之春",
+          "symbols": "身著象徵種子發芽的金黃外袍, 手握金黃玉米杖, 帶來萬物蓬勃生機",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_centeotl.png",
+          "zh": "玉米神森特奧特爾",
+          "en": "CENTEOTL",
+          "role": "主食滋養、純樸溫飽與民生守護神",
+          "symbols": "頭戴長有飽滿金玉米頭飾, 手捧純金玉米棒, 笑容燦爛",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_chalchiuhtlicue.png",
+          "zh": "翡翠裙碧水女神",
+          "en": "CHALCHIUHTLICUE",
+          "role": "河流、清泉、新生兒洗滌祝福女神",
+          "symbols": "由珍貴翡翠玉石串成的裙襬, 乘著清澈河流向前奔流, 護佑新生",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_kinich_ahau.png",
+          "zh": "正陽獵鷹神基尼奇阿豪",
+          "en": "KINICH AHAU",
+          "role": "瑪雅白晝正午赤陽之神",
+          "symbols": "獵鷹銳利金瞳, 吐出太陽花圖騰, 正午熾烈陽光驅散密林潮濕",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_yum_kaax.png",
+          "zh": "密林野生動物之神",
+          "en": "YUM KAAX",
+          "role": "熱帶雨林生態和諧、保護獵人神",
+          "symbols": "頭戴植物藤蔓花冠, 手持農作小鏟, 身邊圍繞野生小貘與鸚鵡",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_xochiquetzal.png",
+          "zh": "繁花羽毛女神索奇奎察爾",
+          "en": "XOCHIQUETZAL",
+          "role": "美麗、繪畫、織錦與浪漫之女神",
+          "symbols": "金萬壽菊花冠, 斑斕鳳蝶與蜂鳥環繞身旁, 巧手編織彩虹花環",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_huehuecoyotl.png",
+          "zh": "古老郊狼音樂舞蹈之神",
+          "en": "HUEHUECOYOTL",
+          "role": "擺脫死板束縛、靈動應變與歡慶狂歡",
+          "symbols": "敲著木鼓 (Huehuetl) 之可愛土狼面神, 吹響海螺號角, 載歌載舞",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_quetzal_bird.png",
+          "zh": "鳳尾綠咬鵑天界神使",
+          "en": "QUETZAL",
+          "role": "自由自在、不容拘束之崇高靈羽神鳥",
+          "symbols": "胸口赤紅、長長青翠碧綠尾羽在空中飄舞的珍貴神鳥, 翱翔金字塔",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_jaguar_warrior.png",
+          "zh": "黑夜美洲豹戰將之魂",
+          "en": "JAGUAR WARRIOR",
+          "role": "暗夜潛行、處變不驚之定力勇士",
+          "symbols": "身披斑斕美洲豹皮戰甲, 手握黑曜石木劍 (Macuahuitl), 目光炯炯",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_eagle_warrior.png",
+          "zh": "破曉雄鷹勇士之靈",
+          "en": "EAGLE WARRIOR",
+          "role": "迎向朝陽、高空俯瞰戰局之統帥",
+          "symbols": "戴著張開長喙的鷹頭金盔, 身負純白飛羽戰盾, 展翅凌空",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_calendar_wheel.png",
+          "zh": "瑪雅曆法神聖時輪使",
+          "en": "CALENDAR WHEEL",
+          "role": "洞見週期循環、天時節點掌握大師",
+          "symbols": "雙重同心旋轉之瑪雅卓爾金曆法齒輪, 金色刻槽精準契合運轉",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_jade_mask.png",
+          "zh": "帕卡爾翡翠面具永生尊",
+          "en": "JADE MASK",
+          "role": "帕倫克古城王權永生、青翠不凋之英靈",
+          "symbols": "由二百塊純綠翡翠拼組而成之帝王面具, 貝殼黑曜石鑲嵌深邃之眼",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_cenote_well.png",
+          "zh": "天然聖井甘泉水靈",
+          "en": "HOLY CENOTE",
+          "role": "通往地下神界、帶來滋養之藍寶石聖泉",
+          "symbols": "圓形天然石灰岩溶洞, 垂下萬千常青樹藤, 陽光直射湛藍清泉湖心",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_popocatepetl.png",
+          "zh": "波波卡特佩特火山雪山神",
+          "en": "VOLCANO GOD",
+          "role": "沉睡巨神、巍峨屹立、守護墨西哥谷地",
+          "symbols": "頂部飄浮輕柔白煙之雪白火山, 伴隨沉睡美人雪山 (Iztaccihuatl)",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_chichen_itzan.png",
+          "zh": "春分光影蛇梯神廟使",
+          "en": "CHICHEN ITZA",
+          "role": "天地精準對齊、春分降臨光蛇下凡吉兆",
+          "symbols": "庫庫爾坎九層金字塔台階, 在夕陽下由陰影形成蛇身蜿蜒而下的奇蹟",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "persian": {
+      "folder": "image/persian",
+      "culture_name": "波斯瑣羅亞斯德光明神話 (Persian Zoroastrian Mythos)",
+      "ancient_script": "Old Persian Cuneiform (古波斯楔形文字)",
+      "border_motifs": "Faravahar (法拉瓦哈翼輪), Cypress Tree (常青絲柏), Paisley (佩斯利波斯渦紋)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_ahura_mazda.png",
+          "zh": "阿胡拉·馬茲達",
+          "en": "AHURA MAZDA",
+          "role": "至高光明、全善、智慧與宇宙造化主",
+          "symbols": "法拉瓦哈金色翼輪光環, 善思善言善行三層羽翼, 手持誓約金指環",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_mithra.png",
+          "zh": "密特拉太陽契約神",
+          "en": "MITHRA",
+          "role": "光芒、守信、盟約與驅散虛假神使",
+          "symbols": "頭頂燦爛日光芒, 手持黃金雙頭釘頭槌 (Mace), 驅趕陰霾之金戰車",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_anahita.png",
+          "zh": "阿娜希塔清泉女神",
+          "en": "ANAHITA",
+          "role": "純潔、生命之水、繁衍與豐饒女神",
+          "symbols": "頭戴八角金冠飾八星, 身披獺皮名貴斗篷, 傾倒純淨天界生命之水",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_simurgh.png",
+          "zh": "席摩鳥神話醫藥鳳凰",
+          "en": "SIMURGH",
+          "role": "庇佑英雄、通曉古今之千年神鳥",
+          "symbols": "長有孔雀般斑斕羽翎、獅頭雙爪之巨鳥, 落下可治癒百病之神聖羽毛",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_atar.png",
+          "zh": "阿塔爾永恆聖火之靈",
+          "en": "ATAR",
+          "role": "神聖純淨之火、照亮黑暗、直達神意",
+          "symbols": "精緻黃金火壇 (Ateshgah), 燃燒不熄之純淨金紅火焰, 香木甘香",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_spenta_armaiti.png",
+          "zh": "斯彭塔·阿爾麥蒂大地母神",
+          "en": "SPENTA ARMAITI",
+          "role": "虔敬、博愛、寬容與大地之守護天使",
+          "symbols": "雙手撫摸翠綠大地, 繁花自掌心萌發, 散發慈母般寧靜祥和",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_vohu_manah.png",
+          "zh": "沃胡·馬納善思天使",
+          "en": "VOHU MANAH",
+          "role": "善良意念、清晰思維與牲畜守護神",
+          "symbols": "純白神聖法衣, 溫柔撫摸純白神牛, 心靈澄澈透明如水晶",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_asha_vahishta.png",
+          "zh": "阿沙·瓦希什塔真理天使",
+          "en": "ASHA VAHISHTA",
+          "role": "至善真理、宇宙法則與烈火之主",
+          "symbols": "象徵真理與秩序之金輪, 烈火護體, 照亮是非曲直",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_khshathra_vairya.png",
+          "zh": "克沙特拉王權天使",
+          "en": "KHSHATHRA",
+          "role": "公義統治、堅定實力與金屬之主",
+          "symbols": "精美黃金戰盔, 守護天下蒼生長盾, 象徵正義王權之節杖",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_haurvatat.png",
+          "zh": "哈烏瓦塔特健全女神",
+          "en": "HAURVATAT",
+          "role": "身心完滿、健康無恙與水澤女神",
+          "symbols": "清澈溪流湧泉, 蓮花水波, 帶來全方位圓滿無缺之神水",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_ameretat.png",
+          "zh": "阿梅雷塔特長生女神",
+          "en": "AMERETAT",
+          "role": "不朽、常青生命與植物守護女神",
+          "symbols": "手持常青不凋絲柏樹枝, 結滿甜蜜果實, 賦予生命永恆活力",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_sraosha.png",
+          "zh": "斯拉奧沙良知天使",
+          "en": "SRAOSHA",
+          "role": "傾聽善言、虔誠守戒、驅散夜魔天使",
+          "symbols": "金雞破曉啼鳴 (象徵喚醒世人), 金色權杖, 晝夜守護凡人安睡",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_tishtrya.png",
+          "zh": "蒂什特里亞天狼星雨神",
+          "en": "TISHTRYA",
+          "role": "擊退乾旱、帶來豐沛降雨之白馬星神",
+          "symbols": "長有金蹄之純白神馬, 騰躍於浩瀚星海, 掀起傾盆甘霖化解旱象",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_haoma.png",
+          "zh": "豪麻長生仙草神",
+          "en": "HAOMA",
+          "role": "賜予清晰智慧、治癒疾病之神聖靈草",
+          "symbols": "翠綠發光神聖草莖, 搗製長生仙汁之黃金臼杵, 馥郁清香",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set1_15_yazatas.png",
+          "zh": "亞茲達光明守護天使聖眾",
+          "en": "YAZATAS",
+          "role": "光明助道、美德庇護與天界守護神聖使者",
+          "symbols": "光輝羽翼, 金色光芒花環, 芬芳百合",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set1_16_tishtrya.png",
+          "zh": "天狼星化身神駿雨神蒂什特里亞",
+          "en": "TISHTRYA",
+          "role": "破除旱災、甘霖降世與星辰之神",
+          "symbols": "純白神駿天馬, 金鬃金蹄, 晶瑩甘霖",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set1_17_tahmuras.png",
+          "zh": "降伏幽暗神話古王塔赫穆拉斯",
+          "en": "TAHMURAS",
+          "role": "馴服猛獸、平息邪妄與文明守護之尊",
+          "symbols": "神聖天馬鞍韁, 避邪金印, 威嚴神角",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_huma_bird.png",
+          "zh": "胡瑪吉祥幸福神鳥",
+          "en": "HUMA BIRD",
+          "role": "永不停歇飛翔、影子拂過即帶來好運",
+          "symbols": "雙翼永恆翱翔高空之彩鳳, 誰的頭頂掠過其陰影便能加冕稱王",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_persepolis_griffin.png",
+          "zh": "波斯波利斯雙頭雙翼獅鷲",
+          "en": "HOMA GRIFFIN",
+          "role": "宮殿樑柱頂端之守護神獸、王城尊嚴",
+          "symbols": "背靠背雙鷹首雙翼獅身石雕柱頭, 昂首挺胸守護萬國之門",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set1_20_faravahar.png",
+          "zh": "法拉瓦哈善行靈魂神符",
+          "en": "FARAVAHAR",
+          "role": "善思善言善行、靈魂崇高與神聖光明光翼",
+          "symbols": "雙翼太陽飛輪, 握持誓約金環, 智慧長者像",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_shiraz_nightingale.png",
+          "zh": "設拉子夜鶯與玫瑰花神",
+          "en": "NIGHTINGALE",
+          "role": "哈菲茲詩歌中吟詠真愛之精靈",
+          "symbols": "停在金黃玫瑰枝頭婉轉歌唱之小夜鶯, 花瓣芬芳, 詩卷流芳",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_daena_maiden.png",
+          "zh": "良知化身美麗仙女達埃娜",
+          "en": "DAENA",
+          "role": "由個人一生善行凝聚而成之美麗導航者",
+          "symbols": "純白長袍、散發芬芳清香之絕美少女, 牽引善行靈魂走過天橋",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_chinvat_bridge.png",
+          "zh": "欽瓦特裁決天橋使",
+          "en": "CHINVAT BRIDGE",
+          "role": "分辨善惡、使善良者平步青雲之橋",
+          "symbols": "通向天堂樂園之金光大道橋樑, 善良者走過寬廣如原野",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_cypress_kashmar.png",
+          "zh": "卡什馬爾神聖常青古柏",
+          "en": "SACRED CYPRESS",
+          "role": "傲然挺拔、四季不凋、象徵自由與長壽",
+          "symbols": "直插雲霄之翠綠筆直古柏樹, 枝葉長青, 抵禦風霜堅韌不拔",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "russian": {
+      "folder": "image/russian",
+      "culture_name": "斯拉夫自然與精靈神話 (Slavic Native Mythology)",
+      "ancient_script": "Old Cyrillic / Glagolitic (古格拉哥里/早期西里爾文字)",
+      "border_motifs": "Slavic Embroidery (斯拉夫紅十字繡花紋), Khokhloma (霍赫洛瑪金黑卷草紋)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_perun.png",
+          "zh": "雷電戰神佩倫",
+          "en": "PERUN",
+          "role": "雷鳴、斧鉞、正義與古老橡樹之主",
+          "symbols": "佩倫戰斧 (Axe of Perun), 閃電霹靂火花, 神聖橡樹葉冠",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_mokosh.png",
+          "zh": "大地紡織母神莫科什",
+          "en": "MOKOSH",
+          "role": "命運編織、女性、羊毛與濕潤大地母神",
+          "symbols": "手中金紡錘線軸, 盛裝豐收羊毛陶缽, 溫和母性面容",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_veles.png",
+          "zh": "森林牛羊財富神韋萊斯",
+          "en": "VELES",
+          "role": "大地低處、森林野獸、財富與音樂之神",
+          "symbols": "頭戴長有茸毛之牛角冠, 抱著古老俄式古斯里琴 (Gusli), 伴隨黑熊",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_dazhbog.png",
+          "zh": "賜福太陽神達日博格",
+          "en": "DAZHBOG",
+          "role": "陽光燦爛、賜予萬物財富與溫飽神",
+          "symbols": "純金光芒圓形盾牌, 白馬金鬃日戰車, 帶來豐收麥田",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_lada.png",
+          "zh": "春回大地美麗女神拉達",
+          "en": "LADA",
+          "role": "愛、青春、歡樂、和諧與婚姻女神",
+          "symbols": "金黃麥穗編織花環, 懷抱一對白斑鳩, 盛開的白樺樹嫩葉",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_svarog.png",
+          "zh": "天火鍛造之神斯瓦羅格",
+          "en": "SVAROG",
+          "role": "創造日月、金屬鍛造與天界鐵匠神",
+          "symbols": "巨大的天火鐵砧, 敲打出星辰之鐵鎚, 鍛造神聖婚禮指環",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_stribog.png",
+          "zh": "八方狂風祖靈斯特里博格",
+          "en": "STRIBOG",
+          "role": "掌握四季風向、吹散烏雲之大風神",
+          "symbols": "吹拂清風之大風袋, 飄散的白雲, 翱翔蒼空的金鷹",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_firebird.png",
+          "zh": "金羽火鳥願望使者",
+          "en": "FIREBIRD",
+          "role": "帶來無上幸運、照亮暗夜之神話火鳥",
+          "symbols": "如純金烈焰般耀眼羽毛, 口中銜著長生金蘋果, 尾羽流光溢彩",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_rod.png",
+          "zh": "家族血脈始祖羅德",
+          "en": "ROD",
+          "role": "生命種子、祖先庇佑與家族繁衍守護神",
+          "symbols": "根深葉茂的生命之樹, 祖先守護光環, 牽引新生兒之金線",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_rozhanitsy.png",
+          "zh": "命運星位雙姝女神",
+          "en": "ROZHANITSY",
+          "role": "降生祝福、賜予命運吉凶雙女神",
+          "symbols": "手托天體星斗, 為新生兒鋪灑祝福鮮花, 白天鵝仙使",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_alkonost.png",
+          "zh": "天堂拂曉歡喜鳥阿爾科諾斯特",
+          "en": "ALKONOST",
+          "role": "天籟歌聲撫平悲傷、平息海浪神鳥",
+          "symbols": "人面鳥身天界仙鳥, 頭戴華麗寶石金冠, 雙翼溫柔撫慰海浪",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_sirin.png",
+          "zh": "先知樂園神鳥西琳",
+          "en": "SIRIN",
+          "role": "洞見未來神性喜樂、吟唱永恆和諧",
+          "symbols": "如夢如幻伊甸園蘋果樹枝, 絢爛尾羽, 歌聲使聽者忘卻一切煩憂",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_gamayun.png",
+          "zh": "萬象玄機預言鳥加瑪雲",
+          "en": "GAMAYUN",
+          "role": "通曉天地起源與歷史奧秘之大智慧鳥",
+          "symbols": "棲息在金石之上, 展開五彩羽翼, 智慧眼眸看透世間興衰",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_morozko.png",
+          "zh": "霜雪老人慈愛嚴冬神",
+          "en": "MOROZKO",
+          "role": "考驗純真品格、厚賞善良謙遜霜神",
+          "symbols": "長長潔白鬍鬚, 冰晶神杖輕觸大地覆上銀裝, 贈予善良者厚禮毛毯",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_snegurochka.png",
+          "zh": "純潔初雪春使雪姑娘",
+          "en": "SNEGUROCHKA",
+          "role": "融化冬日、迎來春暖花開純潔仙子",
+          "symbols": "天藍色繡銀絲絨冬衣, 兔毛滾邊小帽, 伴隨小雪兔與紅腹灰雀",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_domovoy.png",
+          "zh": "爐灶暖宅守護家神",
+          "en": "DOMOVOY",
+          "role": "看守家宅、保佑全家和睦平安小老頭",
+          "symbols": "滿臉鬍鬚可愛小老爺爺, 穿著傳統草鞋 (Lapti), 抱著溫暖的大列巴麵包",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_leshy.png",
+          "zh": "白樺林野精靈萊希",
+          "en": "LESHY",
+          "role": "森林保護者、引路善人避開沼澤",
+          "symbols": "由白樺樹皮與松枝編織的外衣, 能夠與所有林中松鼠百鳥對話",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set1_18_kupala.png",
+          "zh": "夏至水火草藥之神庫帕拉",
+          "en": "IVAN KUPALA",
+          "role": "夏至淨化、水火平衡與神秘草藥之神",
+          "symbols": "發光蕨類神花 (Fern Flower), 野花花環, 躍火聖水",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set1_19_volot.png",
+          "zh": "斯拉夫造山始祖巨神沃洛特",
+          "en": "VOLOT",
+          "role": "開拓大地、舉起山脈與遠古洪荒巨神",
+          "symbols": "開山巨石, 參天神木, 遠古巨足",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set1_20_koshchei_egg.png",
+          "zh": "不朽之靈命運神卵守護使",
+          "en": "MYTHIC EGG",
+          "role": "藏於深海巨樹之生命秘奧神卵",
+          "symbols": "橡樹木箱, 綠頭野鴨, 命運之針與神卵",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_finist.png",
+          "zh": "明朗獵鷹勇士菲尼斯特",
+          "en": "FINIST FALCON",
+          "role": "突破千難萬險、真愛矢志不渝",
+          "symbols": "展翅化為英俊青年的金色神鷹, 跨越三倍九個國度尋求真愛",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_kitezh.png",
+          "zh": "沉水浮聖城基捷日天使",
+          "en": "KITEZH ANGEL",
+          "role": "純潔無瑕、隱蔽於深湖避開兵災奇蹟",
+          "symbols": "透過斯韋特洛亞爾湖倒映出的金色洋蔥頂金光, 迴盪平安鐘聲",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set1_23_alatyr.png",
+          "zh": "阿拉特爾世界之源神石",
+          "en": "ALATYR STONE",
+          "role": "世界中心、萬川生命源頭與治癒一切聖石",
+          "symbols": "發散八角神光之白色聖石, 湧出治癒金泉, 斯拉夫古符",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_baikal_spirit.png",
+          "zh": "貝加爾湖純淨藍冰老人",
+          "en": "BAIKAL SPIRIT",
+          "role": "深邃如海、純淨晶瑩世間第一深湖神",
+          "symbols": "如同綠松石透明晶瑩的巨大藍冰塊, 伴隨圓滾滾海豹 (Nerpa), 浩瀚神湖",
+          "status": "PENDING"
+        }
+      ]
+    },
+    "africa": {
+      "folder": "image/africa",
+      "culture_name": "西非約魯巴與奧里莎神諭 (West African Orisha)",
+      "ancient_script": "Adinkra Symbols (阿丁克拉哲理符號)",
+      "border_motifs": "Cowrie Shell (辟邪招財貝幣), African Geometric Beads (非洲幾何串珠)",
+      "deities": [
+        {
+          "id": 1,
+          "filename": "set1_01_olorun.png",
+          "zh": "奧洛倫至高天主",
+          "en": "OLORUN",
+          "role": "宇宙造化至高主宰、無形無相光芒源頭",
+          "symbols": "純白神聖天光, 太陽與清風之源, 賦予萬物呼吸生命之靈氣 (Ase)",
+          "status": "PENDING"
+        },
+        {
+          "id": 2,
+          "filename": "set1_02_orunmila.png",
+          "zh": "奧倫米拉伊法大宗師",
+          "en": "ORUNMILA",
+          "role": "伊法神諭大宗師、命運真理與智慧神",
+          "symbols": "伊法占卜木盤 (Opon Ifa), 象牙引路敲板 (Iroke), 棕櫚神聖堅果",
+          "status": "PENDING"
+        },
+        {
+          "id": 3,
+          "filename": "set1_03_oshun.png",
+          "zh": "奧雄河神殿女祭司",
+          "en": "OSHUN",
+          "role": "甜蜜甘泉、慈愛、美麗、繁衍與黃金女神",
+          "symbols": "黃金扇子, 奔流甘蜜靈泉, 佩戴金手鐲, 黃色絲絨羽衣, 孔雀神鳥",
+          "status": "PENDING"
+        },
+        {
+          "id": 4,
+          "filename": "set1_04_shango.png",
+          "zh": "仙哥雷霆帝王尊神",
+          "en": "SHANGO",
+          "role": "雷電、正義審判、鼓樂與王者威儀之神",
+          "symbols": "雙面雷霆石斧 (Oshe Shango), 紅白雙色串珠王冠, 敲響震撼戰鼓",
+          "status": "PENDING"
+        },
+        {
+          "id": 5,
+          "filename": "set1_05_yemoja.png",
+          "zh": "葉莫亞浩瀚海洋母神",
+          "en": "YEMOJA",
+          "role": "海水、眾生之母、撫慰疲憊與心靈庇護",
+          "symbols": "七層海浪藍白百褶長裙, 手持純銀圓鏡, 貝殼珍珠項鍊, 護佑航行",
+          "status": "PENDING"
+        },
+        {
+          "id": 6,
+          "filename": "set1_06_ogun.png",
+          "zh": "奧貢鋼鐵開疆拓土神",
+          "en": "OGUN",
+          "role": "鐵器、技術創新、開拓道路、保護工人神",
+          "symbols": "鐵匠大砍刀 (Machete), 綠黑雙色英雄裝束, 劈開荊棘大道",
+          "status": "PENDING"
+        },
+        {
+          "id": 7,
+          "filename": "set1_07_babalu_aye.png",
+          "zh": "巴巴魯·阿耶療癒神尊",
+          "en": "BABALU AYE",
+          "role": "大地淨化、戰勝瘟疫、賦予健康康復之神",
+          "symbols": "棕櫚纖維草編披風 (Mariwo), 手持治癒拂塵 (Ja), 忠誠小斑點犬護衛",
+          "status": "PENDING"
+        },
+        {
+          "id": 8,
+          "filename": "set1_08_obatala.png",
+          "zh": "奧巴塔拉和平老祖",
+          "en": "OBATALA",
+          "role": "捏塑人類、仁慈包容、純白和平之長老神",
+          "symbols": "一身純白法袍, 象牙權杖, 銀白長鬚, 守護天下孩童之純潔",
+          "status": "PENDING"
+        },
+        {
+          "id": 9,
+          "filename": "set1_09_oya.png",
+          "zh": "歐雅風暴彩虹戰神",
+          "en": "OYA",
+          "role": "疾風、驟雨、轉運開局、無畏守護女神",
+          "symbols": "水牛神角, 揮舞九色轉運拂塵, 狂風吹散一切阻礙, 帶來雨後彩虹",
+          "status": "PENDING"
+        },
+        {
+          "id": 10,
+          "filename": "set1_10_eshu.png",
+          "zh": "埃舒十字路口引路神",
+          "en": "ESHU",
+          "role": "機會之門、通達天地信使、機智解圍之神",
+          "symbols": "雙向引路柺杖, 紅白雙色小帽, 掌管一切命運抉擇的關鍵鑰匙",
+          "status": "PENDING"
+        },
+        {
+          "id": 11,
+          "filename": "set1_11_ochosi.png",
+          "zh": "奧喬西神箭獵手",
+          "en": "OCHOSI",
+          "role": "精準專注、追尋目標、林中獵神",
+          "symbols": "百步穿楊金弓鐵箭, 森林鹿角, 鎖定目標絕不偏航",
+          "status": "PENDING"
+        },
+        {
+          "id": 12,
+          "filename": "set1_12_osanyin.png",
+          "zh": "奧珊因萬木草藥大宗師",
+          "en": "OSANYIN",
+          "role": "密林深處、辨識百草、配製靈藥仙師",
+          "symbols": "頂端停駐小鳥之草藥鐵杖 (Osun Osanyin), 葫蘆藥瓶, 治癒綠葉",
+          "status": "PENDING"
+        },
+        {
+          "id": 13,
+          "filename": "set2_01_aganju.png",
+          "zh": "阿甘朱荒野巨石火神",
+          "en": "AGANJU",
+          "role": "火山爆發、地心原力、橫渡大河力量之神",
+          "symbols": "巨大雙面石斧, 熔岩紅金之氣, 揹負幼童安全涉過湍急大川",
+          "status": "PENDING"
+        },
+        {
+          "id": 14,
+          "filename": "set2_02_olokun.png",
+          "zh": "奧洛昆深海神秘之王",
+          "en": "OLOKUN",
+          "role": "千米海底幽深、無盡珍寶與心靈深處潛能",
+          "symbols": "深邃藍黑雙色法袍, 托起巨大的深海珍珠貝, 掌握無量大海財富",
+          "status": "PENDING"
+        },
+        {
+          "id": 15,
+          "filename": "set2_03_nana_buruku.png",
+          "zh": "娜娜·布魯庫古水澤祖母",
+          "en": "NANA BURUKU",
+          "role": "古老智慧、沼澤與平靜歸宿老祖母神",
+          "symbols": "手工編織古老伊比利蘆葦杖, 溫柔撫平歲月波瀾, 賜予長者福壽",
+          "status": "PENDING"
+        },
+        {
+          "id": 16,
+          "filename": "set2_04_ibeji.png",
+          "zh": "伊貝吉吉祥雙生子",
+          "en": "IBEJI",
+          "role": "童真歡笑、雙喜臨門、家族興旺吉慶雙子",
+          "symbols": "手牽手活潑跳躍之可愛雙胞胎, 佩戴鮮豔彩珠, 帶來加倍的財運福氣",
+          "status": "PENDING"
+        },
+        {
+          "id": 17,
+          "filename": "set2_05_yewa.png",
+          "zh": "葉娃純真直覺女神",
+          "en": "YEWA",
+          "role": "純潔無瑕、第六感敏銳直覺之守護女仙",
+          "symbols": "溫柔粉紅與酒紅薄紗, 純潔面紗, 洞悉人心真實善惡",
+          "status": "PENDING"
+        },
+        {
+          "id": 18,
+          "filename": "set2_06_oba.png",
+          "zh": "歐巴忠貞河流女神",
+          "en": "OBA",
+          "role": "堅貞奉獻、家宅秩序與河流智慧守護",
+          "symbols": "頭戴護耳花巾, 守護溫暖家庭灶火, 湍急清澈河流之波",
+          "status": "PENDING"
+        },
+        {
+          "id": 19,
+          "filename": "set2_07_inle.png",
+          "zh": "因勒健康釣者神使",
+          "en": "INLE",
+          "role": "醫術精湛、垂釣者安康與水岸富足之神",
+          "symbols": "手持雙蛇盤繞之金釣竿, 佩戴優雅海貝項鍊, 兼具陸地與海洋恩澤",
+          "status": "PENDING"
+        },
+        {
+          "id": 20,
+          "filename": "set2_08_baobab.png",
+          "zh": "神聖猴麵包樹古長老",
+          "en": "BAOBAB TREE",
+          "role": "非洲大地生命之樹、千年屹立不倒根基",
+          "symbols": "巍峨巨大的猴麵包樹幹, 枝繁葉茂, 樹蔭下群眾歡歌, 結實累累",
+          "status": "PENDING"
+        },
+        {
+          "id": 21,
+          "filename": "set2_09_talking_drum.png",
+          "zh": "說話之鼓天界傳訊靈",
+          "en": "TALKING DRUM",
+          "role": "節奏傳遞萬里、心意相通、號令振奮",
+          "symbols": "沙漏形狀皮繩說話鼓 (Dundun), 敲擊彎木鼓槌, 傳遞吉祥音波",
+          "status": "PENDING"
+        },
+        {
+          "id": 22,
+          "filename": "set2_10_golden_stool.png",
+          "zh": "阿散蒂純金神凳天降之靈",
+          "en": "GOLDEN STOOL",
+          "role": "民族靈魂所在、團結一心、從天而降金寶",
+          "symbols": "橫臥純金雕花皇家寶凳 (Sika Dwa Kofi), 懸掛金色鐘鈴, 散發祥光",
+          "status": "PENDING"
+        },
+        {
+          "id": 23,
+          "filename": "set2_11_zimbabwe_bird.png",
+          "zh": "大辛巴威皂石神鷹雕",
+          "en": "ZIMBABWE BIRD",
+          "role": "古代石建帝國圖騰、天人合一守護神使",
+          "symbols": "古老皂石雕刻的威嚴猛禽神像, 佇立於巨石無灰古城牆之上",
+          "status": "PENDING"
+        },
+        {
+          "id": 24,
+          "filename": "set2_12_serengeti_lion.png",
+          "zh": "塞倫蓋蒂草原獅王尊",
+          "en": "SERENGETI LION",
+          "role": "大地王者、雄獅威儀、平靜自如守護草原",
+          "symbols": "威風凜凜蓬鬆金鬃, 盤臥在日落岩石之上, 護佑非洲無垠大地和平",
+          "status": "PENDING"
+        }
+      ]
+    }
+  }
+}

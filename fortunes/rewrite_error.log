@@ -1,0 +1,3 @@
+{"timestamp": "2026-09-26 11:22:04", "file": "oracle_arabic_120.json", "index": 77, "title": "第77籤", "error": "Illegal trailing comma before end of object: line 8 column 103 (char 676)"}
+{"timestamp": "2026-09-26 12:14:34", "file": "oracle_chinese_120.json", "index": 53, "title": "第53籤", "error": "Illegal trailing comma before end of object: line 8 column 112 (char 711)"}
+{"timestamp": "2026-09-26 13:37:02", "file": "oracle_english_120.json", "index": 79, "title": "第79籤", "error": "Illegal trailing comma before end of object: line 8 column 101 (char 678)"}
