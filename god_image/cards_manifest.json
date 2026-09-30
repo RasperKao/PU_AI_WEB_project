@@ -1,4 +1,4 @@
-{
+﻿{
   "project": "World Mythological & Spiritual Deity Card Deck",
   "total_cultures": 17,
   "total_cards": 408,
@@ -11,7 +11,7 @@
   },
   "cultures": {
     "chinese": {
-      "folder": "image/chinese",
+      "folder": "god_image/chinese",
       "culture_name": "中華與台灣民俗信仰 (Chinese Traditional)",
       "ancient_script": "甲骨文 (Oracle Bone Script) 與道教神聖雲篆符文",
       "border_motifs": "太極八卦 (Bagua)、祥雲如意紋、四神獸 (青龍白虎朱雀玄武)",
@@ -235,7 +235,7 @@
       ]
     },
     "egyptian": {
-      "folder": "image/egyptian",
+      "folder": "god_image/egyptian",
       "culture_name": "古埃及神話神諭 (Ancient Egyptian)",
       "ancient_script": "Hieroglyphs (埃及象形聖書體)",
       "border_motifs": "Scarab (聖甲蟲), Lotus (尼羅河聖蓮)",
@@ -459,7 +459,7 @@
       ]
     },
     "greek": {
-      "folder": "image/greek",
+      "folder": "god_image/greek",
       "culture_name": "希臘羅馬神話神諭 (Greco-Roman)",
       "ancient_script": "Ancient Greek (古希臘銘文)",
       "border_motifs": "Laurel Wreath (月桂冠), Meander (希臘迴紋)",
@@ -683,7 +683,7 @@
       ]
     },
     "japanese": {
-      "folder": "image/japanese",
+      "folder": "god_image/japanese",
       "culture_name": "日本神道神諭 (Japanese Shinto)",
       "ancient_script": "Shinto Kamiyo Moji (神代文字/祝詞)",
       "border_motifs": "Torii Gate (鳥居), Cherry Blossom (櫻紋), Magatama (勾玉)",
@@ -907,7 +907,7 @@
       ]
     },
     "norse_german": {
-      "folder": "image/norse_german",
+      "folder": "god_image/norse_german",
       "culture_name": "北歐日耳曼神話神諭 (Norse Germanic)",
       "ancient_script": "Elder Futhark Runes (古盧恩文字)",
       "border_motifs": "Valknut (三角神結), Celtic/Norse Knotwork (北歐藤蔓編織)",
@@ -1131,7 +1131,7 @@
       ]
     },
     "indigenous_taiwan": {
-      "folder": "image/indigenous_taiwan",
+      "folder": "god_image/indigenous_taiwan",
       "culture_name": "台灣原住民族神聖祖靈與圖騰神諭 (Taiwan Indigenous)",
       "ancient_script": "Tribal Sacred Glyphs (百步蛇菱形紋/太陽同心圓)",
       "border_motifs": "Diamond Rhombus (菱形紋), Sun Wheel (太陽輪), Pottery Pattern (陶壺紋)",
@@ -1355,7 +1355,7 @@
       ]
     },
     "arabic": {
-      "folder": "image/arabic",
+      "folder": "god_image/arabic",
       "culture_name": "阿拉伯古典與靈性蘇菲象徵 (Classical Arabic & Sufi)",
       "ancient_script": "Sacred Calligraphy (神聖阿拉伯書法/庫法體)",
       "border_motifs": "Arabesque (阿拉伯藤蔓幾何紋), Star Octagon (八角星星紋)",
@@ -1579,7 +1579,7 @@
       ]
     },
     "sanskrit": {
-      "folder": "image/sanskrit",
+      "folder": "god_image/sanskrit",
       "culture_name": "古印度吠陀梵文神諭 (Vedic Sanskrit)",
       "ancient_script": "Devanagari (梵文天城體/種子字)",
       "border_motifs": "Mandala (曼陀羅), Sacred Lotus (吉祥蓮花), Om (唵字徽記)",
@@ -1803,7 +1803,7 @@
       ]
     },
     "english": {
-      "folder": "image/english",
+      "folder": "god_image/english",
       "culture_name": "不列顛與凱爾特阿瓦隆神話 (British & Celtic Arthurian Mythos)",
       "ancient_script": "歐甘樹文 (Ogham) 與古不列顛符號",
       "border_motifs": "阿瓦隆金蘋果、凱爾特三結 (Triquetra)、橡樹葉與槲寄生",
@@ -2027,7 +2027,7 @@
       ]
     },
     "french": {
-      "folder": "image/french",
+      "folder": "god_image/french",
       "culture_name": "高盧凱爾特古代萬神殿 (Gallic Celtic Pantheon)",
       "ancient_script": "高盧文字 (Gaulish Lepontic Script) 與德魯伊古銘",
       "border_motifs": "神聖槲寄生 (Mistletoe)、卡爾尼克斯野豬號 (Carnyx)、凱爾特螺旋紋",
@@ -2251,7 +2251,7 @@
       ]
     },
     "italian": {
-      "folder": "image/italian",
+      "folder": "god_image/italian",
       "culture_name": "古羅馬與伊特魯里亞原生萬神殿 (Roman & Etruscan Pantheon)",
       "ancient_script": "古拉丁金石銘文 (Archaic Latin) 與伊特魯里亞古文字",
       "border_motifs": "羅馬月桂冠 (Laurel Wreath)、雙面神鑰 (Janus Key)、古羅馬多立克柱",
@@ -2475,7 +2475,7 @@
       ]
     },
     "spanish": {
-      "folder": "image/spanish",
+      "folder": "god_image/spanish",
       "culture_name": "伊比利與巴斯克古代山海神話 (Iberian & Basque Mythology)",
       "ancient_script": "伊比利古代提形文字 (Iberian Script) 與巴斯克古符",
       "border_motifs": "太陽神花埃古茲基 (Eguzki-lore)、巴斯克十字 (Lauburu)、青銅牛頭",
@@ -2699,7 +2699,7 @@
       ]
     },
     "inca_quechua": {
-      "folder": "image/inca_quechua",
+      "folder": "god_image/inca_quechua",
       "culture_name": "印加帝國與安地斯山神諭 (Inca Quechua)",
       "ancient_script": "Quipu Knots & Tocapu (奇普結繩文字/幾何方格織紋)",
       "border_motifs": "Chakana (印加南十字星梯級十字), Sun Disc with Rays (金日輪紋)",
@@ -2923,7 +2923,7 @@
       ]
     },
     "mesoamerica": {
-      "folder": "image/mesoamerica",
+      "folder": "god_image/mesoamerica",
       "culture_name": "瑪雅與阿茲特克神諭 (Maya & Aztec)",
       "ancient_script": "Maya Glyphs (瑪雅象形文字塊)",
       "border_motifs": "Stepped Pyramid (階梯金字塔紋), Feathered Serpent Scale (羽蛇鱗甲紋)",
@@ -3147,7 +3147,7 @@
       ]
     },
     "persian": {
-      "folder": "image/persian",
+      "folder": "god_image/persian",
       "culture_name": "波斯瑣羅亞斯德光明神話 (Persian Zoroastrian Mythos)",
       "ancient_script": "Old Persian Cuneiform (古波斯楔形文字)",
       "border_motifs": "Faravahar (法拉瓦哈翼輪), Cypress Tree (常青絲柏), Paisley (佩斯利波斯渦紋)",
@@ -3371,7 +3371,7 @@
       ]
     },
     "russian": {
-      "folder": "image/russian",
+      "folder": "god_image/russian",
       "culture_name": "斯拉夫自然與精靈神話 (Slavic Native Mythology)",
       "ancient_script": "Old Cyrillic / Glagolitic (古格拉哥里/早期西里爾文字)",
       "border_motifs": "Slavic Embroidery (斯拉夫紅十字繡花紋), Khokhloma (霍赫洛瑪金黑卷草紋)",
@@ -3595,7 +3595,7 @@
       ]
     },
     "africa": {
-      "folder": "image/africa",
+      "folder": "god_image/africa",
       "culture_name": "西非約魯巴與奧里莎神諭 (West African Orisha)",
       "ancient_script": "Adinkra Symbols (阿丁克拉哲理符號)",
       "border_motifs": "Cowrie Shell (辟邪招財貝幣), African Geometric Beads (非洲幾何串珠)",
