@@ -1,0 +1,22 @@
+{
+  "last_updated": "2026-09-30 11:51:30",
+  "culture": "arabic",
+  "culture_name_zh": "阿拉伯與伊斯蘭哲學文學",
+  "source_file": "fortunes/oracle_arabic_120.json",
+  "target_file": "fortunes/oracle_cards/cards_02_arabic_120.json",
+  "completed_count": 120,
+  "total_count": 120,
+  "last_completed_card": {
+    "card_id": 120,
+    "theme_zh": "沙海漩渦",
+    "theme_en": "VORTEX OF THE SANDS"
+  },
+  "next_step": {
+    "next_card_id": 1,
+    "is_file_completed": true,
+    "next_culture": "chinese",
+    "next_source": "fortunes/oracle_chinese_120.json",
+    "next_target": "fortunes/oracle_cards/cards_03_chinese_120.json"
+  },
+  "next_prompt": "/goal 請讀取 fortunes/oracle_cards/progress.json 與 oracle_cards_plan.md，啟動第三順位【中華道釋儒哲學篇】神諭牌卡建置任務：\n1. 讀取 fortunes/oracle_chinese_120.json（共 120 籤）。\n2. 保持【空靈魔幻寫實】（Ethereal Magical Realism）風格，融入陰陽五行、易經八卦、水墨雲煙、道法自然、禪境沉潛與天人合一美學，親自逐首提煉 theme_zh、theme_en、affirmation、visual_scene 與 image_prompt。\n3. 逐首即時寫入 fortunes/oracle_cards/cards_03_chinese_120.json，同步更新 progress.json、NEXT_STEP.md 與 oracle_cards_plan.md，一口氣推進完成 120 籤！"
+}
