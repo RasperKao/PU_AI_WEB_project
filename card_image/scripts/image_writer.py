@@ -35,7 +35,7 @@ def log_image_generated(card_id, card_data, image_path, culture_key="africa"):
     is_completed = (card_id >= 120)
     
     next_prompt = (
-        f"/goal 請讀取 fortunes/oracle_cards/image_progress.json，接續執行【{culture_info['name_zh']}】神諭卡生圖任務：\n"
+        f"/goal 請讀取 card_image/logs/image_progress.json，接續執行【{culture_info['name_zh']}】神諭卡生圖任務：\n"
         f"1. 讀取 {culture_info['cards_file']}，從第 {next_id} 籤開始。\n"
         f"2. 調用 generate_image 工具（AspectRatio='3:4'）生成高清神諭卡。\n"
         f"3. 存檔至 {out_dir}/，並透過 log_image_generated 即時記錄，連續生成推進！"

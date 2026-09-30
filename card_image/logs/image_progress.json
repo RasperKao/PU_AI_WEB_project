@@ -1,20 +1,20 @@
-﻿{
-  "last_updated": "2026-09-30 21:49:51",
+{
+  "last_updated": "2026-09-30 23:42:48",
   "culture": "africa",
   "culture_name_zh": "撒哈拉以南非洲神諭與史詩",
   "cards_file": "card_image/oracle_cards_prompt/cards_01_africa_120.json",
   "output_directory": "card_image/images/africa",
   "last_completed_card": {
-    "card_id": 1,
-    "theme_zh": "天光破曉",
-    "theme_en": "SOVEREIGN LIGHT",
-    "saved_file": "card_001_sovereign_light.jpg"
+    "card_id": 4,
+    "theme_zh": "理性靈光",
+    "theme_en": "LIGHT OF REASON",
+    "saved_file": "card_004_light_of_reason.jpg"
   },
-  "completed_count": 2,
+  "completed_count": 4,
   "total_count": 120,
   "next_step": {
-    "next_card_id": 2,
+    "next_card_id": 5,
     "is_file_completed": false
   },
-  "next_prompt": "/goal 請讀取 card_image/logs/image_progress.json，接續執行【撒哈拉以南非洲神諭與史詩】神諭卡生圖任務：\n1. 讀取 card_image/oracle_cards_prompt/cards_01_africa_120.json，從第 2 籤開始。\n2. 調用 generate_image 工具（AspectRatio='3:4'）生成高清神諭卡。\n3. 存檔至 card_image/images/africa/，並透過 log_image_generated 即時記錄，連續生成推進！"
+  "next_prompt": "/goal 請讀取 card_image/logs/image_progress.json，接續執行【撒哈拉以南非洲神諭與史詩】神諭卡生圖任務：\n1. 讀取 card_image/oracle_cards_prompt/cards_01_africa_120.json，從第 5 籤開始。\n2. 調用 generate_image 工具（AspectRatio='3:4'）生成高清神諭卡。\n3. 存檔至 card_image/images/africa/，並透過 log_image_generated 即時記錄，連續生成推進！"
 }
