@@ -3,6 +3,9 @@ import sys
 import glob
 import json
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import Lock
 from PIL import Image
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -32,6 +35,12 @@ CULTURE_MAP = {
     "sanskrit": "cards_16_sanskrit_120.json",
     "spanish": "cards_17_spanish_120.json"
 }
+
+print_lock = Lock()
+
+def safe_print(*args, **kwargs):
+    with print_lock:
+        print(*args, **kwargs)
 
 def load_culture_cards(culture_key):
     """讀取文化對應的 120 張卡牌資料"""
@@ -78,54 +87,146 @@ def extract_set_index(filename):
             
     return None
 
-def crop_and_trim_card(cell_img, white_threshold=240, padding=2):
-    """智慧四向緊縮去白邊演算法 (移植自 cut_photo.html)"""
-    cw, ch = cell_img.size
-    pixels = cell_img.load()
+def slice_sheet_adaptive(im, padding=1):
+    """
+    高精度自適應投影尋界演算法 (Adaptive Projection Slicing)
+    1. 取樣大圖邊緣背景亮度，動態決定閥值，過濾環境漸層與淡灰陰影
+    2. 在 25%, 50%, 75% 附近動態尋找像素谷底 (間隔裂隙)，杜絕等分切刀削邊
+    3. 各卡牌精確抓取 (x0, y0, x1, y1) 邊界，完全去除多餘白邊
+    """
+    w, h = im.size
+    gray = im.convert('L')
     
-    min_x, max_x = cw, 0
-    min_y, max_y = ch, 0
+    # 1. 取樣四角及邊緣背景亮度
+    corners = [
+        gray.getpixel((0, 0)), gray.getpixel((w-1, 0)),
+        gray.getpixel((0, h-1)), gray.getpixel((w-1, h-1)),
+        gray.getpixel((w//2, 0)), gray.getpixel((w//2, h-1))
+    ]
+    bg_val = sum(corners) / len(corners)
     
-    for y in range(ch):
-        for x in range(cw):
-            r, g, b = pixels[x, y][:3]
-            # 判斷是否為非白色像素（卡牌邊框與內容）
-            if r < white_threshold or g < white_threshold or b < white_threshold:
-                if x < min_x: min_x = x
-                if x > max_x: max_x = x
-                if y < min_y: min_y = y
-                if y > max_y: max_y = y
-                
-    if min_x >= max_x or min_y >= max_y:
-        return cell_img
+    # 動態閾值：低於背景一定亮度視為卡牌主體或金框 (避開 RGB 230~238 的微弱投影)
+    th = max(200, min(236, bg_val - 20))
+    
+    # 2. 高速二值化 (Pillow C 語言查表)
+    mask = gray.point(lambda p: 255 if p < th else 0)
+    data = mask.load()
+    
+    # 3. 計算垂直列投影
+    col_counts = [sum(1 for y in range(h) if data[x, y] > 0) for x in range(w)]
+    
+    # 4. 在 ~25%, ~50%, ~75% 附近搜尋三條最佳分割線 (谷底)
+    split_points = [0]
+    for target_ratio in [0.25, 0.50, 0.75]:
+        target_x = int(w * target_ratio)
+        search_radius = int(w * 0.08)
+        best_x = target_x
+        min_c = 999999
+        for x in range(target_x - search_radius, target_x + search_radius):
+            if 0 <= x < w and col_counts[x] < min_c:
+                min_c = col_counts[x]
+                best_x = x
+        split_points.append(best_x)
+    split_points.append(w)
+    
+    # 5. 針對 4 個卡槽分別取精確邊界，並自動剔除邊界雜字、Prompt 殘留或黑條
+    cards = []
+    for idx in range(4):
+        x_start = split_points[idx]
+        x_end = split_points[idx+1]
         
-    min_x = max(0, min_x - padding)
-    min_y = max(0, min_y - padding)
-    max_x = min(cw, max_x + padding)
-    max_y = min(ch, max_y + padding)
-    
-    return cell_img.crop((min_x, min_y, max_x, max_y))
+        card_mask = mask.crop((x_start, 0, x_end, h))
+        slot_data = card_mask.load()
+        sw, sh = card_mask.size
+        
+        # 尋找卡牌主體的垂直連續區間 (排除隔著白邊的底部雜字或頂部黑條)
+        row_counts = [sum(1 for x in range(sw) if slot_data[x, y] > 0) for y in range(sh)]
+        segments = []
+        in_seg = False
+        seg_start = 0
+        for y in range(sh):
+            if row_counts[y] > 10 and not in_seg:
+                in_seg = True
+                seg_start = y
+            elif row_counts[y] <= 2 and in_seg:
+                in_seg = False
+                segments.append((seg_start, y))
+        if in_seg:
+            segments.append((seg_start, sh))
+            
+        if segments:
+            # 卡牌主體必然是高度最大的區塊 (通常 > 180px)
+            main_y0, main_y1 = max(segments, key=lambda s: s[1] - s[0])
+        else:
+            main_y0, main_y1 = 0, sh
 
-def process_single_sheet_by_rule(image_path, culture_key, card_map, set_idx, overwrite_mode=False):
+        # 在主卡牌區間內抓取精確邊界
+        main_mask = mask.crop((x_start, main_y0, x_end, main_y1))
+        bbox = main_mask.getbbox()
+        if bbox:
+            bx0, by0, bx1, by1 = bbox
+            actual_x0 = max(0, x_start + bx0 - padding)
+            actual_y0 = max(0, main_y0 + by0 - padding)
+            actual_x1 = min(w, x_start + bx1 + padding)
+            actual_y1 = min(h, main_y0 + by1 + padding)
+        else:
+            actual_x0, actual_y0, actual_x1, actual_y1 = x_start, main_y0, x_end, main_y1
+            
+        cropped = im.crop((actual_x0, actual_y0, actual_x1, actual_y1))
+        cards.append(cropped)
+        
+    return cards
+
+def process_single_sheet_task(task_args):
     """
-    方式二：純規則邏輯裁切與分類（100% 免 AI、免 API Key、零配額限制、極速）
+    單一大圖多執行緒處理任務
     """
+    image_path, culture_key, card_map, set_idx, overwrite_mode = task_args
     filename = os.path.basename(image_path)
     start_card_id = (set_idx - 1) * 4 + 1
     end_card_id = start_card_id + 3
     
-    print(f"\n⚡ [免 AI 規則模式] 處理大圖: [{culture_key}] {filename} -> 對應第 {set_idx:02d} 組 (卡牌 #{start_card_id:03d} ~ #{end_card_id:03d})")
-    
-    # 載入 1x4 大圖
-    im = Image.open(image_path)
-    w, h = im.size
-    chunk_w = w / 4.0
-    
     out_dir = os.path.join(IMAGES_OUT_DIR, culture_key)
     os.makedirs(out_dir, exist_ok=True)
     
+    # 檢查是否 4 張卡牌皆已存在且非覆蓋模式
+    need_process = overwrite_mode
+    if not need_process:
+        for idx in range(4):
+            target_cid = start_card_id + idx
+            card_info = card_map.get(target_cid)
+            if card_info:
+                theme_slug = re.sub(r'[^a-zA-Z0-9]+', '_', card_info['theme_en']).strip('_').lower()
+                out_filename = f"card_{target_cid:03d}_{theme_slug}.jpg"
+            else:
+                out_filename = f"card_{target_cid:03d}_unknown.jpg"
+            save_path = os.path.join(out_dir, out_filename)
+            if not os.path.exists(save_path):
+                need_process = True
+                break
+                
+    if not need_process:
+        return {
+            "culture": culture_key,
+            "filename": filename,
+            "saved": 0,
+            "skipped": 4,
+            "status": "all_skipped"
+        }
+        
+    try:
+        im = Image.open(image_path)
+        im.load()
+    except Exception as e:
+        safe_print(f"❌ 無法讀取大圖 [{culture_key}] {filename}: {e}")
+        return {"culture": culture_key, "filename": filename, "saved": 0, "skipped": 0, "error": str(e)}
+
+    # 執行高精度自適應尋界切圖
+    cards_cropped = slice_sheet_adaptive(im)
+    
     saved_count = 0
     skipped_count = 0
+    details = []
     
     for idx in range(4):
         target_cid = start_card_id + idx
@@ -134,48 +235,57 @@ def process_single_sheet_by_rule(image_path, culture_key, card_map, set_idx, ove
         if card_info:
             theme_slug = re.sub(r'[^a-zA-Z0-9]+', '_', card_info['theme_en']).strip('_').lower()
             out_filename = f"card_{target_cid:03d}_{theme_slug}.jpg"
-            title_display = f"{card_info['theme_en']} ({card_info.get('theme_zh', '')})"
         else:
             out_filename = f"card_{target_cid:03d}_unknown.jpg"
-            title_display = "未知標題"
             
         save_path = os.path.join(out_dir, out_filename)
         file_exists = os.path.exists(save_path)
         
-        # 同名覆蓋機制檢查
         if file_exists and not overwrite_mode:
-            print(f"  ⏭️ [卡牌 {idx+1}] {out_filename} 已存在，略過切圖 (使用 --overwrite 可強制覆蓋)")
             skipped_count += 1
             continue
             
-        # 水平等分四等分裁切
-        x0 = int(idx * chunk_w)
-        x1 = int((idx + 1) * chunk_w)
-        cell = im.crop((x0, 0, x1, h))
-        
-        # 智慧去白邊
-        card_cropped = crop_and_trim_card(cell)
-        
-        # 存檔
-        card_cropped.save(save_path, quality=95)
-        action_label = "覆蓋更新" if file_exists else "新切存檔"
-        print(f"  ✨ [卡牌 {idx+1}] #{target_cid:03d} {title_display}")
-        print(f"     -> 已{action_label}: {out_filename} (尺寸: {card_cropped.size})")
+        card_img = cards_cropped[idx]
+        card_img.save(save_path, quality=95)
         saved_count += 1
-        
-    return saved_count, skipped_count
+        details.append(f"#{target_cid:03d} ({card_img.size[0]}x{card_img.size[1]})")
+
+    detail_str = ", ".join(details) if details else "全部已略過"
+    action = "更新" if overwrite_mode else "新切"
+    safe_print(f"✨ [{culture_key:12s}] {filename} -> 第 {set_idx:02d} 組 {action}完成: {detail_str}")
+
+    return {
+        "culture": culture_key,
+        "filename": filename,
+        "saved": saved_count,
+        "skipped": skipped_count,
+        "status": "success"
+    }
 
 def scan_and_process_all():
     overwrite_mode = '--overwrite' in sys.argv or '-f' in sys.argv
+    
+    # 執行緒數量參數解析 (--threads N 或預設)
+    num_threads = min(32, (os.cpu_count() or 4) * 2)
+    for i, arg in enumerate(sys.argv):
+        if arg in ('--threads', '-t') and i + 1 < len(sys.argv):
+            try:
+                num_threads = int(sys.argv[i + 1])
+            except ValueError:
+                pass
+
     mode_text = "【強制覆蓋模式】" if overwrite_mode else "【安全保護模式 (已存在則跳過)】"
     
-    print("=" * 68)
-    print(f"⚡ 神諭卡全自動極速裁切與命名機器人 (純規則免 AI 模式) {mode_text}")
-    print("=" * 68)
+    print("=" * 72)
+    print(f"🚀 神諭卡高精度智慧投影尋界裁切機器人 (多執行緒加速版) {mode_text}")
+    print(f"⚡ 啟用執行緒數: {num_threads} 條並行線程")
+    print("=" * 72)
     
-    total_images_processed = 0
-    total_cards_saved = 0
-    total_cards_skipped = 0
+    start_time = time.time()
+    
+    # 1. 收集所有文化與大圖任務
+    culture_cards_cache = {}
+    tasks = []
     
     culture_dirs = [d for d in os.listdir(IMAGES_ALL_DIR) if os.path.isdir(os.path.join(IMAGES_ALL_DIR, d))]
     
@@ -186,47 +296,54 @@ def scan_and_process_all():
         if not images:
             continue
             
-        print(f"\n📂 掃描到文化分類【{culture}】，共有 {len(images)} 張 1x4 大圖待處理...")
         card_map = load_culture_cards(culture)
         if not card_map:
-            print(f"⚠️ 找不到 {culture} 的卡牌 JSON 資料庫，跳過。")
+            safe_print(f"⚠️ 找不到 {culture} 的卡牌 JSON 資料庫，跳過。")
             continue
             
-        # 依照檔名排序處理
+        culture_cards_cache[culture] = card_map
         images.sort()
         
         for img_path in images:
-            # 若為 0 位元組的佔位檔，自動跳過
+            # 略過 0 位元組的佔位檔
             if os.path.getsize(img_path) == 0:
                 continue
-
+                
             filename = os.path.basename(img_path)
             set_idx = extract_set_index(filename)
-            
             if set_idx is None:
-                print(f"\n⚠️ 無法從檔名 [{filename}] 辨識組別編號 (請命名為 01.jpg, 02.jpg ... 或 set01.jpg)，跳過此圖。")
+                safe_print(f"⚠️ 無法辨識檔名 [{filename}] 組別編號，跳過。")
                 continue
                 
-            saved, skipped = process_single_sheet_by_rule(
-                image_path=img_path,
-                culture_key=culture,
-                card_map=card_map,
-                set_idx=set_idx,
-                overwrite_mode=overwrite_mode
-            )
-            
-            if saved > 0 or skipped > 0:
+            tasks.append((img_path, culture, card_map, set_idx, overwrite_mode))
+
+    print(f"📋 共搜集到 {len(tasks)} 張 1x4 大圖待處理，開始多執行緒並行切圖...\n")
+    
+    total_images_processed = 0
+    total_cards_saved = 0
+    total_cards_skipped = 0
+    
+    # 2. 多執行緒並行處理
+    with ThreadPoolExecutor(max_workers=num_threads) as executor:
+        futures = {executor.submit(process_single_sheet_task, task): task for task in tasks}
+        for future in as_completed(futures):
+            res = future.result()
+            if res.get("status") in ("success", "all_skipped"):
                 total_images_processed += 1
-                total_cards_saved += saved
-                total_cards_skipped += skipped
-                
-    print("\n" + "=" * 68)
-    print(f"🎉 任務圓滿完成！共處理 {total_images_processed} 張 1x4 大圖")
+                total_cards_saved += res.get("saved", 0)
+                total_cards_skipped += res.get("skipped", 0)
+
+    elapsed = time.time() - start_time
+
+    print("\n" + "=" * 72)
+    print(f"🎉 任務圓滿完成！總耗時: {elapsed:.2f} 秒")
+    print(f"   📸 掃描處理: {total_images_processed} 張 1x4 大圖")
     print(f"   ✨ 新增/更新: {total_cards_saved} 張獨立卡牌")
     print(f"   ⏭️ 略過已存在: {total_cards_skipped} 張卡牌")
     if total_cards_skipped > 0 and not overwrite_mode:
-        print("   💡 若想用新圖強制重新切圖覆蓋舊圖，請加上 --overwrite 或 -f 參數！")
-    print("=" * 68)
+        print("   💡 若想用新演算法強制重新切圖覆蓋舊圖，請加上 --overwrite 或 -f 參數！")
+    print("=" * 72)
 
 if __name__ == '__main__':
     scan_and_process_all()
+
