@@ -9,6 +9,7 @@ class OracleDataManager {
     this.cardImagesMap = null;
     this.godManifest = null;
     this.oraclesCache = new Map(); // lang -> array of 120 poems
+    this.useWebp = true; // 設為 true 讀取秒開輕量化的 god_image_webp，設為 false 切換回原圖 god_image
 
     // 人生 7 大領域與 30 種細分微情境字典
     this.domainsMap = {
@@ -163,14 +164,20 @@ class OracleDataManager {
 
     const culture = this.godManifest.cultures[cultureKey];
     if (!culture) return [];
-    return (culture.deities || []).map(d => ({
-      ...d,
-      culture_name: culture.culture_name,
-      ancient_script: culture.ancient_script,
-      border_motifs: culture.border_motifs,
-      folder: culture.folder,
-      imagePath: `${culture.folder}/${d.filename}`
-    }));
+    const baseFolder = this.useWebp
+      ? culture.folder.replace(/^god_image/, 'god_image_webp')
+      : culture.folder;
+    return (culture.deities || []).map(d => {
+      const filename = this.useWebp ? d.filename.replace(/\.png$/i, '.webp') : d.filename;
+      return {
+        ...d,
+        culture_name: culture.culture_name,
+        ancient_script: culture.ancient_script,
+        border_motifs: culture.border_motifs,
+        folder: baseFolder,
+        imagePath: `${baseFolder}/${filename}`
+      };
+    });
   }
 
   // 取得隨機神明 (跨所有文明)
@@ -185,14 +192,19 @@ class OracleDataManager {
     if (cKey === 'greek') langId = 'grecolatin';
     if (cKey === 'norse_german') langId = 'german';
 
+    const baseFolder = this.useWebp
+      ? randCulture.folder.replace(/^god_image/, 'god_image_webp')
+      : randCulture.folder;
+    const filename = this.useWebp ? randDeity.filename.replace(/\.png$/i, '.webp') : randDeity.filename;
+
     return {
       ...randDeity,
       culture_key: langId,
       culture_name: randCulture.culture_name,
       ancient_script: randCulture.ancient_script,
       border_motifs: randCulture.border_motifs,
-      folder: randCulture.folder,
-      imagePath: `${randCulture.folder}/${randDeity.filename}`
+      folder: baseFolder,
+      imagePath: `${baseFolder}/${filename}`
     };
   }
 

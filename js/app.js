@@ -815,87 +815,87 @@ function setSlice3State(state) {
 // 17 大文明專屬祈請聖境與祝禱詞設定 (17 Cultural Sacred Prayer Configurations)
 const CULTURAL_PRAYER_CONFIGS = {
   chinese: {
-    image: 'images/sacred_prayer_chinese.jpg',
+    image: 'images/sacred_prayer_chinese.webp',
     badge: '焚香叩首 · 默禱神明',
     chant: '善信誠心澄慮，手持清香三柱，叩請【<span id="prayerDeityName" class="gold-text">{name}</span>】感應垂憐，降臨法壇指點迷津……'
   },
   indigenous_taiwan: {
-    image: 'images/sacred_prayer_indigenous.jpg',
+    image: 'images/sacred_prayer_indigenous.webp',
     badge: '敬獻甘露 · 呼召祖靈',
     chant: '族人敬獻高山甘露，凝視神聖火光，呼請祖靈【<span id="prayerDeityName" class="gold-text">{name}</span>】破空降臨，庇佑大地子民……'
   },
   japanese: {
-    image: 'images/sacred_prayer_japanese.jpg',
+    image: 'images/sacred_prayer_japanese.webp',
     badge: '二拍合掌 · 肅穆請神',
     chant: '肅穆合掌二拍手，心如明鏡無塵，謹請高天原【<span id="prayerDeityName" class="gold-text">{name}</span>】御神靈降臨指引……'
   },
   egyptian: {
-    image: 'images/sacred_prayer_egyptian.jpg',
+    image: 'images/sacred_prayer_egyptian.webp',
     badge: '朝向金陽 · 叩禱九柱',
     chant: '燃點神聖乳香，朝向初升金陽，叩請九柱至尊【<span id="prayerDeityName" class="gold-text">{name}</span>】法相現前……'
   },
   greek: {
-    image: 'images/sacred_prayer_greek.jpg',
+    image: 'images/sacred_prayer_greek.webp',
     badge: '奧林帕斯 · 聖火祈福',
     chant: '點燃奧林帕斯不滅聖火，敬獻神油，祈請天界【<span id="prayerDeityName" class="gold-text">{name}</span>】賜予命運的神諭之光……'
   },
   norse_german: {
-    image: 'images/sacred_prayer_norse.jpg',
+    image: 'images/sacred_prayer_norse.webp',
     badge: '手握盧恩 · 呼喚眾神',
     chant: '點燃瓦爾哈拉之火，手握神聖盧恩，呼喚【<span id="prayerDeityName" class="gold-text">{name}</span>】於風暴與極光中顯聖……'
   },
   sanskrit: {
-    image: 'images/sacred_prayer_chinese.jpg',
+    image: 'images/sacred_prayer_chinese.webp',
     badge: '持誦梵音 · 火祭祈願',
     chant: '點燃神聖火祭，持誦無上唵字，叩請【<span id="prayerDeityName" class="gold-text">{name}</span>】大悲垂慈，梵光普照……'
   },
   arabic: {
-    image: 'images/sacred_pilgrim_prayer.jpg',
+    image: 'images/sacred_pilgrim_prayer.webp',
     badge: '大漠星穹 · 虔敬求道',
     chant: '仰望浩瀚大漠星穹，燃點沒藥芬芳，祈請至善智慧【<span id="prayerDeityName" class="gold-text">{name}</span>】開解迷津……'
   },
   persian: {
-    image: 'images/sacred_pilgrim_prayer.jpg',
+    image: 'images/sacred_pilgrim_prayer.webp',
     badge: '聖火心燈 · 祈求光明',
     chant: '面向永恆光明聖火，摒除一切黑暗虛妄，虔誠叩請光明之主【<span id="prayerDeityName" class="gold-text">{name}</span>】賜福……'
   },
   english: {
-    image: 'images/sacred_pilgrim_prayer.jpg',
+    image: 'images/sacred_pilgrim_prayer.webp',
     badge: '阿瓦隆聖境 · 虔心祈請',
     chant: '撥開阿瓦隆重重迷霧，敬獻橡樹金枝，召請聖境守護者【<span id="prayerDeityName" class="gold-text">{name}</span>】顯靈指路……'
   },
   french: {
-    image: 'images/sacred_pilgrim_prayer.jpg',
+    image: 'images/sacred_pilgrim_prayer.webp',
     badge: '橡樹古林 · 自然祭典',
     chant: '吹響神聖森林號角，敬獻槲寄生之露，祈請古林尊神【<span id="prayerDeityName" class="gold-text">{name}</span>】聽聞呼召……'
   },
   italian: {
-    image: 'images/sacred_prayer_greek.jpg',
+    image: 'images/sacred_prayer_greek.webp',
     badge: '天門神鑰 · 萬神祈安',
     chant: '仰望天門神光穹頂，轉動雅努斯命運神鑰，叩請【<span id="prayerDeityName" class="gold-text">{name}</span>】敞開未來之門……'
   },
   spanish: {
-    image: 'images/sacred_pilgrim_prayer.jpg',
+    image: 'images/sacred_pilgrim_prayer.webp',
     badge: '山海聖境 · 太陽花祈願',
     chant: '高舉驅邪太陽神花，敬拜巍峨群山，祈請天地守護神【<span id="prayerDeityName" class="gold-text">{name}</span>】賜予啟發……'
   },
   inca_quechua: {
-    image: 'images/sacred_prayer_indigenous.jpg',
+    image: 'images/sacred_prayer_indigenous.webp',
     badge: '安地斯山巔 · 敬奉大地',
     chant: '登上安地斯神聖山巔，敬獻大地之母神露，叩請太陽神【<span id="prayerDeityName" class="gold-text">{name}</span>】光輝普照……'
   },
   mesoamerica: {
-    image: 'images/sacred_prayer_indigenous.jpg',
+    image: 'images/sacred_prayer_indigenous.webp',
     badge: '金字塔天壇 · 太陽神曆',
     chant: '燃起神聖柯巴香煙，轉動太陽神曆石盤，叩請至高神祇【<span id="prayerDeityName" class="gold-text">{name}</span>】賜予神示……'
   },
   russian: {
-    image: 'images/sacred_prayer_norse.jpg',
+    image: 'images/sacred_prayer_norse.webp',
     badge: '斯拉夫雪原 · 迎春火祭',
     chant: '圍繞神聖橡木圖騰，點燃迎春篝火，叩請斯拉夫尊神【<span id="prayerDeityName" class="gold-text">{name}</span>】賜下祥和之光……'
   },
   africa: {
-    image: 'images/sacred_prayer_indigenous.jpg',
+    image: 'images/sacred_prayer_indigenous.webp',
     badge: '奧里莎神壇 · 鼓音通靈',
     chant: '搖動神聖預言簽盤，聆聽大地鼓音律動，虔心叩請神尊【<span id="prayerDeityName" class="gold-text">{name}</span>】指引天命……'
   }
@@ -980,10 +980,18 @@ function triggerDeitySummonStage(forceManifest = false) {
       en: 'MAZU',
       role: '大慈天后・護佑蒼生',
       culture_name: '中華與台灣民俗信仰',
-      imagePath: 'god_image/chinese/set1_03_mazu.png',
+      imagePath: 'god_image_webp/chinese/set1_03_mazu.webp',
       culture_key: 'chinese'
     };
   }
+
+  // 智慧背景預載即將顯聖之神卡與試煉仙境 (Smart Preloading - 0秒瞬開)
+  if (selectedDeity && selectedDeity.imagePath) {
+    const deityPreload = new Image();
+    deityPreload.src = selectedDeity.imagePath;
+  }
+  const cloudPreload = new Image();
+  cloudPreload.src = 'images/celestial_cloud_sanctuary.webp';
 
   if (deityPrayerTimer) {
     clearTimeout(deityPrayerTimer);
@@ -1053,7 +1061,7 @@ function triggerDeitySummonStage(forceManifest = false) {
 
       if (unmanTitle) unmanTitle.textContent = unmanConfig.title;
       if (unmanNotice) unmanNotice.innerHTML = unmanConfig.notice.replace('{name}', selectedDeity.zh);
-      if (unmanArtwork) unmanArtwork.src = 'images/celestial_cloud_sanctuary.jpg';
+      if (unmanArtwork) unmanArtwork.src = 'images/celestial_cloud_sanctuary.webp';
 
       const unmanName = document.getElementById('unmanifestedDeityName');
       if (unmanName) unmanName.textContent = selectedDeity.zh;
