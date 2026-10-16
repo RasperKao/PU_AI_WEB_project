@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>萬神殿堂 · 十七大世界經典文明神諭系統 | Pantheon Sacred Oracle</title>
+  <meta name="description" content="跨越十七大世界古老經典文明與哲學體系的現代互動神諭占卜殿堂。涵蓋2040首傳世籤詩、408位神祇圖鑑、30種人生微情境深度解籤與432Hz神聖空靈音效。">
+  
+  <!-- Google Fonts: Noto Serif TC (古典神聖) & Noto Sans TC (現代易讀) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=5.1">
+</head>
+<body>
+
+  <!-- 背景星空流動微粒 Canvas -->
+  <canvas id="cosmosCanvas"></canvas>
+  <div class="cosmic-overlay"></div>
+
+  <!-- 主應用容器 -->
+  <div class="app-container">
+    
+    <!-- 頂部頂級導航列 -->
+    <header class="top-nav">
+      <div class="brand-logo" onclick="location.reload()">
+        <div class="brand-emblem">⛩️</div>
+        <div>
+          <h1 class="brand-title serif gold-text">萬神殿堂 · 神諭系統</h1>
+          <span class="brand-sub">SEVENTEEN SACRED CIVILIZATIONS ORACLE</span>
+        </div>
+      </div>
+
+      <!-- 三大核心模式切換 -->
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="mode-oracle">
+          <span>🔮</span> 命運神諭
+        </button>
+        <button class="nav-btn" data-tab="mode-daily">
+          <span>☀️</span> 今日御守
+        </button>
+        <button class="nav-btn" data-tab="mode-codex">
+          <span>📖</span> 萬神圖鑑
+        </button>
+      </nav>
+
+      <!-- 音效控制面板 -->
+      <div class="sound-controls">
+        <button id="bgmToggleBtn" class="sound-toggle-btn" title="開啟 432Hz 宇宙冥想氛圍音">
+          🎵
+        </button>
+        <button id="muteToggleBtn" class="sound-toggle-btn" title="靜音/開啟音效">
+          🔔
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         模式一：命運神諭 (Oracle Divination)
+         ==================================================================== -->
+    <main id="mode-oracle" class="tab-content active">
+      <div class="section-header">
+        <span class="section-tag">ANCIENT WISDOM PORTAL</span>
+        <h2 class="section-title serif gold-text">凝神問事 · 叩請世界神諭</h2>
+        <p class="section-desc">
+          匯聚華夏古聖、古埃及、希臘羅馬、北歐、日本、波斯等十七大經典文明哲思，對焦當下困惑，聆聽穿越千年的命運啟示。
+        </p>
+      </div>
+
+      <!-- 切片式靈魂神諭甲板 (Screen-by-Screen Slices 0 to 6) -->
+      <div class="oracle-slice-deck" id="oracleSliceDeck">
+
+        <!-- ==================== Slice 0: 開場沉浸 (Zen Quotes & Entrance) ==================== -->
+        <section id="oracleSlice0" class="oracle-slice active">
+          <div class="zen-intro-box">
+            <div class="zen-soul-spark-wrap" aria-hidden="true">
+              <span class="zen-spark-beam left"></span>
+              <div class="zen-soul-spark"></div>
+              <span class="zen-spark-beam right"></span>
+            </div>
+            <p id="zenQuoteText" class="zen-quote-text">「當你向內看時，你的視野才會變得清晰。向外看的人在做夢，向內看的人才是清醒的。」</p>
+            <div id="zenQuoteAuthor" class="zen-quote-sub">── 卡爾·榮格 · 靈魂心靈對話</div>
+            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+              <button id="zenNextQuoteBtn" class="btn-secondary" style="font-size: 13px; padding: 10px 20px;">
+                🔄 換一則古哲啟示
+              </button>
+              <button id="slice0StartBtn" class="btn-sacred" style="padding: 14px 36px; font-size: 16px;">
+                <span>✨ 靜心入定 · 開啟神諭 ➔</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Slice 1: 澄心提問 (Questions & Micro-Scenarios) ==================== -->
+        <section id="oracleSlice1" class="oracle-slice flow-step-card">
+          <div class="step-badge">第一幕 · 澄心對焦</div>
+          <h3 class="step-heading serif">選擇問事課題與精準困惑</h3>
+          <p class="step-caption">請先沉靜思緒，選取您當前最渴望得到啟示的人生領域：</p>
+
+          <div id="domainsGrid" class="domains-grid">
+            <!-- 由 js 動態渲染 7 大領域 -->
+          </div>
+
+          <!-- 第一步引導：未選大方向時顯示 -->
+          <div id="domainSelectHint" class="domain-select-hint">
+            <span class="hint-pulse-dot"></span>
+            <span>👆 請先點選上方其中一項人生課題，為您展開專屬困局微情境</span>
+          </div>
+
+          <!-- 第二階段：困局細分微情境 (選取大領域後流暢滑入展開) -->
+          <div id="scenariosSection" class="scenarios-section hidden">
+            <div class="scenarios-container">
+              <div class="scenarios-title" id="scenariosTitle">❖ 困局細分微情境（精準對焦命運指引）：</div>
+              <div id="scenarioChips" class="scenario-chips">
+                <!-- 由 js 動態渲染微情境標籤 -->
+              </div>
+            </div>
+
+            <!-- 自訂心境輸入框 (選填) -->
+            <div class="custom-inquiry-box">
+              <input type="text" id="customInquiryInput" class="custom-inquiry-input" placeholder="💬 亦可於此寫下您此刻心中最牽掛的一句話或具體人事物（選填）..." />
+            </div>
+
+            <div class="inquiry-summary-bar">
+              <div>
+                <span style="color: #9ca3af; font-size: 13px;">目前鎖定困惑：</span>
+                <strong id="selectedInquiryBadge" class="gold-text serif" style="font-size: 15px; margin-left: 6px;">請選取人生方向與微情境</strong>
+              </div>
+              <div style="display: flex; gap: 12px;">
+                <button id="slice1BackBtn" class="btn-secondary" style="padding: 10px 20px;">
+                  ← 靜心頁
+                </button>
+                <button id="slice1NextBtn" class="btn-sacred" style="padding: 12px 32px; font-size: 15px;">
+                  <span>確認困惑，挑選神明導師 ➔</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Slice 2: 挑選神明 (24 Deities per Culture) ==================== -->
+        <section id="oracleSlice2" class="oracle-slice flow-step-card">
+          <div style="margin-bottom: 16px;">
+            <div class="step-badge">第二幕 · 萬神殿堂</div>
+            <h3 class="step-heading serif">叩問世界文明 · 感召守護導師</h3>
+            <p class="step-caption">請先選取您最渴望感召的古老文明體系，為您開啟該神殿的 24 位智慧守護神：</p>
+          </div>
+
+          <!-- 17 大世界經典文明矩陣 (無水平捲軸，整齊平鋪) -->
+          <div id="culturesGrid" class="cultures-pantheon-grid">
+            <!-- 由 js 動態渲染 17 文明卡片 -->
+          </div>
+
+          <!-- 第一步引導：未選文明時顯示 -->
+          <div id="cultureSelectHint" class="domain-select-hint">
+            <span class="hint-pulse-dot"></span>
+            <span>👆 請先點選上方其中一個古老文明，為您推開神殿大門顯現 24 尊守護神祇</span>
+          </div>
+
+          <!-- 第二階段：推開神殿大門 · 24 尊神祇光幕綻放 -->
+          <div id="deitiesSection" class="deities-section hidden">
+            <div class="deities-deck-header">
+              <h4 id="deitiesDeckTitle" class="serif gold-text" style="font-size: 18px; margin: 0;">❖ 【東方華夏】殿堂 · 24 尊智慧神祇 ❖</h4>
+              <span style="font-size: 13px; color: #9ca3af;">（滑鼠滑過即時解說，點擊鎖定神明）</span>
+            </div>
+
+            <!-- 24 神明卡片網格 -->
+            <div id="deitySelectGrid" class="deity-select-grid">
+              <!-- 由 js 動態渲染該文明 24 神明 -->
+            </div>
+
+            <!-- 所選神明預覽展示條 -->
+            <div id="selectedDeityBanner" class="culture-preview-banner">
+              <img id="selectedDeityBannerImg" src="" alt="神明頭像" style="width: 56px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--gold-400);" />
+              <div style="flex: 1;">
+                <h4 id="selectedDeityBannerTitle" class="serif gold-text" style="font-size: 18px; margin-bottom: 2px;">天上聖母 · 媽祖</h4>
+                <p id="selectedDeityBannerDesc" style="font-size: 13px; color: #d1d5db; line-height: 1.5;">護佑航行、化解險厄、慈悲渡生之海之女神。</p>
+              </div>
+            </div>
+
+            <div class="slice-actions-bar">
+              <button id="slice2BackBtn" class="btn-secondary">
+                <span>← 返回修改課題</span>
+              </button>
+              <button id="randomDeityBtn" class="btn-secondary" style="border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1);">
+                <span>🎲 命中注定 · 隨機神明感召</span>
+              </button>
+              <button id="slice2NextBtn" class="btn-sacred" style="padding: 12px 32px; font-size: 15px;">
+                <span>✨ 選擇此尊神祇 ➔</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Slice 3: 神明祈請與震撼降臨 (Prayer & Deity Manifestation) ==================== -->
+        <section id="oracleSlice3" class="oracle-slice">
+          <div id="summonStageContainer" class="summon-stage-container cult-chinese">
+            
+            <!-- 第一階段：聚光燈合十祈禱儀式 (Prayer & Supplication State) -->
+            <div id="deityPrayerState" class="deity-prayer-state active">
+              <div class="step-badge" style="margin-bottom: 16px;">第三幕 · 合十祈請</div>
+              
+              <!-- 巨幕無界朝聖祈請殿堂 (Borderless Radial Sanctuary Altar) -->
+              <div class="prayer-sanctuary-artwork-wrap grand-cinema">
+                <!-- 天頂金色立體聚光光束 -->
+                <div class="prayer-spotlight-cone"></div>
+                
+                <!-- 360° 邊緣羽化無界畫卷 (Borderless Feathered Shrine - 完全去除硬框) -->
+                <div class="prayer-artwork-shrine borderless">
+                  <div class="prayer-artwork-halo"></div>
+                  <div class="prayer-artwork-feathered-wrap">
+                    <img id="prayerArtworkImg" src="images/sacred_pilgrim_prayer.jpg" alt="虔心叩拜祈請神祇" class="prayer-artwork-img" />
+                    <!-- 頂部空靈聖印徽標 (輕盈微光) -->
+                    <div class="prayer-artwork-top-tag pure-glow">
+                      <span class="crest-dot">✦</span>
+                      <span id="prayerTopTagText">朝聖叩首 · 默禱神明</span>
+                      <span class="crest-dot">✦</span>
+                    </div>
+                  </div>
+                  <!-- 浮動神聖光粒特效 -->
+                  <div class="prayer-sanctuary-particles">
+                    <span class="particle p1">✨</span>
+                    <span class="particle p2">✨</span>
+                    <span class="particle p3">🌟</span>
+                    <span class="particle p4">✨</span>
+                    <span class="particle p5">🌟</span>
+                  </div>
+                </div>
+
+                <!-- 畫面下方獨立空靈祈禱銘台 (100% 完整露出信徒合十雙手、供桌與燭火，零文字遮擋) -->
+                <div class="prayer-chant-standalone-plinth">
+                  <div class="prayer-chant-title serif gold-text">❖ 澄心默禱 · 虔請降臨 ❖</div>
+                  <p class="prayer-chant-text serif" id="prayerChantText">
+                    善信誠心澄慮，叩請【<span id="prayerDeityName" class="gold-text">守護神祇</span>】感應垂憐，降臨法壇指點迷津……
+                  </p>
+                  <div class="prayer-timer-track">
+                    <div class="prayer-timer-bar" id="prayerTimerBar"></div>
+                  </div>
+                  <div class="prayer-status-note">
+                    <span class="prayer-pulse-dot"></span>
+                    <span id="prayerStatusText">正在感召神明法相，請靜心合十凝神（3.5 秒）……</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 第二階段 (分歧 A)：神明機緣未至 (Unmanifested Trial State - 17 文明文化試煉仙境) -->
+            <div id="deityUnmanifestedState" class="deity-unmanifested-state">
+              <div class="step-badge" style="margin-bottom: 16px; background: rgba(156, 163, 175, 0.15); border-color: rgba(156, 163, 175, 0.4); color: #d1d5db;">
+                神光隱退 · 虔心試煉
+              </div>
+
+              <!-- 巨幅無界仙境意境畫卷 (徹底拔除 3 個小 Emoji) -->
+              <div class="unmanifested-sanctuary-artwork-wrap">
+                <div class="unmanifested-spotlight-cone"></div>
+                <div class="unmanifested-feathered-wrap">
+                  <img id="unmanifestedArtworkImg" src="images/celestial_cloud_sanctuary.jpg" alt="神光隱退 · 虔心試煉" class="unmanifested-artwork-img" />
+                  <div class="unmanifested-seal-ring"></div>
+                  <!-- 浮動仙霧微粒 -->
+                  <div class="prayer-sanctuary-particles">
+                    <span class="particle p1">✨</span>
+                    <span class="particle p2">🌫️</span>
+                    <span class="particle p3">🌟</span>
+                    <span class="particle p4">☁️</span>
+                    <span class="particle p5">✨</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="unmanifested-card serif">
+                <h4 id="unmanifestedTitle" class="gold-text" style="font-size: 22px; margin-bottom: 12px;">❖ 九霄雲深 · 靈台需澄 ❖</h4>
+                <p id="unmanifestedNoticeText" class="unmanifested-text">
+                  感應所示：吉時未至，善信靈台微有波瀾。<br/>
+                  【<span id="unmanifestedDeityName" class="gold-text">守護神祇</span>】法身暫隱於雲霄，特試台端向道之至誠。
+                </p>
+
+                <div class="unmanifested-actions-row">
+                  <button id="retryPrayerBtn" class="btn-sacred" style="padding: 13px 34px; font-size: 15.5px;">
+                    <span>🕯️ 焚香澄心 · 再次祈請 (心誠必應)</span>
+                  </button>
+                  <button id="reselectDeityBtn" class="btn-secondary" style="padding: 12px 24px; font-size: 14px;">
+                    <span>🔄 另擇緣分神祇</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 第二階段 (分歧 B)：神明顯聖降臨 (Manifested Stage - 巨幅大圖 + 3D 浮空全息動態) -->
+            <div id="deityManifestedStage" class="deity-manifested-stage">
+              <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+                <div class="step-badge">第三幕 · 神明顯聖</div>
+                <div id="summonedElementBadge" class="step-badge element-badge-celestial">✨ 天界光明 · 金闕神光</div>
+              </div>
+
+              <h3 id="summonedDeityTitle" class="serif gold-text" style="font-size: 28px; margin-bottom: 6px;"></h3>
+              <p id="summonedDeityCulture" style="font-size: 13.5px; color: #d1d5db; letter-spacing: 2px; margin-bottom: 22px;"></p>
+
+              <!-- 動態元素出場光幕舞台 (巨幅神尊 + 3D 浮空全息光環) -->
+              <div id="summonedDeityStage" class="summon-deity-stage">
+                <div id="elementalAuraBackdrop" class="elemental-aura-backdrop"></div>
+                <!-- 雙層旋轉動態神環 -->
+                <div class="summoned-aura-ring inner-ring"></div>
+                <div class="summoned-aura-ring outer-ring"></div>
+                
+                <div id="summonedDeityCardWrap" class="summoned-deity-card-wrap">
+                  <img id="summonedDeityImg" class="summoned-deity-img" src="" alt="降臨神明" />
+                  <div class="summoned-deity-frame-glow"></div>
+                  <!-- 3D 全息金光流轉掃描遮罩 -->
+                  <div class="summoned-deity-hologram-shimmer"></div>
+                </div>
+              </div>
+
+              <!-- 神明開示語泡泡 -->
+              <div id="summonedDeitySpeech" class="deity-speech-bubble serif"></div>
+
+              <!-- 降臨成功：唯一莊嚴按鈕（隨神入壇） -->
+              <div style="display: flex; justify-content: center; margin-top: 28px;">
+                <button id="slice3NextBtn" class="btn-sacred" style="padding: 15px 50px; font-size: 16.5px; box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);">
+                  <span>踏入神聖儀式壇場 ➔</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== Slice 4: 多元文化占卜儀式 (Cultural Ritual Arena) ==================== -->
+        <section id="oracleSlice4" class="oracle-slice">
+          <div id="ritualArenaContainer" class="ritual-arena-container">
+            <!-- 天頂聖光聚光燈束 (Spotlight Beam Overlay) -->
+            <div id="ritualSpotlightBeam" class="ritual-spotlight-beam"></div>
+
+            <div class="step-badge">第四幕 · 神聖法壇</div>
+            <h3 id="ritualHeadingTitle" class="step-heading serif" style="margin-bottom: 12px;">心誠則靈 · 叩請天意</h3>
+
+            <!-- 崇高本殿神尊大聖龕 (Grand Presiding Deity Sanctuary Altar) -->
+            <div id="ritualPresidingDeityShrine" class="ritual-presiding-grand-shrine">
+              
+              <!-- 神尊法相大金卡 (290x215px HD+ 原圖無損大卡) -->
+              <div class="grand-deity-card-wrap" id="grandDeityCardWrap">
+                <div class="grand-deity-halo-back" id="grandDeityHaloBack"></div>
+                <div class="grand-deity-frame">
+                  <img id="ritualDeityAvatar" class="presiding-deity-full-img" src="" alt="神祇法相" />
+                  <div class="grand-deity-shimmer"></div>
+                  <div class="grand-deity-badge-tag">
+                    <span>✨ 臨壇坐鎮 · 神威顯聖</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 神尊名號與司職 -->
+              <div class="grand-deity-caption-box">
+                <div class="grand-deity-name-row">
+                  <h4 id="ritualPresidingDeityName" class="serif gold-text grand-name-zh">阿胡拉·馬茲達</h4>
+                  <span id="ritualPresidingDeityEn" class="grand-name-en">AHURA MAZDA</span>
+                </div>
+                <div class="grand-deity-meta-row">
+                  <span id="ritualDeityCultureBadge" class="grand-culture-pill">波斯光明神話</span>
+                  <span id="ritualPresidingDeityRole" class="grand-role-pill">司職：至高光明 · 全善</span>
+                </div>
+              </div>
+
+              <!-- 神明感應與即時回應狀態列 (Divine Response Box) -->
+              <div id="ritualDeityResponseBox" class="ritual-deity-response-box">
+                <div class="response-guidance-line">
+                  <span class="response-icon" id="ritualResponseIcon">🕊️</span>
+                  <p id="ritualDeityGuidanceWord" class="serif response-text">
+                    「吾乃【阿胡拉·馬茲達】。神威已臨壇加持，汝當澄心明志，虔敬叩觸神器，天啟自會顯現。」
+                  </p>
+                </div>
+                <!-- 祈求中倒數進度條 (祈禱時動態亮起) -->
+                <div id="ritualPrayerTrack" class="ritual-prayer-track">
+                  <div id="ritualPrayerBar" class="ritual-prayer-bar"></div>
+                </div>
+                <div id="ritualPrayerStatusSubtext" class="ritual-prayer-status-subtext">
+                  <span class="status-pulse-dot"></span>
+                  <span id="ritualPrayerStatusText">請屏息凝神，觸碰案前神器啟動天啟……</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 神器法案桌面 (Altar Table for Sacred Instruments) -->
+            <div class="sacred-altar-table">
+              <div class="altar-table-edge">
+                <span class="altar-table-label">❖ 案前神聖法器 ❖</span>
+                <span id="ritualTypeName" class="altar-method-name gold-text">丹德拉黃道神聖天象星盤</span>
+              </div>
+
+              <!-- 動態儀式舞台 (由 JS 依文明切換) -->
+              <div id="ritualDynamicStage" class="ritual-dynamic-stage">
+                <!-- 華夏籤筒與擲筊 / 日本水占 / 希臘火盆 / 文藝復興經典 / 北歐盧恩石 / 丹德拉星盤 -->
+              </div>
+            </div>
+
+            <!-- 儀式觸發按鈕 -->
+            <div style="margin-top: 20px;">
+              <button id="ritualTriggerBtn" class="btn-sacred" style="padding: 15px 46px; font-size: 16px;">
+                <span>🪐 虔敬叩請 · 轉動天機</span>
+              </button>
+            </div>
+
+            <div style="margin-top: 18px;">
+              <button id="slice4BackBtn" class="btn-secondary" style="font-size: 13px; padding: 7px 20px;">
+                ← 返回神明座前
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Slice 5: 文明聖器載體卡牌揭曉 (Artifact Vessel Reveal) ==================== -->
+        <section id="oracleSlice5" class="oracle-slice">
+          <div id="artifactVesselContainer" class="artifact-vessel-container vessel-chinese">
+            
+            <div class="vessel-seal-header">
+              <div>
+                <span class="step-badge" style="font-size: 11px;">第五幕 · 聖器映照</span>
+                <span id="vesselCultureBadge" style="font-size: 12px; color: var(--gold-300); margin-left: 8px;">華夏宗廟靈籤聖座</span>
+              </div>
+              <div id="vesselHolySeal" style="font-size: 20px; filter: drop-shadow(0 0 6px #f59e0b);">📜 聖籤真傳</div>
+            </div>
+
+            <div class="vessel-stage-wrapper">
+              <!-- 左欄：文明實體聖器神殿神龕 (Physical Cultural Architectural Shrine) -->
+              <div class="shrine-relic-column">
+                <div class="shrine-architecture-frame" id="shrineArchitectureFrame">
+                  <!-- 頂部屋簷 / 山牆 / 額枋 / 注連繩 (動態填入) -->
+                  <div class="shrine-header-ornament" id="shrineHeaderOrnament"></div>
+
+                  <!-- 中央神龕本殿 (左右立體立柱夾護未裁切 3D 卡牌) -->
+                  <div class="shrine-inner-cella">
+                    <div class="shrine-pillar pillar-left"></div>
+
+                    <div class="card-3d-scene">
+                      <div id="resultCard3dBox" class="card-3d-box">
+                        <div class="card-face card-face-back">
+                          <div class="card-back-pattern">
+                            <span style="font-size: 48px;">✨</span>
+                            <div class="serif gold-text" style="font-size: 20px; font-weight: 700;">世界經典神諭</div>
+                            <div style="font-size: 12px; color: #9ca3af; letter-spacing: 2px;">SACRED ARTIFACT</div>
+                          </div>
+                        </div>
+                        <div class="card-face card-face-front">
+                          <img id="oracleResultCardImg" class="card-image-content" src="" alt="神諭卡牌" />
+                          <div class="card-hologram-glare"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="shrine-pillar pillar-right"></div>
+                  </div>
+
+                  <!-- 底部階梯台基 / 須彌座 (動態填入) -->
+                  <div class="shrine-base-pedestal" id="shrineBasePedestal"></div>
+                </div>
+              </div>
+
+              <!-- 右欄：文明專屬古老聖卷/宣紙/羊皮紙文書 (Authentic Ancient Sacred Document) -->
+              <div class="sacred-scroll-column">
+                <div class="ancient-parchment-sheet">
+                  <div class="parchment-top-seal">
+                    <div id="oracleRankBadge" class="result-rank-badge">上上(最好)</div>
+                    <span id="parchmentSealStamp" class="parchment-seal-stamp">🏛️ 神諭真傳</span>
+                  </div>
+
+                  <h3 id="oracleTitle" class="parchment-title serif">第 1 籤</h3>
+                  <div id="oracleSubtitle" class="parchment-subtitle">東方華夏·靈籤與古聖詩詞</div>
+
+                  <!-- 傳世詩文 (三層境界：原典 ➔ 白話詩譯 ➔ 象徵深意) -->
+                  <div class="parchment-poem-box">
+                    <div id="oraclePoemLines" class="parchment-poem-lines serif">
+                      <!-- 籤詩原文 -->
+                    </div>
+                    <div id="oraclePoemRomanized" class="parchment-romanized-line"></div>
+
+                    <!-- 第二層：整首詩詞白話詩譯 -->
+                    <div class="parchment-tier-block">
+                      <div class="parchment-tier-badge">
+                        <span>📜</span> 白話詩譯
+                      </div>
+                      <div id="oraclePoemTranslation" class="parchment-translation">
+                        <!-- 白話譯文 -->
+                      </div>
+                    </div>
+
+                    <!-- 第三層：詩境意象與象徵解義 -->
+                    <div id="oraclePoemExplanationBox" class="parchment-tier-block" style="margin-top: 14px;">
+                      <div class="parchment-tier-badge" style="background: rgba(180, 83, 9, 0.12); color: #92400e; border-color: rgba(180, 83, 9, 0.25);">
+                        <span>💡</span> 詩境象徵與深意
+                      </div>
+                      <div id="oraclePoemExplanation" class="parchment-explanation-text">
+                        <!-- 象徵深意 -->
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 核心哲學方針 -->
+                  <div class="parchment-section">
+                    <div class="parchment-section-title">
+                      <span>❖</span> 核心哲學啟示
+                    </div>
+                    <div id="oraclePhilosophyText" class="parchment-text"></div>
+                  </div>
+
+                  <!-- 針對所選微情境的專屬深度分析 (30 細分微場景對焦) -->
+                  <div class="parchment-section">
+                    <div class="parchment-section-title">
+                      <span id="scenarioFocusBadge" class="scenario-badge">問事對焦</span>
+                      <span style="font-size: 12px; color: var(--gold-600); margin-left: 6px;">★ 專屬解析</span>
+                    </div>
+                    <div id="scenarioFocusText" class="parchment-text"></div>
+                  </div>
+
+                  <!-- 運勢指標 -->
+                  <div class="parchment-indicators-grid">
+                    <div class="p-ind-item">
+                      <div class="p-ind-label">吉運綜合分</div>
+                      <div id="indScore" class="p-ind-val">94 分</div>
+                    </div>
+                    <div class="p-ind-item">
+                      <div class="p-ind-label">吉利方位</div>
+                      <div id="indDirection" class="p-ind-val">南方 (離宮)</div>
+                    </div>
+                    <div class="p-ind-item">
+                      <div class="p-ind-label">開運色彩</div>
+                      <div id="indColor" class="p-ind-val">赤紅、暖橙</div>
+                    </div>
+                    <div class="p-ind-item">
+                      <div class="p-ind-label">貴人指引</div>
+                      <div id="indNoble" class="p-ind-val">高階決策者</div>
+                    </div>
+                  </div>
+
+                  <!-- 操作按鈕列 -->
+                  <div class="parchment-actions">
+                    <button id="slice5AmuletBtn" class="btn-sacred" style="font-size: 14px; padding: 12px 24px;">
+                      ✨ 一鍵生成此籤專屬御守海報
+                    </button>
+                    <button id="slice5RecapBtn" class="btn-secondary" style="font-size: 14px; padding: 12px 24px;">
+                      📜 查看問事歷程錦囊 ➔
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==================== Slice 6: 全歷程總結與御守壁紙 (Journey Recap Ledger) ==================== -->
+        <section id="oracleSlice6" class="oracle-slice">
+          <div class="journey-ledger-card">
+            <div class="step-badge" style="margin-bottom: 12px;">第六幕 · 圓滿結語</div>
+            <h3 class="serif gold-text" style="font-size: 26px; margin-bottom: 6px;">命運神諭 · 歷程錦囊紀要</h3>
+            <p style="font-size: 13px; color: #9ca3af; margin-bottom: 24px;">此番問事已蒙天聽，神明智慧常伴心間。以下為本次求籤之全景摘要：</p>
+
+            <div class="ledger-steps-summary">
+              <div class="ledger-item">
+                <span class="ledger-label">✦ 叩問課題領域</span>
+                <span id="recapLedgerDomain" class="ledger-value">事業發展 · 當前瓶頸與升遷突破</span>
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-label">✦ 心境備註</span>
+                <span id="recapLedgerCustom" class="ledger-value">誠心叩問</span>
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-label">✦ 感召神祇導師</span>
+                <span id="recapLedgerDeity" class="ledger-value">天上聖母 媽祖 (東方華夏)</span>
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-label">✦ 儀式天意感應</span>
+                <span id="recapLedgerRitual" class="ledger-value">聖筊天定 · 靈籤應驗</span>
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-label">✦ 降臨靈籤聖號</span>
+                <span id="recapLedgerCard" class="ledger-value">第 1 籤 · 上上大吉</span>
+              </div>
+              <div class="ledger-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                <span class="ledger-label">✦ 命運核心箴言</span>
+                <span id="recapLedgerWisdom" class="gold-text serif" style="font-size: 16px; line-height: 1.6;">
+                  「行藏收斂，待時而發，積微自能成山。」
+                </span>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px;">
+              <button id="recapDownloadPosterBtn" class="btn-sacred" style="padding: 14px 36px; font-size: 15px;">
+                📱 下載 1080x1920 靈籤壁紙御守
+              </button>
+              <button id="recapResetJourneyBtn" class="btn-secondary" style="padding: 14px 28px; font-size: 15px;">
+                🔄 叩謝神恩 · 再問一事
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         模式二：今日指引與御守產生器 (Daily Oracle Amulet)
+         ==================================================================== -->
+    <main id="mode-daily" class="tab-content">
+      <div class="section-header">
+        <span class="section-tag">DAILY BLESSING & AMULET</span>
+        <h2 class="section-title serif gold-text">今日靈魂指引 · 御守限動桌布</h2>
+        <p class="section-desc">
+          每日晨曦一抽，由四百位守護神明與傳世箴言護佑。點擊一鍵下載高解析度手機桌布（1080x1920），隨身攜帶幸運。
+        </p>
+      </div>
+
+      <div class="daily-layout">
+        <!-- 左側：即時 Canvas 渲染御守卡 -->
+        <div class="amulet-preview-frame" id="amuletCanvasWrap">
+          <!-- HTML5 Canvas will be mounted here -->
+        </div>
+
+        <!-- 右側：說明與下載操作 -->
+        <div class="flow-step-card">
+          <div class="step-badge">IG 限動 / 手機桌布規格</div>
+          <h3 class="step-heading serif">神聖金箔御守生成器</h3>
+          <p style="color: #9ca3af; font-size: 14px; margin-bottom: 24px; line-height: 1.7;">
+            本御守由純前端 HTML5 Canvas 即時動態渲染，完美融入您的今日神祇、吉凶印記、開運方位與古典詩文，適合設為鎖定螢幕桌布或分享至社群平台。
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <button id="downloadAmuletBtn" class="btn-sacred">
+              <span>📥 一鍵下載高解析御守圖 (PNG)</span>
+            </button>
+            <button id="drawDailyAmuletBtn" class="btn-secondary">
+              🎲 重抽今日專屬守護神靈卡
+            </button>
+          </div>
+
+          <div style="margin-top: 28px; padding-top: 20px; border-top: 1px dashed rgba(245, 158, 11, 0.2); font-size: 12px; color: #9ca3af;">
+            💡 小技巧：長按圖片即可直接儲存至手機相簿，分享至 Instagram Story 或 Threads 祈願好運。
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         模式三：萬神圖鑑與百科 (Mythology Codex)
+         ==================================================================== -->
+    <main id="mode-codex" class="tab-content">
+      <div class="section-header">
+        <span class="section-tag">MYTHOLOGICAL CODEX</span>
+        <h2 class="section-title serif gold-text">萬神圖鑑 · 世界神靈與塔羅寶典</h2>
+        <p class="section-desc">
+          收錄十七大世界文明、408 位傳奇神祇與 2040 張神諭占卜卡。探索古文字密碼與神聖法寶。
+        </p>
+      </div>
+
+      <!-- 篩選與切換工具列 -->
+      <div class="codex-filter-bar">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <label style="font-size: 13px; color: var(--gold-300);">文明體系：</label>
+          <select id="codexCultureSelect" style="background: #14110d; color: #fff; border: 1px solid var(--border-gold); padding: 8px 14px; border-radius: 8px; font-size: 13px;">
+            <!-- filled by js -->
+          </select>
+
+          <div class="codex-tabs">
+            <button id="codexTypeDeities" class="codex-tab-btn active">408位神祇守護卡</button>
+            <button id="codexTypeOracles" class="codex-tab-btn">120張神諭塔羅卡</button>
+          </div>
+        </div>
+
+        <div class="codex-progress-box">
+          <span id="codexProgressText">已收集 0/120</span>
+          <div class="progress-bar-wrap">
+            <div id="codexProgressBar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 圖鑑網格 -->
+      <div id="codexGalleryGrid" class="codex-gallery-grid">
+        <!-- filled by js -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 卡牌放大檢視模態視窗 -->
+  <div id="cardDetailModal" class="modal-overlay">
+    <div class="modal-box">
+      <button id="modalCloseBtn" class="modal-close-btn" title="關閉視窗">✕</button>
+      <div id="modalContentBody">
+        <!-- filled by js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 神明法相現身 · 聚光燈中央確認光幕 -->
+  <div id="deityConfirmModal" class="deity-confirm-modal" aria-hidden="true">
+    <div class="deity-confirm-backdrop"></div>
+    <div class="deity-confirm-card" role="dialog" aria-modal="true">
+      <button id="deityConfirmCloseBtn" class="deity-confirm-close" title="關閉">✕</button>
+      <div class="confirm-sacred-badge">❖ 聚光法壇 · 命運守護導師確認 ❖</div>
+
+      <h3 id="deityConfirmQuestion" class="serif gold-text deity-confirm-question">
+        您是否確認由【<span id="deityConfirmNameSpan">文昌帝君</span>】為您啟示命運？
+      </h3>
+      
+      <div class="deity-confirm-body">
+        <div class="deity-confirm-image-wrap">
+          <div class="deity-confirm-halo"></div>
+          <img id="deityConfirmImg" class="deity-confirm-img" src="" alt="神明法相" />
+        </div>
+        
+        <div class="deity-confirm-info">
+          <div id="deityConfirmCulture" class="deity-confirm-culture">東方華夏 · 道家古典殿堂</div>
+          <h4 id="deityConfirmTitle" class="serif gold-text deity-confirm-title">文昌帝君</h4>
+          <div id="deityConfirmEn" class="deity-confirm-en">WENCHANG · 文運與智慧之神</div>
+          <div id="deityConfirmRole" class="deity-confirm-role">司職：掌管天下功名、文運利祿與金榜題名</div>
+          
+          <div class="deity-confirm-oracle-box">
+            <span class="oracle-quote-mark">❝</span>
+            <p id="deityConfirmOracleText" class="deity-confirm-oracle-text">文星朗照，明心見性。您當前所惑之課題，必得智慧破局之機。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deity-confirm-actions">
+        <button id="deityConfirmCancelBtn" class="btn-secondary" style="padding: 12px 24px;">
+          <span>🔄 重選其他神祇</span>
+        </button>
+        <button id="deityConfirmProceedBtn" class="btn-sacred" style="padding: 14px 38px; font-size: 16px;">
+          <span>🌟 誠心確認 · 恭請神祇降臨 ➔</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 神明懸浮 PDF 箋注彈出框 (Hover Popover Annotation) -->
+  <div id="deityHoverPopover" class="deity-hover-popover" aria-hidden="true">
+    <div id="popoverArrow" class="popover-arrow arrow-bottom"></div>
+    <div class="popover-inner">
+      <div class="popover-header">
+        <span id="popoverCulture" class="popover-culture">🏛️ 東方華夏</span>
+        <span class="popover-badge">神性箋注</span>
+      </div>
+      <div class="popover-title-row">
+        <h5 id="popoverTitleZh" class="popover-title-zh serif gold-text">中壇元帥</h5>
+        <span id="popoverTitleEn" class="popover-title-en">NEZHA</span>
+      </div>
+      <div id="popoverRole" class="popover-role">司職：破除萬難 · 斬妖除魔 · 先鋒大將</div>
+      <div id="popoverLore" class="popover-lore">「三太子威震九洲，剛勇護佑。當下阻礙終將化為坦途。」</div>
+    </div>
+  </div>
+
+  <!-- 載入模組化腳本 -->
+  <script src="js/sound.js?v=5.1"></script>
+  <script src="js/data.js?v=5.1"></script>
+  <script src="js/canvas-poster.js?v=5.1"></script>
+  <script src="js/app.js?v=5.1"></script>
+
+</body>
+</html>
