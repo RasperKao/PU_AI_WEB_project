@@ -35,6 +35,12 @@
 ## 三、 Pilot 示範：東方華夏文明 (Chinese Taoist & Folk)
 
 ### 1. 【推薦】1×3 橫向三聯畫 Prompt (一次搞定 聖筊 / 笑筊 / 陰筊)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`chinese`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/chinese/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/chinese/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（聖筊 · 允准）
+  * 中格：`02_hesitate.png`（笑筊 · 沉思）
+  * 右格：`03_deny.png`（陰筊 · 示警）
 * **圖像比例**：`16:9` 或 `3:1`
 * **畫面構成**：
   * **左側第 1 格**：【聖筊】一平朝上一凸朝上（一陽一陰，神明應允）。
@@ -82,6 +88,12 @@ Detailed classical romanticism oil painting style, close-up hero shot of a sacre
 ---
 
 ### 01. 🇹🇼 台灣原住民 (Indigenous Taiwan)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`indigenous_taiwan`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/indigenous_taiwan/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/indigenous_taiwan/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：排灣五彩琉璃珠 ＋ 占卜神盤
 * **三相狀態**：
   * **左 (允准)**：祖靈之珠落在日輪金光中央吉位，青藍祖靈之火騰躍。
@@ -98,6 +110,12 @@ Identical ceremonial setting, glowing golden embers, rich impasto oil brushstrok
 ---
 
 ### 02. ⛩️ 日本神道 (Japanese Shinto)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`japanese`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/japanese/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/japanese/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：手水舍水占御神籤 (Mizu-Uragami)
 * **三相狀態**：
   * **左 (大吉·允准)**：水面上浮現「大吉」金色發光漢字，周圍水波蕩漾泛出金光。
@@ -114,6 +132,12 @@ Harmonious shrine aesthetic, rich painterly brushstrokes, museum fine art, clean
 ---
 
 ### 03. 🏛️ 古希臘神祇 (Greek)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`greek`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/greek/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/greek/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：德爾菲三腳青銅聖火鼎 (Delphic Bronze Tripod & Pythia's Sacred Flame)
 * **三相狀態**：
   * **左 (允准)**：鼎中神火騰起萬丈金色與蔚藍預言火柱，月桂葉發光。
@@ -130,6 +154,12 @@ Classical romanticism, rich impasto texture, radiant museum art, clean 3-panel s
 ---
 
 ### 04. 🌲 北歐日耳曼 (Norse & German)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`norse_german`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/norse_german/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/norse_german/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：世界之樹白蠟木盧恩符文木塊 (Rune Casting Staves)
 * **三相狀態**：
   * **左 (允准)**：金色盧恩神木正面朝天（如 ᚠ Fehu 豐饒 / ᛋ Sowilo 太陽），符文爆發金色雷光。
@@ -146,6 +176,12 @@ Viking mythological majesty, rich painterly oil brushstrokes, museum masterpiece
 ---
 
 ### 05. 🇪🇬 古埃及文明 (Egyptian)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`egyptian`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/egyptian/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/egyptian/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：托特神青銅聖盤 ＋ 青金石投擲石符
 * **三相狀態**：
   * **左 (允准)**：荷魯斯之眼金石正面朝上，太陽神拉的金色日冕破雲照耀。
@@ -162,6 +198,12 @@ Monumental pharaonic grandeur, rich impasto oil colors, museum fine art, clean t
 ---
 
 ### 06. 🌙 阿拉伯神聖哲思 (Arabic)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`arabic`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/arabic/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/arabic/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：黃銅伊斯蘭星盤 ＋ 預言沙盤 (Raml)
 * **三相狀態**：
   * **左 (允准)**：星盤指針直指吉星「天狼星/軒轅十四」，沙盤上顯現完美幾何光輪。
@@ -178,6 +220,12 @@ Arabian Nights celestial mystique, rich glowing amber and sapphire oil brushstro
 ---
 
 ### 07. 🕉️ 印度吠陀梵文 (Sanskrit / Vedic)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`sanskrit`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/sanskrit/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/sanskrit/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：純銅神聖祈禱盤 ＋ 投擲吉貝白螺 (Cowrie Shells)
 * **三相狀態**：
   * **左 (允准)**：所有白螺口部向上（象徵吉祥天女拉克什米之笑），散發純金梵光。
@@ -194,6 +242,12 @@ Transcendent Indian spiritual brilliance, rich painterly impasto, museum quality
 ---
 
 ### 08. 🦅 斯拉夫自然神話 (Russian / Slavic)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`russian`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/russian/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/russian/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：純銀聖水盆 ＋ 融化蜂蠟滴占 (Vorozhba)
 * **三相狀態**：
   * **左 (允准)**：蜂蠟在清泉中凝固成完美金環與雙翼，純銀盆反射出極光金光。
@@ -210,6 +264,12 @@ Folk romanticism oil painting, rich amber and silver textures, museum masterpiec
 ---
 
 ### 09. 🗡️ 英國阿瓦隆與凱爾特 (English / Celtic)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`english`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/english/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/english/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：德魯伊歐甘樹枝神木棒 (Ogham Staves) ＋ 迷霧湖水盤
 * **三相狀態**：
   * **左 (允准)**：橡木符文棒排成吉利十字星芒，散發阿瓦隆金蘋果聖光。
@@ -226,6 +286,12 @@ Arthurian mythological romanticism, rich impasto brushstrokes, museum masterpiec
 ---
 
 ### 10. ⚜️ 法國高盧萬神 (French / Gallic)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`french`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/french/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/french/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：純銀橡樹金槲寄生剪 ＋ 金槲寄生落盤占
 * **三相狀態**：
   * **左 (允准)**：黃金槲寄生雙果並聯落於白布正中，金光破雲直貫。
@@ -242,6 +308,12 @@ French classical impressionist impasto, rich golden ochre and forest green tones
 ---
 
 ### 11. 🏛️ 義大利古羅馬 (Italian / Roman)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`italian`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/italian/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/italian/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：奧古爾鳥占神杖 (Lituus) ＋ 銅占籌 (Sortes)
 * **三相狀態**：
   * **左 (允准)**：銅占籌正面顯現朱庇特鷹首徽記，晴空神雷金光萬丈。
@@ -258,6 +330,12 @@ Imperial classical majesty, rich oil brushstrokes, museum masterpiece, clean 3-p
 ---
 
 ### 12. ☀️ 西班牙伊比利亞 (Spanish / Iberian)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`spanish`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/spanish/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/spanish/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：安達魯西亞金色香爐 ＋ 橄欖葉占卜盤
 * **三相狀態**：
   * **左 (允准)**：橄欖葉在金盤炭火上爆出金色神聖火花，白煙形成天使光環。
@@ -274,6 +352,12 @@ Warm Spanish terracotta and gold impasto, rich museum oil masterpiece, clean 3-p
 ---
 
 ### 13. 🏔️ 印加安地斯 (Inca / Quechua)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`inca_quechua`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/inca_quechua/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/inca_quechua/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：太陽金盤 ＋ 古柯葉風水占 (Kintu)
 * **三相狀態**：
   * **左 (允准)**：三片完整古柯葉呈三角形排列正面朝天，太陽神印蒂天光貫下。
@@ -290,6 +374,12 @@ Highland mystical transcendence, rich impasto oil brushstrokes, museum masterpie
 ---
 
 ### 14. 🐍 馬雅與阿茲特克 (Mesoamerican)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`mesoamerica`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/mesoamerica/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/mesoamerica/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：羽蛇神黑曜石魔鏡 ＋ 刺桐紅玉豆占 (Tzite)
 * **三相狀態**：
   * **左 (允准)**：紅豆排成太陽雙螺旋，黑曜石鏡映出金色太陽羽蛇神光。
@@ -306,6 +396,12 @@ Ancient pre-Columbian monumental mystery, rich deep mineral and gold impasto, mu
 ---
 
 ### 15. 🔥 波斯瑣羅亞斯德 (Persian / Zoroastrian)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`persian`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/persian/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/persian/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：阿胡拉·馬茲達神聖拜火金爐 ＋ 聖草哈歐瑪 (Haoma)
 * **三相狀態**：
   * **左 (允准)**：火爐中真理之火騰起純白無瑕與金黃烈焰，香桃木爆出金色星芒。
@@ -322,6 +418,12 @@ Achaemenid palace grandeur, radiant golden and crimson impasto, museum quality, 
 ---
 
 ### 16. 🥁 非洲約魯巴 (African Yoruba / Ifá)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`africa`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/africa/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/africa/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：奧倫米拉預言木盤 (Opon Ifá) ＋ 占卜掌櫚鏈 (Opele)
 * **三相狀態**：
   * **左 (允准)**：占卜鏈落下呈現雙四吉相全開（全部內凹面朝上），木盤聖粉泛金光。
@@ -338,6 +440,12 @@ Ancestral earth magic, rich mahogany and gold oil brushstrokes, museum masterpie
 ---
 
 ### 17. 📜 古代美索不達米亞 (Mesopotamian)
+* 🏷️ **前綴檔名（`cut_photo.html` 自訂前綴）**：`mesopotamian`
+* 📁 **目標存放資料夾**：[`ritual_artifacts/toss_results/mesopotamian/`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/toss_results/mesopotamian/)
+* 📦 **切出 3 張標準檔名**：
+  * 左格：`01_affirm.png`（神聖允准 / 吉相）
+  * 中格：`02_hesitate.png`（神意沉思 / 猶豫）
+  * 右格：`03_deny.png`（嚴肅示警 / 駁回）
 * **法器主題**：吉爾伽美什青銅星盤 ＋ 預言陶泥板
 * **三相狀態**：
   * **左 (允准)**：陶板上的楔形神印在天頂金光中浮現閃爍金字，星宿正位。
@@ -353,19 +461,32 @@ Sumerian antiquity, rich impasto oil brushstrokes, museum masterpiece, clean 3-p
 
 ---
 
-## 五、 檔案命名與系統放置規格
+## 五、 17 文明前綴檔名與存放目錄全覽速查表
 
-切圖完成後的圖片，直接依據以下規範存放於專案資料夾即可：
+> 💡 **使用小技巧**：在 [`cut_photo.html`](http://localhost:8000/cut_photo.html) 進行 1×3 切圖時，若選擇「自訂自填前綴」，直接填入下表的**【前綴檔名】**即可！或直接打包 ZIP，將解壓出來的資料夾丟進 `ritual_artifacts/toss_results/`。
 
-```text
-ritual_artifacts/
-├── chinese_01.png   (聖筊 · 允准)
-├── chinese_02.png   (笑筊 · 沉思)
-├── chinese_03.png   (陰筊 · 示警)
-├── japanese_01.png  (水占大吉)
-├── japanese_02.png  (水占中吉)
-├── japanese_03.png  (水占沉底)
-... 其餘各文明依此類推 ...
-```
+| 編號 | 文明名稱 | 🏷️ 前綴檔名 (cut_photo 自訂前綴) | 📁 存放資料夾路徑 | 📦 切出 3 張標準檔名 |
+| :---: | :--- | :---: | :--- | :--- |
+| **01** | 🏮 東方華夏 (Chinese) | `chinese` | `ritual_artifacts/toss_results/chinese/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **02** | 🇹🇼 台灣原住民 (Indigenous) | `indigenous_taiwan` | `ritual_artifacts/toss_results/indigenous_taiwan/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **03** | ⛩️ 日本神道 (Japanese) | `japanese` | `ritual_artifacts/toss_results/japanese/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **04** | 🏛️ 古希臘神祇 (Greek) | `greek` | `ritual_artifacts/toss_results/greek/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **05** | 🌲 北歐日耳曼 (Norse) | `norse_german` | `ritual_artifacts/toss_results/norse_german/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **06** | 🇪🇬 古埃及文明 (Egyptian) | `egyptian` | `ritual_artifacts/toss_results/egyptian/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **07** | 🌙 阿拉伯神聖哲思 (Arabic) | `arabic` | `ritual_artifacts/toss_results/arabic/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **08** | 🕉️ 印度吠陀梵文 (Sanskrit) | `sanskrit` | `ritual_artifacts/toss_results/sanskrit/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **09** | 🦅 斯拉夫自然神話 (Russian) | `russian` | `ritual_artifacts/toss_results/russian/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **10** | 🗡️ 英國阿瓦隆凱爾特 (English) | `english` | `ritual_artifacts/toss_results/english/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **11** | ⚜️ 法國高盧萬神 (French) | `french` | `ritual_artifacts/toss_results/french/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **12** | 🏛️ 義大利古羅馬 (Italian) | `italian` | `ritual_artifacts/toss_results/italian/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **13** | ☀️ 西班牙伊比利亞 (Spanish) | `spanish` | `ritual_artifacts/toss_results/spanish/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **14** | 🏔️ 印加安地斯山靈 (Inca) | `inca_quechua` | `ritual_artifacts/toss_results/inca_quechua/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **15** | 🐍 馬雅阿茲特克 (Mesoamerica) | `mesoamerica` | `ritual_artifacts/toss_results/mesoamerica/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **16** | 🔥 波斯瑣羅亞斯德 (Persian) | `persian` | `ritual_artifacts/toss_results/persian/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
+| **17** | 🥁 非洲約魯巴 (Africa) | `africa` | `ritual_artifacts/toss_results/africa/` | `01_affirm.png`, `02_hesitate.png`, `03_deny.png` |
 
-系統在擲出對應結果時，將自動以流暢淡入或翻轉動態無縫替換畫面！
+---
+
+### 六、 系統動態切換機制說明
+* 只要將各文明的 `01_affirm.png`、`02_hesitate.png`、`03_deny.png` 放入對應資料夾，系統在進行三度叩問神意時，將會**自動檢測並啟用實體圖片切換**！
+* 若某個文明尚未放入切片，系統將會**自動保持案前全景神壇油畫 ＋ 神光靈印粒子特效**，絕不破圖，支援隨時擴充！
