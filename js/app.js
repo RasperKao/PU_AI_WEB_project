@@ -1463,8 +1463,8 @@ function manifestDeity() {
                   (selectedDeity.zh || '').includes('百步蛇') ||
                   cultKey === 'indigenous_taiwan';
 
-  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=14.0`;
-  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=14.0`;
+  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=15.0`;
+  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=15.0`;
 
   if (isVorun) {
     // 啟用 2.5D 生態活化動態場景（純圓形仙境背景 ＋ 體內肌肉波浪蠕動與呼吸）
