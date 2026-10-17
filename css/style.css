@@ -2032,7 +2032,7 @@ body {
   padding: 44px 28px;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 25px 60px rgba(0,0,0,0.95), 0 0 40px rgba(245, 158, 11, 0.2);
 }
 
@@ -2107,31 +2107,31 @@ body {
   background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.22) 0%, rgba(220, 38, 38, 0.15) 50%, #06080a 85%);
 }
 
-/* 神明降臨浮空卡 */
+/* 神明降臨舞台容器（純透明、無邊框、無任何方形死角） */
 .summoned-deity-card-wrap {
   width: 100%;
-  max-width: 320px;
-  aspect-ratio: 4/3;
-  margin: 0 auto 24px;
+  max-width: 580px;
+  height: 460px;
+  margin: 0 auto 16px;
   position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 2px solid var(--gold-400);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.9), 0 0 30px rgba(245, 158, 11, 0.5);
-  animation: deityAscend 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes deityAscend {
-  0% { transform: translateY(40px) scale(0.9); opacity: 0; filter: brightness(2.5); }
-  100% { transform: translateY(0) scale(1); opacity: 1; filter: brightness(1); }
+  border-radius: 0 !important;
+  overflow: visible !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .summoned-deity-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   display: block;
 }
+
 
 .deity-speech-bubble {
   background: rgba(20, 16, 12, 0.85);
@@ -4785,22 +4785,23 @@ body {
   100% { transform: translate(-50%, -50%) rotate(0deg); }
 }
 
-/* 核心神尊巨幅卡牌：拓寬放大至 380px ~ 420px，御風浮空呼吸 + 3D 傾斜 */
+/* 核心神尊舞台容器：全面解除矩形長寬限制，真身無框顯聖 */
 .summoned-deity-card-wrap {
   position: relative;
   z-index: 2;
-  width: 380px;
-  max-width: 88vw;
-  height: 500px;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 30px 85px rgba(0, 0, 0, 0.95), 0 0 55px rgba(245, 158, 11, 0.45);
-  border: 2.5px solid rgba(254, 240, 138, 0.7);
-  animation: divineCardFloat 5s ease-in-out infinite alternate;
+  width: 540px;
+  max-width: 92vw;
+  height: 460px;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.15s ease-out, box-shadow 0.25s ease;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media (max-width: 640px) {
@@ -4911,7 +4912,7 @@ body {
 }
 
 /* ==========================================================================
-   2.5D 活化生態場景 · 天降顯聖登場 ＋ 背景綻放 ＋ 蛇身蜿蜒 ＋ 蛇信吐舌
+   2.5D 活化生態場景 · 天降顯聖登場 ＋ 背景綻放 ＋ 蛇身自然蠕動
    ========================================================================== */
 .summoned-deity-card-wrap.has-living-motion {
   position: relative !important;
@@ -4928,19 +4929,27 @@ body {
   justify-content: center !important;
 }
 
+/* 徹底移除舊卡片的所有方形金色邊框與內發光 */
+.summoned-deity-card-wrap.has-living-motion .summoned-deity-frame-glow,
+.summoned-deity-card-wrap.has-living-motion .summoned-deity-hologram-shimmer {
+  display: none !important;
+}
+
 /* 1. 動態原生場景背景層：純圓形柔光羽化（絕無任何矩形卡框！）＋ 著陸時震撼綻放展開 */
 .summoned-deity-bg-img {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 500px;
+  width: 480px;
   height: 420px;
   max-width: 90vw;
   object-fit: cover;
-  border-radius: 50%;
-  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 72%);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 72%);
+  border-radius: 50% !important;
+  border: none !important;
+  box-shadow: none !important;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 70%);
   opacity: 0.9;
   z-index: 1;
   pointer-events: none;
@@ -4950,17 +4959,17 @@ body {
 }
 
 @keyframes bgGrandBloom {
-  0%, 35% {
-    transform: translate(-50%, -50%) scale(0.15);
+  0%, 30% {
+    transform: translate(-50%, -50%) scale(0.1);
     opacity: 0;
-    filter: blur(16px);
+    filter: blur(18px);
   }
-  60% {
-    transform: translate(-50%, -50%) scale(0.55);
+  55% {
+    transform: translate(-50%, -50%) scale(0.5);
     opacity: 0.65;
     filter: blur(6px);
   }
-  82% {
+  80% {
     transform: translate(-50%, -50%) scale(1.1);
     opacity: 1;
     filter: blur(0);
@@ -4986,7 +4995,7 @@ body {
   }
 }
 
-/* 2. 神祇複合軀體層：由九天之上長驅飄降 (Deity Sky Descent Entrance) ＋ 蜿蜒起伏 */
+/* 2. 神祇複合軀體層：由九天之上破空直降 (Grand Sky Descent Entrance) ＋ 自然浮空呼吸 */
 .deity-composite-wrap {
   position: relative;
   width: 380px;
@@ -4996,27 +5005,28 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: deitySkyPlungeEntrance 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-             snakeOrganicSlither 4.8s ease-in-out 1.6s infinite alternate;
+  animation: deityGrandSkyPlunge 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+             snakeOrganicSlither 4.8s ease-in-out 1.5s infinite alternate;
   will-change: transform;
 }
 
-@keyframes deitySkyPlungeEntrance {
+@keyframes deityGrandSkyPlunge {
   0% {
-    transform: translateY(-360px) scale(0.45) rotate(-6deg);
+    transform: translateY(-560px) scale(0.35) rotate(-8deg);
     opacity: 0;
-    filter: blur(14px);
+    filter: blur(20px) brightness(2.6);
   }
-  50% {
-    transform: translateY(-15px) scale(1.08) rotate(1.5deg);
+  48% {
+    transform: translateY(-20px) scale(1.15) rotate(2deg);
     opacity: 1;
-    filter: blur(0);
+    filter: blur(0) brightness(1.2);
   }
-  72% {
-    transform: translateY(10px) scale(0.96) rotate(-0.8deg);
+  68% {
+    transform: translateY(14px) scale(0.93) rotate(-1deg);
+    filter: brightness(1);
   }
-  88% {
-    transform: translateY(-4px) scale(1.02) rotate(0.4deg);
+  85% {
+    transform: translateY(-5px) scale(1.02) rotate(0.4deg);
   }
   100% {
     transform: translateY(0px) scale(1) rotate(0deg);
@@ -5048,55 +5058,6 @@ body {
           drop-shadow(0 0 35px rgba(254, 240, 138, 0.95))
           drop-shadow(0 0 65px rgba(245, 158, 11, 0.7)) !important;
   pointer-events: auto;
-}
-
-/* 4. 神祇局部動作層：蛇信（精準對準小蛇嘴角，快速吐出、高頻微震顫、縮回） */
-.deity-composite-wrap .summoned-deity-part-img {
-  position: absolute !important;
-  left: 28.57% !important;
-  top: 48.78% !important;
-  width: 6.88% !important;
-  height: 6.71% !important;
-  z-index: 3 !important;
-  pointer-events: none !important;
-  transform-origin: 0% 0% !important; /* 嘴角根部錨點 */
-  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.95)) !important;
-  animation: snakeTongueFlick 3.6s ease-in-out 1.8s infinite !important;
-}
-
-@keyframes snakeTongueFlick {
-  0%, 58% {
-    transform: scale(0) rotate(0deg);
-    opacity: 0;
-  }
-  62% {
-    transform: scale(0.6) rotate(6deg);
-    opacity: 0.9;
-  }
-  66% {
-    transform: scale(1.35) rotate(-8deg);
-    opacity: 1;
-  }
-  70% {
-    transform: scale(1.5) rotate(10deg);
-    opacity: 1;
-  }
-  74% {
-    transform: scale(1.2) rotate(-6deg);
-    opacity: 1;
-  }
-  78% {
-    transform: scale(1.4) rotate(6deg);
-    opacity: 1;
-  }
-  82% {
-    transform: scale(0.4) rotate(0deg);
-    opacity: 0.6;
-  }
-  85%, 100% {
-    transform: scale(0) rotate(0deg);
-    opacity: 0;
-  }
 }
 
 .deity-speech-bubble {

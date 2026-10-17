@@ -1451,16 +1451,14 @@ function manifestDeity() {
   if (cultureEl) cultureEl.textContent = `${cultName} · ${selectedDeity.role || '守護導師'}`;
   
   const bgImgEl = document.getElementById('summonedDeityBgImg');
-  const partImgEl = document.getElementById('summonedDeityPartImg');
 
   // 優先檢測是否有 AI 拆解的 2.5D 多層活化資源 (god_motion_assets)
   const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp`;
   const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp`;
-  const motionTonguePath = `god_motion_assets/${cultKey}/set1_01_vorun_tongue.webp`;
 
   const motionTest = new Image();
   motionTest.onload = () => {
-    // 啟用 2.5D 生態活化動態場景（背景流光 ＋ 蛇身蠕動 ＋ 蛇信吐舌）
+    // 啟用 2.5D 生態活化動態場景（九天降臨 ＋ 背景綻放 ＋ 蛇身自然蠕動）
     if (bgImgEl) {
       bgImgEl.src = motionBgPath;
       bgImgEl.style.display = 'block';
@@ -1469,19 +1467,14 @@ function manifestDeity() {
       imgEl.src = motionSpiritPath;
       imgEl.alt = selectedDeity.zh;
     }
-    if (partImgEl) {
-      partImgEl.src = motionTonguePath;
-      partImgEl.style.display = 'block';
-    }
     if (cardWrap) {
       cardWrap.classList.add('has-living-motion');
       cardWrap.classList.remove('borderless-spirit-apparition');
     }
   };
   motionTest.onerror = () => {
-    // 降級處理：隱藏細分圖層
+    // 降級處理：隱藏背景圖層
     if (bgImgEl) bgImgEl.style.display = 'none';
-    if (partImgEl) partImgEl.style.display = 'none';
     if (cardWrap) cardWrap.classList.remove('has-living-motion');
 
     if (imgEl) {
