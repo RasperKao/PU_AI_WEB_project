@@ -1255,23 +1255,28 @@ function triggerDeitySummonStage(forceManifest = false) {
   }, 3500);
 }
 
-// 3D 浮空全息卡牌滑鼠傾斜互動
+// 3D 浮空全息卡牌滑鼠傾斜互動 (僅在傳統普通卡片生效，生態活化模式由 WebGL 頂點演算，嚴禁整體晃動)
 function setupDeityCard3DTilt() {
   const card = document.getElementById('summonedDeityCardWrap');
   if (!card || card.dataset.tiltInit) return;
   card.dataset.tiltInit = 'true';
 
   card.addEventListener('mousemove', (e) => {
+    // 若已啟用 2.5D 生態活化 (Living Mesh Engine)，禁止整張卡片僵硬傾斜！
+    if (card.classList.contains('has-living-motion') || card.classList.contains('borderless-spirit-apparition')) {
+      card.style.transform = '';
+      return;
+    }
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -12;
-    const rotateY = ((x - centerX) / centerX) * 12;
+    const rotateX = ((y - centerY) / centerY) * -8;
+    const rotateY = ((x - centerX) / centerX) * 8;
 
-    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
   });
 
   card.addEventListener('mouseleave', () => {
@@ -1453,47 +1458,73 @@ function manifestDeity() {
   const bgWrapEl = document.getElementById('summonedDeityBgWrap');
   const bgImgEl = document.getElementById('summonedDeityBgImg');
 
-  // 優先檢測是否有 AI 拆解的 2.5D 多層活化資源 (god_motion_assets)
-  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=12.0`;
-  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=12.0`;
+  const livingCanvas = document.getElementById('livingDeityCanvas');
+  if (livingCanvas && window.LivingDeityMeshEngine && !window.globalLivingDeityEngine) {
+    window.globalLivingDeityEngine = new window.LivingDeityMeshEngine(livingCanvas);
+  }
 
-  const motionTest = new Image();
-  motionTest.onload = () => {
-    // 啟用 2.5D 生態活化動態場景（九天降臨 ＋ 背景綻放 ＋ 蛇身自然蠕動）
-    if (bgWrapEl) bgWrapEl.style.display = 'block';
-    if (bgImgEl) bgImgEl.src = motionBgPath;
-    if (imgEl) {
-      imgEl.src = motionSpiritPath;
-      imgEl.alt = selectedDeity.zh;
-    }
+  // 判定是否為百步蛇神（或已生成 2.5D 生態資源）
+  const isVorun = (selectedDeity.en || '').toUpperCase().includes('VORUN') || 
+                  (selectedDeity.zh || '').includes('百步蛇') ||
+                  cultKey === 'indigenous_taiwan';
+
+  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=13.0`;
+  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=13.0`;
+
+  if (isVorun) {
+    // 啟用 2.5D 生態活化動態場景（純圓形仙境背景 ＋ WebGL 真身波浪蠕動與呼吸）
     if (cardWrap) {
       cardWrap.classList.add('has-living-motion');
       cardWrap.classList.remove('borderless-spirit-apparition');
     }
-  };
-  motionTest.onerror = () => {
-    // 降級處理：隱藏背景圖層
+    if (bgWrapEl) bgWrapEl.style.display = 'block';
+    if (bgImgEl) bgImgEl.src = motionBgPath;
+
+    if (window.globalLivingDeityEngine) {
+      window.globalLivingDeityEngine.loadDeityImage(motionSpiritPath, 'serpent');
+      if (livingCanvas) livingCanvas.style.display = 'block';
+      if (imgEl) imgEl.style.display = 'none';
+    } else if (imgEl) {
+      imgEl.src = motionSpiritPath;
+      imgEl.alt = selectedDeity.zh;
+      imgEl.style.display = 'block';
+      if (livingCanvas) livingCanvas.style.display = 'none';
+    }
+  } else {
+    // 408 位神祇通用：檢測是否有 _isolated 去背高清圖
     if (bgWrapEl) bgWrapEl.style.display = 'none';
     if (cardWrap) cardWrap.classList.remove('has-living-motion');
 
-    if (imgEl) {
-      const origPath = selectedDeity.imagePath || '';
-      const isolatedPath = origPath.replace(/\.(webp|jpg|png)$/i, '_isolated.webp');
-      imgEl.alt = selectedDeity.zh;
+    const origPath = selectedDeity.imagePath || '';
+    const isolatedPath = origPath.replace(/\.(webp|jpg|png)$/i, '_isolated.webp');
 
-      const testImg = new Image();
-      testImg.onload = () => {
+    const testImg = new Image();
+    testImg.onload = () => {
+      if (cardWrap) cardWrap.classList.add('borderless-spirit-apparition');
+      if (window.globalLivingDeityEngine) {
+        const isSerpent = (selectedDeity.symbols || '').includes('蛇') || (selectedDeity.zh || '').includes('蛇');
+        window.globalLivingDeityEngine.loadDeityImage(isolatedPath, isSerpent ? 'serpent' : 'humanoid');
+        if (livingCanvas) livingCanvas.style.display = 'block';
+        if (imgEl) imgEl.style.display = 'none';
+      } else if (imgEl) {
         imgEl.src = isolatedPath;
-        if (cardWrap) cardWrap.classList.add('borderless-spirit-apparition');
-      };
-      testImg.onerror = () => {
+        imgEl.alt = selectedDeity.zh;
+        imgEl.style.display = 'block';
+        if (livingCanvas) livingCanvas.style.display = 'none';
+      }
+    };
+    testImg.onerror = () => {
+      if (cardWrap) cardWrap.classList.remove('borderless-spirit-apparition');
+      if (window.globalLivingDeityEngine) window.globalLivingDeityEngine.stop();
+      if (livingCanvas) livingCanvas.style.display = 'none';
+      if (imgEl) {
         imgEl.src = origPath;
-        if (cardWrap) cardWrap.classList.remove('borderless-spirit-apparition');
-      };
-      testImg.src = isolatedPath;
-    }
-  };
-  motionTest.src = motionSpiritPath;
+        imgEl.alt = selectedDeity.zh;
+        imgEl.style.display = 'block';
+      }
+    };
+    testImg.src = isolatedPath;
+  }
 
   // 1. 動態注入 17 大文明背後自轉神聖圖騰法盤
   const mandalaEl = document.getElementById('culturalMandalaDisc');
