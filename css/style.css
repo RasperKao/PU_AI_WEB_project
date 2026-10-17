@@ -5054,27 +5054,38 @@ body {
   }
 }
 
-/* 3. 2.5D 神靈骨骼網格活化 Canvas (頂點位移實現真身波浪蠕動與呼吸) */
-.living-deity-canvas {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border: none !important;
-  box-shadow: none !important;
-  outline: none !important;
-  background: transparent !important;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9))
+/* 3. 前景神靈真身：體內肌肉自然微蠕動 ＋ 胸腔呼吸起伏 ＋ 多重立體神光 */
+.has-living-motion .deity-composite-wrap .summoned-deity-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: url(#serpentSlitherFilter)
+          drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9))
           drop-shadow(0 0 35px rgba(254, 240, 138, 0.95))
-          drop-shadow(0 0 65px rgba(245, 158, 11, 0.7));
-  pointer-events: none;
+          drop-shadow(0 0 65px rgba(245, 158, 11, 0.7)) !important;
+  animation: snakeBodyBreathing 5s ease-in-out infinite alternate !important;
+  transform-origin: center center;
+  pointer-events: auto;
 }
 
-/* 降級靜態神靈圖片 */
+@keyframes snakeBodyBreathing {
+  0% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scaleX(1.03) scaleY(0.975);
+  }
+  100% {
+    transform: scaleX(0.975) scaleY(1.025);
+  }
+}
+
 .deity-composite-wrap .summoned-deity-img {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
+  display: block !important;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9))
           drop-shadow(0 0 35px rgba(254, 240, 138, 0.95))
           drop-shadow(0 0 65px rgba(245, 158, 11, 0.7)) !important;

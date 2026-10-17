@@ -1458,21 +1458,16 @@ function manifestDeity() {
   const bgWrapEl = document.getElementById('summonedDeityBgWrap');
   const bgImgEl = document.getElementById('summonedDeityBgImg');
 
-  const livingCanvas = document.getElementById('livingDeityCanvas');
-  if (livingCanvas && window.LivingDeityMeshEngine && !window.globalLivingDeityEngine) {
-    window.globalLivingDeityEngine = new window.LivingDeityMeshEngine(livingCanvas);
-  }
-
   // 判定是否為百步蛇神（或已生成 2.5D 生態資源）
   const isVorun = (selectedDeity.en || '').toUpperCase().includes('VORUN') || 
                   (selectedDeity.zh || '').includes('百步蛇') ||
                   cultKey === 'indigenous_taiwan';
 
-  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=13.0`;
-  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=13.0`;
+  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=14.0`;
+  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=14.0`;
 
   if (isVorun) {
-    // 啟用 2.5D 生態活化動態場景（純圓形仙境背景 ＋ WebGL 真身波浪蠕動與呼吸）
+    // 啟用 2.5D 生態活化動態場景（純圓形仙境背景 ＋ 體內肌肉波浪蠕動與呼吸）
     if (cardWrap) {
       cardWrap.classList.add('has-living-motion');
       cardWrap.classList.remove('borderless-spirit-apparition');
@@ -1480,15 +1475,10 @@ function manifestDeity() {
     if (bgWrapEl) bgWrapEl.style.display = 'block';
     if (bgImgEl) bgImgEl.src = motionBgPath;
 
-    if (window.globalLivingDeityEngine) {
-      window.globalLivingDeityEngine.loadDeityImage(motionSpiritPath, 'serpent');
-      if (livingCanvas) livingCanvas.style.display = 'block';
-      if (imgEl) imgEl.style.display = 'none';
-    } else if (imgEl) {
+    if (imgEl) {
       imgEl.src = motionSpiritPath;
       imgEl.alt = selectedDeity.zh;
       imgEl.style.display = 'block';
-      if (livingCanvas) livingCanvas.style.display = 'none';
     }
   } else {
     // 408 位神祇通用：檢測是否有 _isolated 去背高清圖
@@ -1501,22 +1491,14 @@ function manifestDeity() {
     const testImg = new Image();
     testImg.onload = () => {
       if (cardWrap) cardWrap.classList.add('borderless-spirit-apparition');
-      if (window.globalLivingDeityEngine) {
-        const isSerpent = (selectedDeity.symbols || '').includes('蛇') || (selectedDeity.zh || '').includes('蛇');
-        window.globalLivingDeityEngine.loadDeityImage(isolatedPath, isSerpent ? 'serpent' : 'humanoid');
-        if (livingCanvas) livingCanvas.style.display = 'block';
-        if (imgEl) imgEl.style.display = 'none';
-      } else if (imgEl) {
+      if (imgEl) {
         imgEl.src = isolatedPath;
         imgEl.alt = selectedDeity.zh;
         imgEl.style.display = 'block';
-        if (livingCanvas) livingCanvas.style.display = 'none';
       }
     };
     testImg.onerror = () => {
       if (cardWrap) cardWrap.classList.remove('borderless-spirit-apparition');
-      if (window.globalLivingDeityEngine) window.globalLivingDeityEngine.stop();
-      if (livingCanvas) livingCanvas.style.display = 'none';
       if (imgEl) {
         imgEl.src = origPath;
         imgEl.alt = selectedDeity.zh;

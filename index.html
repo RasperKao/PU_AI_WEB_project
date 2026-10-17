@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=13.0">
+  <link rel="stylesheet" href="css/style.css?v=14.0">
 </head>
 <body>
 
@@ -328,9 +328,20 @@
                     <img id="summonedDeityBgImg" class="summoned-deity-bg-img" src="" alt="神聖場景背景" />
                   </div>
                   
-                  <!-- 神祇真身本體 (由九天長驅飄降登場 ＋ 靈動呼吸蜿蜒) -->
+                  <!-- 2.5D 神靈體內肌肉蠕動與 S 型流動濾鏡 (SVG Displacement Warp Filter) -->
+                  <svg width="0" height="0" style="position: absolute; pointer-events: none; opacity: 0;">
+                    <defs>
+                      <filter id="serpentSlitherFilter" x="-10%" y="-10%" width="120%" height="120%">
+                        <feTurbulence id="serpentTurbulence" type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="1" result="noise">
+                          <animate attributeName="baseFrequency" dur="5s" values="0.010 0.016; 0.016 0.024; 0.010 0.016" repeatCount="indefinite" />
+                        </feTurbulence>
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+                      </filter>
+                    </defs>
+                  </svg>
+                  
+                  <!-- 神祇真身本體 (由九天長驅飄降登場 ＋ 體內微肌肉呼吸與流光) -->
                   <div id="deityCompositeWrap" class="deity-composite-wrap">
-                    <canvas id="livingDeityCanvas" class="living-deity-canvas" style="display: none;"></canvas>
                     <img id="summonedDeityImg" class="summoned-deity-img" src="" alt="降臨神明" />
                   </div>
 
@@ -779,11 +790,10 @@
   </div>
 
   <!-- 載入模組化腳本 -->
-  <script src="js/sound.js?v=13.0"></script>
-  <script src="js/data.js?v=13.0"></script>
-  <script src="js/living-mesh-engine.js?v=13.0"></script>
-  <script src="js/canvas-poster.js?v=13.0"></script>
-  <script src="js/app.js?v=13.0"></script>
+  <script src="js/sound.js?v=14.0"></script>
+  <script src="js/data.js?v=14.0"></script>
+  <script src="js/canvas-poster.js?v=14.0"></script>
+  <script src="js/app.js?v=14.0"></script>
 
 </body>
 </html>
