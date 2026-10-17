@@ -208,6 +208,35 @@ class OracleDataManager {
     };
   }
 
+  // 取得特定文明內的隨機神明 (針對當前文明 24 尊)
+  getRandomDeityFromCulture(cultureKey) {
+    if (!this.godManifest || !this.godManifest.cultures) return null;
+    let targetKey = cultureKey;
+    if (targetKey === 'grecolatin') targetKey = 'greek';
+    if (targetKey === 'german') targetKey = 'norse_german';
+    const cObj = this.godManifest.cultures[targetKey] || this.godManifest.cultures[cultureKey];
+    if (!cObj || !cObj.deities || cObj.deities.length === 0) {
+      return this.getRandomDeity();
+    }
+    const deities = cObj.deities;
+    const randDeity = deities[Math.floor(Math.random() * deities.length)];
+
+    const baseFolder = this.useWebp
+      ? cObj.folder.replace(/^god_image/, 'god_image_webp')
+      : cObj.folder;
+    const filename = this.useWebp ? randDeity.filename.replace(/\.png$/i, '.webp') : randDeity.filename;
+
+    return {
+      ...randDeity,
+      culture_key: cultureKey,
+      culture_name: cObj.culture_name,
+      ancient_script: cObj.ancient_script,
+      border_motifs: cObj.border_motifs,
+      folder: baseFolder,
+      imagePath: `${baseFolder}/${filename}`
+    };
+  }
+
   // LocalStorage 進度管理
   getDailyRecord() {
     const today = new Date().toISOString().slice(0, 10);

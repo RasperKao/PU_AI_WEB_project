@@ -638,6 +638,973 @@ body {
   box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
 }
 
+/* ==============================================================================
+   Sacred Inquiry Box & AI Engine Configuration Drawer (靈能共鳴輸入盒)
+============================================================================== */
+.sacred-inquiry-box {
+  background: rgba(18, 14, 10, 0.7);
+  border: 1px dashed rgba(245, 158, 11, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.sacred-inquiry-box:hover {
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.inquiry-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inquiry-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inquiry-icon {
+  font-size: 17px;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+}
+
+.inquiry-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-300);
+  letter-spacing: 0.5px;
+}
+
+.inquiry-optional-tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ca3af;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ai-status-pill-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  font-size: 12px;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.ai-status-pill:hover {
+  border-color: var(--gold-400);
+  background: rgba(245, 158, 11, 0.15);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+}
+
+.status-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9ca3af;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.status-indicator-dot.online {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.status-indicator-dot.cloud {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.status-indicator-dot.offline {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
+}
+
+/* ==============================================================================
+   雙模式頂部切換 Bar (傳世古籍 vs 靈能 AI 直問)
+   ============================================================================== */
+.oracle-main-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0 24px 0;
+}
+
+@media (max-width: 640px) {
+  .oracle-main-mode-switch {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main-mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(20, 16, 12, 0.7);
+  border: 1.5px solid rgba(245, 158, 11, 0.25);
+  border-radius: 14px;
+  padding: 14px 18px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  backdrop-filter: blur(8px);
+}
+
+.main-mode-btn:hover {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.main-mode-btn.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(180, 83, 9, 0.15) 100%);
+  border-color: var(--gold-400);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25), inset 0 0 15px rgba(245, 158, 11, 0.1);
+}
+
+.mode-btn-icon {
+  font-size: 26px;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
+}
+
+.mode-btn-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mode-btn-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fef08a;
+  letter-spacing: 0.5px;
+}
+
+.main-mode-btn.active .mode-btn-title {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+}
+
+.mode-btn-desc {
+  font-size: 11.5px;
+  color: #9ca3af;
+  line-height: 1.35;
+}
+
+.main-mode-btn.active .mode-btn-desc {
+  color: #fde68a;
+}
+
+.mode-badge-pill {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #d1d5db;
+  white-space: nowrap;
+}
+
+.mode-badge-pill.online {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.mode-badge-pill.cloud {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+/* 模式容器 */
+.main-mode-container {
+  transition: opacity 0.3s ease;
+}
+
+.main-mode-container.hidden {
+  display: none !important;
+}
+
+/* 古籍模式下的心念補充盒 */
+.classic-inquiry-box {
+  background: rgba(18, 14, 10, 0.65);
+  border: 1px dashed rgba(245, 158, 11, 0.3);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  backdrop-filter: blur(6px);
+}
+
+.inquiry-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inquiry-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inquiry-icon {
+  font-size: 17px;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+}
+
+.inquiry-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-300);
+  letter-spacing: 0.5px;
+}
+
+.inquiry-optional-tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ca3af;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.inquiry-required-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.inquiry-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.custom-inquiry-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 10px;
+  padding: 12px 38px 12px 14px;
+  color: #fef3c7;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.custom-inquiry-input:focus {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.custom-inquiry-input::placeholder {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.clear-inquiry-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.clear-inquiry-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.inquiry-sub-hint {
+  font-size: 12px;
+  color: #fbbf24;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.3px;
+}
+
+/* AI 直問卡片與問題輸入框 */
+.ai-direct-flow-card {
+  animation: fadeIn 0.3s ease;
+}
+
+/* AI 雙核心自主調度器 */
+.ai-engine-selector-box {
+  background: rgba(18, 14, 10, 0.7);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 14px 0;
+  backdrop-filter: blur(6px);
+}
+
+.engine-selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.engine-selector-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-300);
+}
+
+.engine-selector-note {
+  font-size: 11.5px;
+  color: #9ca3af;
+}
+
+.engine-radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .engine-radio-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+.engine-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.engine-choice-btn:hover:not(.disabled) {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.engine-choice-btn.selected {
+  border-color: var(--gold-400);
+  background: rgba(245, 158, 11, 0.18);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+}
+
+.engine-choice-btn.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.choice-indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.choice-indicator-dot.dot-online {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.choice-indicator-dot.dot-cloud {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.choice-indicator-dot.dot-offline {
+  background: #6b7280;
+}
+
+.choice-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.choice-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.engine-choice-btn.selected .choice-name {
+  color: #fef08a;
+}
+
+.choice-sub {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.engine-choice-btn.selected .choice-sub {
+  color: #fde68a;
+}
+
+.ai-question-box {
+  background: rgba(18, 14, 10, 0.85);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.1);
+}
+
+.custom-inquiry-textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #fef3c7;
+  font-size: 14px;
+  line-height: 1.6;
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 90px;
+  transition: all 0.25s ease;
+}
+
+.custom-inquiry-textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* 神殿主機狀態橫幅 */
+.host-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.banner-status-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.banner-status-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-300);
+}
+
+.banner-status-desc {
+  font-size: 11.5px;
+  color: #9ca3af;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+/* Gemini BYOK 自備金鑰區塊 */
+.gemini-byok-section {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  margin-bottom: 14px;
+}
+
+.section-badge-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.badge-dot-gemini {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  display: inline-block;
+}
+
+.section-badge-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e0f2fe;
+}
+
+/* 回歸古籍模式切換按鈕 */
+.classic-fallback-section {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.btn-classic-switch {
+  background: transparent;
+  border: 1px dashed rgba(245, 158, 11, 0.3);
+  color: var(--gold-200);
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-classic-switch:hover {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--gold-400);
+  color: #ffffff;
+}
+
+.engine-desc-row p {
+  font-size: 13px;
+  color: #e2e8f0;
+  margin: 0 0 14px 0;
+  line-height: 1.6;
+}
+
+.engine-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.engine-input-row label {
+  font-size: 12.5px;
+  color: var(--gold-200);
+  min-width: 125px;
+}
+
+.engine-input-row input {
+  flex: 1;
+  min-width: 220px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #e0f2fe;
+  font-size: 13px;
+  outline: none;
+}
+
+.engine-input-row input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+}
+
+.password-input-wrap {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap input {
+  width: 100% !important;
+  padding-right: 44px !important;
+  box-sizing: border-box !important;
+}
+
+.btn-toggle-eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 15px;
+  line-height: 1;
+  color: #e2e8f0;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  pointer-events: auto;
+}
+
+.btn-toggle-eye:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.model-quick-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 10px 125px;
+}
+
+@media (max-width: 600px) {
+  .model-quick-pills {
+    margin-left: 0;
+  }
+}
+
+.model-pill-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.model-pill-tag:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.btn-sub-action {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fef08a;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sub-action:hover {
+  background: rgba(245, 158, 11, 0.35);
+  border-color: var(--gold-300);
+}
+
+.btn-sub-action-danger {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sub-action-danger:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+.btn-sub-action-secondary {
+  background: rgba(100, 116, 139, 0.15);
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  color: #334155;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sub-action-secondary:hover {
+  background: rgba(100, 116, 139, 0.25);
+  color: #0f172a;
+}
+
+/* AI 運算推演中卡片 (Slice 5) */
+.ai-interpreting-card {
+  background: rgba(254, 243, 199, 0.6);
+  border: 1.5px dashed #d97706;
+  border-radius: 10px;
+  padding: 18px 16px;
+  text-align: center;
+  margin: 6px 0;
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.ai-loading-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(217, 119, 6, 0.2);
+  border-top-color: #d97706;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin: 0 auto 10px auto;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(217, 119, 6, 0.15); }
+  50% { box-shadow: 0 0 18px rgba(217, 119, 6, 0.35); }
+}
+
+/* AI 異常診斷與原地修復卡 (Slice 5) */
+.ai-error-diagnosis-card {
+  background: rgba(254, 242, 242, 0.95);
+  border: 1.5px solid #f87171;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 8px 0;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
+}
+
+.ai-error-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ai-error-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ai-error-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ai-error-subtext {
+  font-size: 12.5px;
+  color: #991b1b;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ai-error-hint {
+  font-size: 13px;
+  color: #374151;
+  margin: 6px 0 12px 0;
+  line-height: 1.5;
+}
+
+.ai-inline-fix-box {
+  background: #ffffff;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.ai-inline-input {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ai-inline-input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.2);
+}
+
+.connection-status-msg {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.privacy-guarantee-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  color: #a7f3d0;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.free-key-guide-link {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.free-key-guide-link a {
+  color: var(--gold-300);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.free-key-guide-link a:hover {
+  color: #fef08a;
+}
+
+
+/* 第二幕頂部全域大隨機卡片 (免選文明 · 宿命盲選) */
+.global-random-deity-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(30, 20, 10, 0.85) 0%, rgba(45, 30, 12, 0.75) 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.4);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(245, 158, 11, 0.08);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.global-random-deity-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+}
+
+.random-banner-info {
+  flex: 1;
+}
+
+.random-banner-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.random-icon {
+  font-size: 20px;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+}
+
+.random-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.random-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fef08a;
+  letter-spacing: 0.5px;
+}
+
+.random-banner-desc {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.btn-sacred-random {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #78350f 100%);
+  border: 1.5px solid var(--gold-300);
+  border-radius: 10px;
+  padding: 12px 22px;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sacred-random:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.5);
+  border-color: #fef08a;
+}
+
+.pantheon-divider-text {
+  text-align: center;
+  margin: 10px 0 14px 0;
+  font-size: 12px;
+  color: var(--gold-400);
+  opacity: 0.85;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .global-random-deity-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-sacred-random {
+    width: 100%;
+  }
+}
+
 /* Cultures Carousel / Grid (17 文明) */
 .cultures-grid {
   display: grid;

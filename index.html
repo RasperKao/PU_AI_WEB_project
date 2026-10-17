@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=22.0">
+  <link rel="stylesheet" href="css/style.css?v=33.0">
 </head>
 <body>
 
@@ -96,46 +96,206 @@
         <!-- ==================== Slice 1: 澄心提問 (Questions & Micro-Scenarios) ==================== -->
         <section id="oracleSlice1" class="oracle-slice flow-step-card">
           <div class="step-badge">第一幕 · 澄心對焦</div>
-          <h3 class="step-heading serif">選擇問事課題與精準困惑</h3>
-          <p class="step-caption">請先沉靜思緒，選取您當前最渴望得到啟示的人生領域：</p>
+          <h3 class="step-heading serif">叩問神諭 · 選擇問事途徑</h3>
+          <p class="step-caption">您可以選擇遵循傳世古籍的分類指引，或由 AI 現場為您的具體提問進行深度對焦：</p>
 
-          <div id="domainsGrid" class="domains-grid">
-            <!-- 由 js 動態渲染 7 大領域 -->
+          <!-- 模式切換頂部分頁 (Dual Oracle Mode Switch) -->
+          <div class="oracle-main-mode-switch">
+            <button type="button" class="main-mode-btn active" id="btnModeClassic" onclick="window.switchMainOracleMode('classic')">
+              <span class="mode-btn-icon">📜</span>
+              <div class="mode-btn-text">
+                <span class="mode-btn-title">傳世古籍神諭</span>
+                <span class="mode-btn-desc">7 大人生課題 · 30 種微情境典故籤詩</span>
+              </div>
+            </button>
+            <button type="button" class="main-mode-btn" id="btnModeAi" onclick="window.switchMainOracleMode('ai')">
+              <span class="mode-btn-icon">🔮</span>
+              <div class="mode-btn-text">
+                <span class="mode-btn-title">靈能 AI 直問</span>
+                <span class="mode-btn-desc">自由書寫困境 · 免選分類 · 神明現場解籤</span>
+              </div>
+              <span class="mode-badge-pill" id="aiModeStatusBadge">⚪ 離線</span>
+            </button>
           </div>
 
-          <!-- 第一步引導：未選大方向時顯示 -->
-          <div id="domainSelectHint" class="domain-select-hint">
-            <span class="hint-pulse-dot"></span>
-            <span>👆 請先點選上方其中一項人生課題，為您展開專屬困局微情境</span>
+          <!-- ================= 模式一：傳世古籍容器 (Classic Container) ================= -->
+          <div id="classicModeContainer" class="main-mode-container">
+            <div id="domainsGrid" class="domains-grid">
+              <!-- 由 js 動態渲染 7 大領域 -->
+            </div>
+
+            <!-- 第一步引導：未選大方向時顯示 -->
+            <div id="domainSelectHint" class="domain-select-hint">
+              <span class="hint-pulse-dot"></span>
+              <span>👆 請先點選上方其中一項人生課題，為您展開專屬困局微情境</span>
+            </div>
+
+            <!-- 第二階段：困局細分微情境 (選取大領域後流暢滑入展開) -->
+            <div id="scenariosSection" class="scenarios-section hidden">
+              <div class="scenarios-container">
+                <div class="scenarios-title" id="scenariosTitle">❖ 困局細分微情境（精準對焦命運指引）：</div>
+                <div id="scenarioChips" class="scenario-chips">
+                  <!-- 由 js 動態渲染微情境標籤 -->
+                </div>
+              </div>
+
+              <!-- 古籍模式下的心念補充框 (純淨典雅，補充分類不足) -->
+              <div class="classic-inquiry-box" id="classicInquiryBox">
+                <div class="inquiry-header-row">
+                  <div class="inquiry-title-wrap">
+                    <span class="inquiry-icon">✍️</span>
+                    <span class="inquiry-title">心念具象化 · 困惑補充備註</span>
+                    <span class="inquiry-optional-tag">選填</span>
+                  </div>
+                </div>
+                <div class="inquiry-input-wrapper">
+                  <input type="text" id="customInquiryInput" class="custom-inquiry-input" placeholder="💬 若上方標籤未盡全意，可在心底默念或在此寫下一兩句牽掛，神明將感應您的心念印記..." />
+                  <button type="button" id="clearInquiryBtn" class="clear-inquiry-btn" title="清空心念" style="display: none;">✕</button>
+                </div>
+                <div class="inquiry-sub-hint">
+                  <span>📜 您輸入的心念將作為向神明稟告的心願印記，並由經典古籍籤詩為您解惑指引</span>
+                </div>
+              </div>
+
+              <!-- 古籍模式摘要欄與下一步 -->
+              <div class="inquiry-summary-bar">
+                <div>
+                  <span style="color: #9ca3af; font-size: 13px;">目前鎖定困惑：</span>
+                  <strong id="selectedInquiryBadge" class="gold-text serif" style="font-size: 15px; margin-left: 6px;">請選取人生方向與微情境</strong>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                  <button id="slice1BackBtn" class="btn-secondary" style="padding: 10px 20px;">
+                    ← 靜心頁
+                  </button>
+                  <button id="slice1NextBtn" class="btn-sacred" style="padding: 12px 32px; font-size: 15px;">
+                    <span>確認困惑，挑選神明導師 ➔</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- 第二階段：困局細分微情境 (選取大領域後流暢滑入展開) -->
-          <div id="scenariosSection" class="scenarios-section hidden">
-            <div class="scenarios-container">
-              <div class="scenarios-title" id="scenariosTitle">❖ 困局細分微情境（精準對焦命運指引）：</div>
-              <div id="scenarioChips" class="scenario-chips">
-                <!-- 由 js 動態渲染微情境標籤 -->
+          <!-- ================= 模式二：AI 直問容器 (AI Direct Container) ================= -->
+          <div id="aiModeContainer" class="main-mode-container hidden">
+            <div class="ai-direct-flow-card">
+              
+              <!-- 神殿主機狀態 Banner -->
+              <div class="host-status-banner" id="hostStatusBanner">
+                <div class="banner-status-icon" id="bannerStatusIcon">⚪</div>
+                <div class="banner-status-info">
+                  <div class="banner-status-title" id="bannerStatusTitle">神殿專屬主機狀態檢測中...</div>
+                  <div class="banner-status-desc" id="bannerStatusDesc">若神殿專屬 AI 主機在線，將自動開放免費深度解籤；若離線，您可自備 Google Gemini 金鑰解鎖。</div>
+                </div>
               </div>
-            </div>
 
-            <!-- 自訂心境輸入框 (選填) -->
-            <div class="custom-inquiry-box">
-              <input type="text" id="customInquiryInput" class="custom-inquiry-input" placeholder="💬 亦可於此寫下您此刻心中最牽掛的一句話或具體人事物（選填）..." />
-            </div>
+              <!-- Google Gemini 自備金鑰區 (BYOK) -->
+              <div class="gemini-byok-section" id="geminiByokSection">
+                <div class="section-badge-header">
+                  <span class="badge-dot-gemini"></span>
+                  <span class="section-badge-title">🔷 自備 Google Gemini 金鑰（個人專屬 AI 核心）</span>
+                </div>
+                <div class="engine-desc-row">
+                  <p>✨ <strong>免開機、零等待</strong>：填入您在 Google 官方申請的免費 API Key，即可在任何裝置隨時解鎖 AI 深度神諭解籤。</p>
+                </div>
+                <div class="engine-input-row">
+                  <label for="geminiApiKeyInput">Gemini API Key：<span style="color:#ef4444;">*</span></label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="geminiApiKeyInput" placeholder="請貼上您的 Google AI Studio API Key (AIzaSy...)" autocomplete="off" />
+                    <button type="button" id="toggleApiKeyVisibilityBtn" class="btn-toggle-eye" onclick="window.toggleApiKeyVisibility(event)" title="顯示/隱藏金鑰以利校對" aria-label="切換金鑰顯示">
+                      <span id="apiKeyEyeIcon">👁️</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="engine-input-row" style="margin-top: 8px;">
+                  <label for="geminiModelInput">AI Model 名稱：<span style="color:#ef4444;">*</span></label>
+                  <input type="text" id="geminiModelInput" list="geminiModelDatalist" placeholder="例如：gemini-1.5-flash 或 gemini-2.0-flash" autocomplete="off" />
+                  <datalist id="geminiModelDatalist">
+                    <option value="gemini-1.5-flash">
+                    <option value="gemini-2.0-flash">
+                    <option value="gemini-1.5-pro">
+                    <option value="gemini-2.5-flash">
+                  </datalist>
+                </div>
+                <div class="model-quick-pills">
+                  <span style="font-size: 11px; color: #9ca3af;">常用推薦點擊代入：</span>
+                  <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-1.5-flash'">⚡ gemini-1.5-flash (推薦)</button>
+                  <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-2.0-flash'">🚀 gemini-2.0-flash</button>
+                  <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-1.5-pro'">🧠 gemini-1.5-pro</button>
+                </div>
+                <div style="display: flex; gap: 8px; margin: 10px 0 12px 0; justify-content: flex-end; flex-wrap: wrap;">
+                  <button type="button" id="testGeminiKeyBtn" class="btn-sub-action-secondary">⚡ 測試連線</button>
+                  <button type="button" id="saveGeminiKeyBtn" class="btn-sub-action">💾 儲存並啟用金鑰與模型</button>
+                  <button type="button" id="clearGeminiKeyBtn" class="btn-sub-action-danger">🗑️ 清除金鑰與模型</button>
+                </div>
+                <div id="geminiTestFeedback" style="font-size: 12.5px; margin: -4px 0 10px 0; display: none;"></div>
+                <div class="privacy-guarantee-box">
+                  <span class="lock-icon">🔒</span>
+                  <span><strong>端對端隱私承諾</strong>：本站為純前端靜態架構，您的金鑰僅儲存在您個人的本地瀏覽器，直接與 Google 官方伺服器通訊，站方絕對無法取得或儲存您的任何私鑰。</span>
+                </div>
+                <div class="free-key-guide-link">
+                  <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">
+                    👉 點此前往 Google AI Studio 免費領取個人 API Key（1分鐘搞定，完全免費免綁信用卡）↗
+                  </a>
+                </div>
+              </div>
 
-            <div class="inquiry-summary-bar">
-              <div>
-                <span style="color: #9ca3af; font-size: 13px;">目前鎖定困惑：</span>
-                <strong id="selectedInquiryBadge" class="gold-text serif" style="font-size: 15px; margin-left: 6px;">請選取人生方向與微情境</strong>
+              <!-- 雙引擎自主選擇器 (當神殿主機與 Gemini 同時可用時自由二選一) -->
+              <div class="ai-engine-selector-box" id="aiEngineSelectorBox">
+                <div class="engine-selector-header">
+                  <span class="engine-selector-title">❖ 當前指派運算核心：</span>
+                  <span class="engine-selector-note" id="engineSelectorNote">（已自動對焦最優可用核心，可點擊自由切換）</span>
+                </div>
+                <div class="engine-radio-group">
+                  <button type="button" class="engine-choice-btn" id="choiceHostAi" onclick="window.selectAiEngine('host')">
+                    <span class="choice-indicator-dot dot-offline" id="choiceHostDot"></span>
+                    <div class="choice-info">
+                      <span class="choice-name">🟢 神殿專屬主機 (Ollama)</span>
+                      <span class="choice-sub" id="choiceHostSub">檢測中...</span>
+                    </div>
+                  </button>
+                  <button type="button" class="engine-choice-btn" id="choiceGeminiAi" onclick="window.selectAiEngine('gemini')">
+                    <span class="choice-indicator-dot dot-offline" id="choiceGeminiDot"></span>
+                    <div class="choice-info">
+                      <span class="choice-name">🔷 個人 Google Gemini</span>
+                      <span class="choice-sub" id="choiceGeminiSub">未填金鑰</span>
+                    </div>
+                  </button>
+                </div>
               </div>
-              <div style="display: flex; gap: 12px;">
-                <button id="slice1BackBtn" class="btn-secondary" style="padding: 10px 20px;">
-                  ← 靜心頁
-                </button>
-                <button id="slice1NextBtn" class="btn-sacred" style="padding: 12px 32px; font-size: 15px;">
-                  <span>確認困惑，挑選神明導師 ➔</span>
-                </button>
+
+              <!-- AI 專屬提問大輸入框 (免選分類，直奔核心) -->
+              <div class="ai-question-box">
+                <div class="inquiry-header-row">
+                  <div class="inquiry-title-wrap">
+                    <span class="inquiry-icon">🔮</span>
+                    <span class="inquiry-title">AI 精準神諭提問 · 凝神入定</span>
+                    <span class="inquiry-required-tag">免選分類 · 自由暢問</span>
+                  </div>
+                </div>
+                <div class="inquiry-input-wrapper">
+                  <textarea id="aiCustomInquiryInput" class="custom-inquiry-textarea" rows="4" placeholder="💬 請誠心寫下您此刻心中最牽掛的人事物、具體困境或心中的抉擇（例：我與另一半交往三年，近期因婚期產生分歧，該堅持己見還是各退一步？）..."></textarea>
+                </div>
+                <div class="inquiry-sub-hint">
+                  <span id="aiInquiryHintText">✨ 神明將依據您的具體提問、挑選的神祇神性與擲筊結果，為您現場生成專屬深度解讀！</span>
+                </div>
               </div>
+
+              <!-- AI 模式摘要欄與下一步 -->
+              <div class="inquiry-summary-bar">
+                <div>
+                  <span style="color: #9ca3af; font-size: 13px;">目前問事心念：</span>
+                  <strong id="aiSelectedInquiryBadge" class="gold-text serif" style="font-size: 15px; margin-left: 6px;">AI 靈能現場精準對焦</strong>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                  <button id="slice1AiBackBtn" class="btn-secondary" style="padding: 10px 20px;">
+                    ← 靜心頁
+                  </button>
+                  <button id="slice1AiNextBtn" class="btn-sacred" style="padding: 12px 32px; font-size: 15px;">
+                    <span>確認心念，挑選神明導師 ➔</span>
+                  </button>
+                </div>
+              </div>
+
             </div>
           </div>
         </section>
@@ -146,6 +306,27 @@
             <div class="step-badge">第二幕 · 萬神殿堂</div>
             <h3 class="step-heading serif">叩問世界文明 · 感召守護導師</h3>
             <p class="step-caption">請先選取您最渴望感召的古老文明體系，為您開啟該神殿的 24 位智慧守護神：</p>
+          </div>
+
+          <!-- 頂部全域隨機神明感召卡 (免挑文明 · 跨 17 文明宿命盲選) -->
+          <div class="global-random-deity-banner" id="globalRandomDeityBox">
+            <div class="random-banner-info">
+              <div class="random-banner-title-row">
+                <span class="random-icon">🎲</span>
+                <h4 class="serif gold-text random-title">宿命盲選 · 跨文明全域隨機感召</h4>
+                <span class="random-tag">天命牽引 · 免挑文明</span>
+              </div>
+              <p class="random-banner-desc">
+                不想手動挑選文明？誠心凝神，讓宇宙靈能從全球 17 大文明（408 尊神明）中，為您牽引此刻最具緣分的守護神祇。
+              </p>
+            </div>
+            <button type="button" id="randomGlobalDeityBtn" class="btn-sacred-random">
+              <span>🎲 宿命盲選 · 全球神明感召 ➔</span>
+            </button>
+          </div>
+
+          <div class="pantheon-divider-text">
+            <span>❖ 或者由下方 17 大世界經典文明中，自選專屬智慧神殿 ❖</span>
           </div>
 
           <!-- 17 大世界經典文明矩陣 (無水平捲軸，整齊平鋪) -->
@@ -185,7 +366,7 @@
                 <span>← 返回修改課題</span>
               </button>
               <button id="randomDeityBtn" class="btn-secondary" style="border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1);">
-                <span>🎲 命中注定 · 隨機神明感召</span>
+                <span id="randomCultureDeityBtnText">🎲 殿堂緣分 · 在【此文明】24 尊神祇隨機感召</span>
               </button>
               <button id="slice2NextBtn" class="btn-sacred" style="padding: 12px 32px; font-size: 15px;">
                 <span>✨ 選擇此尊神祇 ➔</span>
@@ -816,9 +997,9 @@
 
   <!-- 載入模組化腳本 -->
   <script src="js/sound.js?v=22.0"></script>
-  <script src="js/data.js?v=22.0"></script>
+  <script src="js/data.js?v=33.0"></script>
   <script src="js/canvas-poster.js?v=22.0"></script>
-  <script src="js/app.js?v=22.0"></script>
+  <script src="js/app.js?v=33.0"></script>
 
 </body>
 </html>

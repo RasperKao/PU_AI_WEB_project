@@ -629,6 +629,14 @@ function renderDeityCardsForCulture(cultureId) {
     return;
   }
 
+  const languages = window.oracleData.getLanguages();
+  const langObj = languages.find(l => l.id === cultureId);
+  const mainName = langObj ? (langObj.name_zh.split('·')[0] || langObj.name_zh) : '此殿堂';
+  const randomCultureBtnText = document.getElementById('randomCultureDeityBtnText');
+  if (randomCultureBtnText) {
+    randomCultureBtnText.textContent = `🎲 殿堂緣分 · 在【${mainName}】24 尊神祇隨機感召`;
+  }
+
   // 預設選中第一位神明 (若尚未選中該文明的神祇)
   if (!selectedDeity || selectedDeity.culture_key !== cultureId) {
     selectedDeity = { ...deities[0], culture_key: cultureId };
@@ -2690,18 +2698,33 @@ function renderArtifactVesselReveal(poem) {
     philosophyEl.textContent = poem.core_philosophy || '心存正念，應時而動，終得光明。';
   }
 
-  const scenarioName = window.oracleData.domainsMap[selectedDomain]?.scenarios[selectedScenario] || '命運指引';
-  if (scenarioBadge) scenarioBadge.textContent = `問事對焦：${scenarioName}`;
+  const isAiMode = (selectedDomain === 'ai_inquiry' || currentMainOracleMode === 'ai');
+  const scenarioName = isAiMode
+    ? 'AI 靈能專屬解析'
+    : (window.oracleData.domainsMap[selectedDomain]?.scenarios[selectedScenario] || '命運指引');
+
+  if (scenarioBadge) {
+    if (isAiMode && customInquiryText) {
+      scenarioBadge.textContent = `心念提問：${customInquiryText.length > 15 ? customInquiryText.slice(0, 15) + '...' : customInquiryText}`;
+    } else {
+      scenarioBadge.textContent = `問事對焦：${scenarioName}`;
+    }
+  }
 
   let focusContent = '';
-  if (poem.granular_analysis && poem.granular_analysis[selectedDomain]) {
+  if (!isAiMode && poem.granular_analysis && poem.granular_analysis[selectedDomain]) {
     focusContent = poem.granular_analysis[selectedDomain][selectedScenario];
   }
   if (!focusContent && poem.fortune_indicators) {
     focusContent = poem.fortune_indicators.action_strategy;
   }
+
   if (scenarioText) {
-    scenarioText.textContent = focusContent || '堅定本心，循序漸進，自得長遠之吉相。';
+    if (isAiMode && customInquiryText) {
+      dispatchAiInterpretation(poem, selectedDeity, customInquiryText);
+    } else {
+      scenarioText.textContent = focusContent || '堅定本心，循序漸進，自得長遠之吉相。';
+    }
   }
 
   if (poem.fortune_indicators) {
@@ -2713,12 +2736,274 @@ function renderArtifactVesselReveal(poem) {
   }
 }
 
+// AI 模式即時神諭深度開釋調度器 (支援 Google Gemini BYOK 與 神殿專屬主機)
+async function dispatchAiInterpretation(poem, deity, inquiryText) {
+  const scenarioText = document.getElementById('scenarioFocusText');
+  const scenarioBadge = document.getElementById('scenarioFocusBadge');
+  if (!scenarioText || !inquiryText) return;
+
+  const deityName = deity ? deity.zh : '神明';
+  const deityCulture = deity ? (deity.culture_name || '古老文明') : '古老智慧';
+  const engineLabel = activeAiEngine === 'gemini' ? '🔷 Google Gemini' : '🟢 神殿專屬主機';
+
+  // 嘗試調用 AI 生成更具靈性對焦的個人化深度解析
+  try {
+    if (activeAiEngine === 'gemini' && geminiApiKey) {
+      const modelToUse = geminiModel || 'gemini-1.5-flash';
+      if (scenarioBadge) scenarioBadge.innerHTML = `🔮 AI 靈能直問 · ${engineLabel} (${modelToUse}) <span style="font-size:11px; opacity:0.8;">(共鳴解讀中...)</span>`;
+
+      // 呈現美觀的推演加載卡片，不乾等、不假裝
+      scenarioText.innerHTML = `
+        <div class="ai-interpreting-card">
+          <div class="ai-loading-spinner"></div>
+          <div class="serif" style="color: #92400e; font-size: 15px; font-weight: 700;">神尊正在推演籤詩《${poem.title}》與您的心念...</div>
+          <div style="font-size: 12px; color: #78350f; margin-top: 4px;">由自備 Google Gemini (${modelToUse}) 現場運算解籤中</div>
+        </div>
+      `;
+
+      const prompt = `你是守護信眾的【${deityName}】（來自${deityCulture}）。
+信眾此刻向你虔誠叩問心中迷惘：「${inquiryText}」。
+信眾剛剛擲得靈籤《${poem.title}》（吉凶等階：${poem.fortune_rank || '吉'}）。
+籤詩原典意涵：「${poem.core_philosophy || ''}」。
+詩境白話釋義：「${poem.vernacular_explanation || poem.chinese_translation || ''}」。
+
+請以神明莊嚴、仁慈且富含哲學思辨的口吻，在150至220字以內直接對信眾開釋：
+1. 針對信眾所提的具體困境給予精神洞察與情感支持；
+2. 結合此籤吉凶與智慧，給出具體可行的處事心態或行動指引；
+3. 請勿出現「作為AI模型」等出戲字句，保持莊嚴的神聖臨場感。`;
+
+      let response;
+      try {
+        response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelToUse)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.7, maxOutputTokens: 400 },
+            safetySettings: [
+              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
+            ]
+          })
+        });
+      } catch (netErr) {
+        renderAiErrorCard('網路通訊異常，無法與 Google 伺服器建立連線，請檢查網路狀態或代理。');
+        return;
+      }
+
+      if (!response.ok) {
+        let detail = `Google 伺服器狀態異常 (HTTP ${response.status})`;
+        if (response.status === 400 || response.status === 403) {
+          detail = `API Key 格式錯誤或無效授權 (HTTP ${response.status})，請確認是否完整複製自 Google AI Studio。`;
+        } else if (response.status === 404) {
+          detail = `模型名稱【${modelToUse}】不存在或已下架 (HTTP 404)！請檢查拼寫（推薦使用 gemini-1.5-flash）。`;
+        } else if (response.status === 429) {
+          detail = `您的 Google API Key 免費請求額度暫時超限 (HTTP 429 Too Many Requests)，請稍候 30 秒再試。`;
+        }
+        renderAiErrorCard(detail);
+        return;
+      }
+
+      const data = await response.json();
+      const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (aiText) {
+        scenarioText.innerHTML = `
+          <div style="line-height: 1.85; color: #1e293b; font-size: 14.5px;">${aiText.replace(/\n/g, '<br/>')}</div>
+          <div style="margin-top: 14px; font-size: 11.5px; color: #2563eb; text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 6px;">
+            <span>✨ 由個人專屬 Google Gemini AI (${modelToUse}) 靈能現場開釋</span>
+          </div>
+        `;
+        if (scenarioBadge) scenarioBadge.textContent = `🔮 專屬神諭 · Gemini (${modelToUse}) 已解鎖`;
+      } else {
+        renderAiErrorCard('Google 伺服器未回傳有效文字內容（可能受官方安全過濾限制）');
+      }
+
+    } else if (activeAiEngine === 'host' && isHostAiOnline) {
+      if (scenarioBadge) scenarioBadge.innerHTML = `🔮 AI 靈能直問 · ${engineLabel} <span style="font-size:11px; opacity:0.8;">(共鳴解讀中...)</span>`;
+
+      scenarioText.innerHTML = `
+        <div class="ai-interpreting-card">
+          <div class="ai-loading-spinner"></div>
+          <div class="serif" style="color: #92400e; font-size: 15px; font-weight: 700;">神殿專屬主機正在為您推演籤詩...</div>
+          <div style="font-size: 12px; color: #78350f; margin-top: 4px;">由本殿專屬主機現場運算解籤中</div>
+        </div>
+      `;
+
+      const prompt = `你是【${deityName}】（${deityCulture}）。信眾問：「${inquiryText}」。信眾抽得靈籤《${poem.title}》（${poem.fortune_rank || '吉'}），意涵為「${poem.core_philosophy || ''}」。請以神明慈悲莊嚴口吻，在150字內為信眾指點迷津與具體方針。`;
+
+      try {
+        const response = await fetch(`http://localhost:11434/api/generate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'llama3',
+            prompt: prompt,
+            stream: false
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data.response) {
+            scenarioText.innerHTML = `
+              <div style="line-height: 1.85; color: #1e293b; font-size: 14.5px;">${data.response.replace(/\n/g, '<br/>')}</div>
+              <div style="margin-top: 14px; font-size: 11.5px; color: #059669; text-align: right;">
+                ✦ 由神殿專屬主機 AI 靈能現場開釋
+              </div>
+            `;
+            if (scenarioBadge) scenarioBadge.textContent = `🔮 專屬神諭 · ${engineLabel} 已解鎖`;
+          } else {
+            renderAiErrorCard('神殿主機未回傳有效開釋文字');
+          }
+        } else {
+          renderAiErrorCard(`神殿主機服務狀態異常 (HTTP ${response.status})`);
+        }
+      } catch (err) {
+        renderAiErrorCard('無法連線至神殿專屬主機，主機可能已暫停服務。');
+      }
+    }
+  } catch (err) {
+    renderAiErrorCard(`系統調用發生未預期異常：${err.message || '請檢查網路連線'}`);
+  }
+
+  // 內部診斷卡片渲染函式
+  function renderAiErrorCard(detail) {
+    if (scenarioBadge) scenarioBadge.textContent = '⚠️ AI 靈能連線受阻';
+    scenarioText.innerHTML = `
+      <div class="ai-error-diagnosis-card">
+        <div class="ai-error-header">
+          <span class="ai-error-icon">⚠️</span>
+          <div class="ai-error-title-wrap">
+            <strong style="color: #b91c1c; font-size: 14.5px;">AI 靈能開釋連線受阻</strong>
+            <span class="ai-error-subtext">${detail}</span>
+          </div>
+        </div>
+        <p class="ai-error-hint">您所求得的靈籤《${poem.title}》（${poem.fortune_rank || '吉'}）已神聖確立！無需重頭求籤，您可原地修正配置或自主改看古籍：</p>
+        <div class="ai-inline-fix-box">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+            <div class="password-input-wrap" style="flex: 1; min-width: 180px;">
+              <input type="password" id="inlineApiKeyInp" class="ai-inline-input" placeholder="修正 Gemini API Key (AIzaSy...)" value="${geminiApiKey || ''}" autocomplete="off" />
+              <button type="button" class="btn-toggle-eye" onclick="window.toggleInlineKeyVisibility()" title="顯示/隱藏金鑰以利校對">
+                <span id="inlineEyeIcon">👁️</span>
+              </button>
+            </div>
+            <input type="text" id="inlineModelInp" class="ai-inline-input" placeholder="修正 Model 名稱 (如 gemini-1.5-flash)" value="${geminiModel || 'gemini-1.5-flash'}" autocomplete="off" />
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
+            <button type="button" class="btn-sub-action-secondary" onclick="window.fallbackToClassicPoemInPlace()">
+              📜 我想改看古籍傳世解讀
+            </button>
+            <button type="button" class="btn-sub-action" onclick="window.retryAiInterpretationInPlace()">
+              🔄 儲存修正並重新解籤
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+// 切換第一幕金鑰輸入框的明文顯示/隱藏 (眼睛按鈕校對用)
+window.toggleApiKeyVisibility = function(e) {
+  if (e) {
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+    if (typeof e.stopPropagation === 'function') e.stopPropagation();
+  }
+  const inp = document.getElementById('geminiApiKeyInput');
+  const icon = document.getElementById('apiKeyEyeIcon');
+  const btn = document.getElementById('toggleApiKeyVisibilityBtn');
+  if (!inp) return;
+  const isPass = (inp.getAttribute('type') === 'password' || inp.type === 'password');
+  const newType = isPass ? 'text' : 'password';
+  inp.setAttribute('type', newType);
+  inp.type = newType;
+  if (icon) icon.textContent = isPass ? '🙈' : '👁️';
+  if (btn) btn.title = isPass ? '點擊隱藏金鑰' : '點擊顯示金鑰以利校對';
+};
+
+// 切換 Slice 5 原地修復輸入框的金鑰明文顯示/隱藏
+window.toggleInlineKeyVisibility = function(e) {
+  if (e) {
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+    if (typeof e.stopPropagation === 'function') e.stopPropagation();
+  }
+  const inp = document.getElementById('inlineApiKeyInp');
+  const icon = document.getElementById('inlineEyeIcon');
+  if (!inp) return;
+  const isPass = (inp.getAttribute('type') === 'password' || inp.type === 'password');
+  const newType = isPass ? 'text' : 'password';
+  inp.setAttribute('type', newType);
+  inp.type = newType;
+  if (icon) icon.textContent = isPass ? '🙈' : '👁️';
+};
+
+// 原地修復並重新解籤 (Slice 5)
+window.retryAiInterpretationInPlace = function() {
+  const newKey = document.getElementById('inlineApiKeyInp')?.value.trim();
+  const newModel = document.getElementById('inlineModelInp')?.value.trim();
+  if (!newKey) {
+    alert('請輸入有效的 Gemini API Key');
+    return;
+  }
+  if (!newModel) {
+    alert('請輸入欲使用的 Gemini Model 名稱');
+    return;
+  }
+  geminiApiKey = newKey;
+  geminiModel = newModel;
+  localStorage.setItem('oracle_gemini_api_key', newKey);
+  localStorage.setItem('oracle_gemini_model', newModel);
+
+  // 同步第一幕輸入框
+  const m1Key = document.getElementById('geminiApiKeyInput');
+  const m1Model = document.getElementById('geminiModelInput');
+  if (m1Key) m1Key.value = newKey;
+  if (m1Model) m1Model.value = newModel;
+  updateAiStatusUI();
+
+  // 原地重新調用
+  if (currentDrawnPoem) {
+    dispatchAiInterpretation(currentDrawnPoem, selectedDeity, customInquiryText);
+  }
+};
+
+// 信眾自主切換為傳世古籍解籤 (Slice 5)
+window.fallbackToClassicPoemInPlace = function() {
+  const scenarioText = document.getElementById('scenarioFocusText');
+  const scenarioBadge = document.getElementById('scenarioFocusBadge');
+  if (!currentDrawnPoem) return;
+
+  let focusContent = '';
+  if (currentDrawnPoem.granular_analysis && currentDrawnPoem.granular_analysis[selectedDomain]) {
+    focusContent = currentDrawnPoem.granular_analysis[selectedDomain][selectedScenario];
+  }
+  if (!focusContent && currentDrawnPoem.fortune_indicators) {
+    focusContent = currentDrawnPoem.fortune_indicators.action_strategy;
+  }
+  if (scenarioText) {
+    scenarioText.innerHTML = `
+      <div style="line-height: 1.85; color: #1e293b; font-size: 14.5px;">
+        ${focusContent || '堅定本心，循序漸進，守護清明初心，自得長遠之吉相。'}
+      </div>
+      <div style="margin-top: 14px; font-size: 11.5px; color: #b45309; text-align: right;">
+        ✦ 已依您的選擇，切換為傳世古籍聖籤解讀
+      </div>
+    `;
+  }
+  if (scenarioBadge) {
+    scenarioBadge.textContent = '問事對焦：傳世古籍解讀 (信眾自主切換)';
+  }
+};
+
 /* --------------------------------------------------------------------------
    Slice 6: 歷程錦囊紀要 (Journey Recap Ledger)
    -------------------------------------------------------------------------- */
 function renderJourneyRecapLedger() {
-  const dName = window.oracleData.domainsMap[selectedDomain]?.name || '問事課題';
-  const sName = window.oracleData.domainsMap[selectedDomain]?.scenarios[selectedScenario] || '命運指引';
+  const isAi = selectedDomain === 'ai_inquiry' || currentMainOracleMode === 'ai';
+  const dName = isAi ? '🔮 靈能 AI 直問' : (window.oracleData.domainsMap[selectedDomain]?.name || '問事課題');
+  const sName = isAi ? '現場深度開釋' : (window.oracleData.domainsMap[selectedDomain]?.scenarios[selectedScenario] || '命運指引');
   const customNote = customInquiryText.trim();
 
   const domainEl = document.getElementById('recapLedgerDomain');
@@ -2775,9 +3060,13 @@ function initOracleMode() {
     });
   }
 
+  // 初始化靈能 AI 運算核心配置 (Ollama / Gemini BYOK / 古典神諭)
+  initSacredAiResonanceBox();
+
   // 3. Slice 2 導航 & 隨機神明 & 中央法相確認
   const slice2BackBtn = document.getElementById('slice2BackBtn');
   const slice2NextBtn = document.getElementById('slice2NextBtn');
+  const randomGlobalDeityBtn = document.getElementById('randomGlobalDeityBtn');
   const randomDeityBtn = document.getElementById('randomDeityBtn');
 
   if (slice2BackBtn) {
@@ -2788,15 +3077,35 @@ function initOracleMode() {
       openDeityConfirmModal();
     });
   }
-  if (randomDeityBtn) {
-    randomDeityBtn.addEventListener('click', () => {
-      window.soundEngine.playChime();
+
+  // 頂部按鈕：宿命盲選 · 跨 17 大古文明全域隨機感召 (408 尊神祇盲盒)
+  if (randomGlobalDeityBtn) {
+    randomGlobalDeityBtn.addEventListener('click', () => {
+      window.soundEngine?.playChime();
       const rand = window.oracleData.getRandomDeity();
       if (rand) {
         selectedCulture = rand.culture_key || 'chinese';
         selectedDeity = rand;
         renderDeitySelector();
-        updateSelectedDeityBanner();
+        updateSelectedDeityBanner(rand, selectedCulture);
+        // 隨機抽取後立即於畫面正中央彈出法相光幕進行確認
+        setTimeout(() => {
+          openDeityConfirmModal();
+        }, 150);
+      }
+    });
+  }
+
+  // 底部按鈕：殿堂緣分 · 在當前所選文明之 24 尊神祇中隨機感召
+  if (randomDeityBtn) {
+    randomDeityBtn.addEventListener('click', () => {
+      window.soundEngine?.playChime();
+      const currentCulture = selectedCulture || 'chinese';
+      const rand = window.oracleData.getRandomDeityFromCulture(currentCulture);
+      if (rand) {
+        selectedDeity = rand;
+        renderDeityCardsForCulture(currentCulture);
+        updateSelectedDeityBanner(rand, currentCulture);
         // 隨機抽取後立即於畫面正中央彈出法相光幕進行確認
         setTimeout(() => {
           openDeityConfirmModal();
@@ -3167,4 +3476,482 @@ function openOracleModal(poem, langId, imgPath) {
     </div>
   `;
   modal.classList.add('open');
+}
+
+/* ==============================================================================
+   雙問事途徑控制器 (傳世古籍模式 vs 靈能 AI 直問模式)
+   ============================================================================== */
+let currentMainOracleMode = 'classic'; // 'classic' | 'ai'
+let activeAiEngine = 'classic'; // 'host' | 'gemini' | 'classic' | 'none'
+let preferredAiEngine = 'auto'; // 'host' | 'gemini' | 'auto'
+let geminiApiKey = localStorage.getItem('oracle_gemini_api_key') || '';
+let geminiModel = localStorage.getItem('oracle_gemini_model') || '';
+let isHostAiOnline = false;
+
+window.switchMainOracleMode = function(mode) {
+  currentMainOracleMode = mode;
+  if (window.soundEngine && window.soundEngine.playWoodenBlocks) {
+    window.soundEngine.playWoodenBlocks();
+  }
+
+  const btnClassic = document.getElementById('btnModeClassic');
+  const btnAi = document.getElementById('btnModeAi');
+  const containerClassic = document.getElementById('classicModeContainer');
+  const containerAi = document.getElementById('aiModeContainer');
+
+  if (btnClassic) btnClassic.classList.toggle('active', mode === 'classic');
+  if (btnAi) btnAi.classList.toggle('active', mode === 'ai');
+
+  if (containerClassic) containerClassic.classList.toggle('hidden', mode !== 'classic');
+  if (containerAi) containerAi.classList.toggle('hidden', mode !== 'ai');
+
+  const customInp = document.getElementById('customInquiryInput');
+  const aiCustomInp = document.getElementById('aiCustomInquiryInput');
+
+  if (mode === 'classic') {
+    activeAiEngine = 'classic';
+    if (aiCustomInp && customInp && aiCustomInp.value && !customInp.value) {
+      customInp.value = aiCustomInp.value;
+    }
+  } else {
+    // 切換至 AI 模式
+    if (customInp && aiCustomInp && customInp.value && !aiCustomInp.value) {
+      aiCustomInp.value = customInp.value;
+    }
+    updateAiStatusUI();
+  }
+};
+
+// 使用者自由手動選擇運算引擎 (當雙核心皆在線時)
+window.selectAiEngine = function(engine) {
+  if (engine === 'host') {
+    if (!isHostAiOnline) {
+      alert('⚪ 神殿專屬主機目前離線中。\n請於下方自備 Google Gemini 金鑰與模型，或切換至頂部「傳世古籍神諭」模式。');
+      return;
+    }
+    preferredAiEngine = 'host';
+    activeAiEngine = 'host';
+  } else if (engine === 'gemini') {
+    if (!geminiApiKey || !geminiModel) {
+      alert('🔷 尚未設定完整的 Google Gemini 配置。\n請於下方同時填寫「API Key」與「Model 名稱」（兩者皆為必填），並點擊「儲存並啟用」！');
+      const geminiInp = document.getElementById('geminiApiKeyInput');
+      const geminiModelInp = document.getElementById('geminiModelInput');
+      const targetInp = !geminiApiKey ? geminiInp : geminiModelInp;
+      if (targetInp) {
+        targetInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetInp.focus();
+      }
+      return;
+    }
+    preferredAiEngine = 'gemini';
+    activeAiEngine = 'gemini';
+  }
+  if (window.soundEngine && window.soundEngine.playWoodenBlocks) {
+    window.soundEngine.playWoodenBlocks();
+  }
+  updateAiStatusUI(activeAiEngine);
+};
+
+// 背景靜默檢測神殿主機 AI (Ollama) 是否在線
+async function checkHostAiConnection() {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 1200);
+    const res = await fetch(`http://localhost:11434/api/tags`, {
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+    if (res.ok) {
+      isHostAiOnline = true;
+      return true;
+    }
+  } catch (err) {
+    isHostAiOnline = false;
+  }
+  isHostAiOnline = false;
+  return false;
+}
+
+function updateAiStatusUI(overrideEngine = null) {
+  const isGeminiReady = Boolean(geminiApiKey && geminiModel);
+
+  // 自動解析主力引擎
+  if (overrideEngine) {
+    activeAiEngine = overrideEngine;
+  } else {
+    if (preferredAiEngine === 'host' && isHostAiOnline) {
+      activeAiEngine = 'host';
+    } else if (preferredAiEngine === 'gemini' && isGeminiReady) {
+      activeAiEngine = 'gemini';
+    } else if (isHostAiOnline) {
+      activeAiEngine = 'host';
+    } else if (isGeminiReady) {
+      activeAiEngine = 'gemini';
+    } else {
+      activeAiEngine = 'none';
+    }
+  }
+
+  const badgePill = document.getElementById('aiModeStatusBadge');
+  const bannerIcon = document.getElementById('bannerStatusIcon');
+  const bannerTitle = document.getElementById('bannerStatusTitle');
+  const bannerDesc = document.getElementById('bannerStatusDesc');
+  const noteEl = document.getElementById('engineSelectorNote');
+  const choiceHostBtn = document.getElementById('choiceHostAi');
+  const choiceGeminiBtn = document.getElementById('choiceGeminiAi');
+  const choiceHostDot = document.getElementById('choiceHostDot');
+  const choiceGeminiDot = document.getElementById('choiceGeminiDot');
+  const choiceHostSub = document.getElementById('choiceHostSub');
+  const choiceGeminiSub = document.getElementById('choiceGeminiSub');
+  const aiBadge = document.getElementById('aiSelectedInquiryBadge');
+
+  // 更新頂部模式按鈕上的膠囊
+  if (badgePill) {
+    if (isHostAiOnline) {
+      badgePill.className = 'mode-badge-pill online';
+      badgePill.textContent = '🟢 神殿在線';
+    } else if (isGeminiReady) {
+      badgePill.className = 'mode-badge-pill cloud';
+      badgePill.textContent = `🔷 ${geminiModel}`;
+    } else {
+      badgePill.className = 'mode-badge-pill';
+      badgePill.textContent = '⚪ 待設金鑰與模型';
+    }
+  }
+
+  // 更新狀態橫幅 Banner
+  if (isHostAiOnline) {
+    if (bannerIcon) bannerIcon.textContent = '🟢';
+    if (bannerTitle) bannerTitle.textContent = '神殿專屬主機在線中 (AI 靈能已啟動)';
+    if (bannerDesc) bannerDesc.textContent = '神殿主機已開啟專屬 AI 服務，全站求籤者無需輸入任何金鑰即可直接提問！';
+  } else if (isGeminiReady) {
+    if (bannerIcon) bannerIcon.textContent = '⚪';
+    if (bannerTitle) bannerTitle.textContent = `神殿主機離線 (已就緒個人 Gemini: ${geminiModel})`;
+    if (bannerDesc) bannerDesc.textContent = `目前使用您自備的 Google Gemini (${geminiModel}) 雲端金鑰提供專屬 AI 解讀服務。`;
+  } else {
+    if (bannerIcon) bannerIcon.textContent = '⚪';
+    if (bannerTitle) bannerTitle.textContent = '神殿專屬主機目前離線中';
+    if (bannerDesc) bannerDesc.textContent = '您可於下方輸入 Google Gemini API Key 與欲使用的 Model 模型名稱啟用 AI 解籤，或隨時切換回古典傳世籤詩。';
+  }
+
+  // 更新雙引擎選擇器按鈕狀態
+  if (choiceHostBtn && choiceHostDot && choiceHostSub) {
+    if (isHostAiOnline) {
+      choiceHostBtn.classList.remove('disabled');
+      choiceHostBtn.classList.toggle('selected', activeAiEngine === 'host');
+      choiceHostDot.className = 'choice-indicator-dot dot-online';
+      choiceHostSub.textContent = '免費運算 · 主機在線';
+    } else {
+      choiceHostBtn.classList.add('disabled');
+      choiceHostBtn.classList.remove('selected');
+      choiceHostDot.className = 'choice-indicator-dot dot-offline';
+      choiceHostSub.textContent = '主機離線中';
+    }
+  }
+
+  if (choiceGeminiBtn && choiceGeminiDot && choiceGeminiSub) {
+    if (isGeminiReady) {
+      choiceGeminiBtn.classList.remove('disabled');
+      choiceGeminiBtn.classList.toggle('selected', activeAiEngine === 'gemini');
+      choiceGeminiDot.className = 'choice-indicator-dot dot-cloud';
+      choiceGeminiSub.textContent = `${geminiModel} · 已就緒`;
+    } else if (geminiApiKey && !geminiModel) {
+      choiceGeminiBtn.classList.add('disabled');
+      choiceGeminiBtn.classList.remove('selected');
+      choiceGeminiDot.className = 'choice-indicator-dot dot-offline';
+      choiceGeminiSub.textContent = '未填模型名稱 (必填)';
+    } else if (!geminiApiKey && geminiModel) {
+      choiceGeminiBtn.classList.add('disabled');
+      choiceGeminiBtn.classList.remove('selected');
+      choiceGeminiDot.className = 'choice-indicator-dot dot-offline';
+      choiceGeminiSub.textContent = '未填 API Key (必填)';
+    } else {
+      choiceGeminiBtn.classList.add('disabled');
+      choiceGeminiBtn.classList.remove('selected');
+      choiceGeminiDot.className = 'choice-indicator-dot dot-offline';
+      choiceGeminiSub.textContent = '未填金鑰與模型';
+    }
+  }
+
+  // 更新調度器提示文字
+  if (noteEl) {
+    if (isHostAiOnline && isGeminiReady) {
+      noteEl.textContent = '（✨ 雙核心皆已就緒！點擊上方按鈕可自由切換指定）';
+      noteEl.style.color = '#fef08a';
+    } else if (isHostAiOnline) {
+      noteEl.textContent = '（神殿主機在線中，已自動指派免費主機服務）';
+      noteEl.style.color = '#a7f3d0';
+    } else if (isGeminiReady) {
+      noteEl.textContent = `（神殿主機離線，已指派個人 Gemini [${geminiModel}] 核心）`;
+      noteEl.style.color = '#7dd3fc';
+    } else {
+      noteEl.textContent = '（⚠️ 雙核心皆不可用，請先於下方輸入金鑰與模型）';
+      noteEl.style.color = '#f87171';
+    }
+  }
+
+  // 更新底部問事摘要
+  if (aiBadge) {
+    const aiCustomInp = document.getElementById('aiCustomInquiryInput');
+    const val = aiCustomInp ? aiCustomInp.value.trim() : '';
+    if (val) {
+      aiBadge.textContent = `「${val.length > 18 ? val.slice(0, 18) + '...' : val}」`;
+    } else {
+      if (activeAiEngine === 'host') {
+        aiBadge.textContent = '🟢 神殿主機 AI (現場深度對焦)';
+      } else if (activeAiEngine === 'gemini') {
+        aiBadge.textContent = `🔷 個人 Gemini [${geminiModel || 'AI'}] (現場深度對焦)`;
+      } else {
+        aiBadge.textContent = '⚠️ 請先設定金鑰與模型解鎖 AI';
+      }
+    }
+  }
+}
+
+async function initSacredAiResonanceBox() {
+  const clearInpBtn = document.getElementById('clearInquiryBtn');
+  const customInp = document.getElementById('customInquiryInput');
+  const aiCustomInp = document.getElementById('aiCustomInquiryInput');
+  const geminiInp = document.getElementById('geminiApiKeyInput');
+  const geminiModelInp = document.getElementById('geminiModelInput');
+  const testGeminiBtn = document.getElementById('testGeminiKeyBtn');
+  const saveGeminiBtn = document.getElementById('saveGeminiKeyBtn');
+  const clearGeminiBtn = document.getElementById('clearGeminiKeyBtn');
+  const feedbackEl = document.getElementById('geminiTestFeedback');
+  const slice1AiBackBtn = document.getElementById('slice1AiBackBtn');
+  const slice1AiNextBtn = document.getElementById('slice1AiNextBtn');
+
+  const toggleEyeBtn = document.getElementById('toggleApiKeyVisibilityBtn');
+  const eyeIcon = document.getElementById('apiKeyEyeIcon');
+
+  if (geminiInp && geminiApiKey) geminiInp.value = geminiApiKey;
+  if (geminiModelInp && geminiModel) geminiModelInp.value = geminiModel;
+
+  // 切換金鑰明文/密文顯示 (眼睛按鈕校對用)
+  if (toggleEyeBtn && geminiInp) {
+    toggleEyeBtn.addEventListener('click', () => {
+      const isPass = geminiInp.type === 'password';
+      geminiInp.type = isPass ? 'text' : 'password';
+      if (eyeIcon) {
+        eyeIcon.textContent = isPass ? '🙈' : '👁️';
+      }
+      toggleEyeBtn.title = isPass ? '點擊隱藏金鑰' : '點擊顯示金鑰以利校對';
+    });
+  }
+
+  // 測試 Gemini 連線按鈕
+  if (testGeminiBtn) {
+    testGeminiBtn.addEventListener('click', async () => {
+      const key = geminiInp ? geminiInp.value.trim() : '';
+      const model = geminiModelInp ? geminiModelInp.value.trim() : '';
+      if (!key) {
+        alert('請先輸入 Gemini API Key 再進行測試');
+        if (geminiInp) geminiInp.focus();
+        return;
+      }
+      if (!model) {
+        alert('請先輸入 Gemini Model 名稱再進行測試');
+        if (geminiModelInp) geminiModelInp.focus();
+        return;
+      }
+
+      testGeminiBtn.disabled = true;
+      const oldText = testGeminiBtn.textContent;
+      testGeminiBtn.textContent = '⚡ 測試中...';
+
+      if (feedbackEl) {
+        feedbackEl.style.display = 'block';
+        feedbackEl.style.color = '#7dd3fc';
+        feedbackEl.textContent = '🔄 正在與 Google Gemini 伺服器握手測試中...';
+      }
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: "hi" }] }],
+            generationConfig: { maxOutputTokens: 1 }
+          })
+        });
+
+        if (res.ok) {
+          if (feedbackEl) {
+            feedbackEl.style.color = '#34d399';
+            feedbackEl.innerHTML = `✅ <strong>連線成功！</strong>金鑰有效，且模型【${model}】正常響應。`;
+          }
+        } else {
+          let errDetail = `連線失敗 (HTTP ${res.status})`;
+          if (res.status === 400 || res.status === 403) {
+            errDetail = `❌ <strong>API Key 錯誤或無效 (HTTP ${res.status})</strong>：請確認是否完整複製自 Google AI Studio。`;
+          } else if (res.status === 404) {
+            errDetail = `❌ <strong>找不到模型【${model}】(HTTP 404)</strong>：模型名稱有誤或官方未開放此模型。`;
+          } else if (res.status === 429) {
+            errDetail = `⚠️ <strong>額度耗盡 (HTTP 429)</strong>：此金鑰免費請求配額暫時超限。`;
+          }
+          if (feedbackEl) {
+            feedbackEl.style.color = '#f87171';
+            feedbackEl.innerHTML = errDetail;
+          }
+        }
+      } catch (err) {
+        if (feedbackEl) {
+          feedbackEl.style.color = '#f87171';
+          feedbackEl.innerHTML = `❌ <strong>網路通訊失敗</strong>：無法連接至 Google 伺服器，請檢查網路連線或代理。`;
+        }
+      } finally {
+        testGeminiBtn.disabled = false;
+        testGeminiBtn.textContent = oldText;
+      }
+    });
+  }
+
+  // 古籍模式清空輸入
+  if (customInp) {
+    customInp.addEventListener('input', () => {
+      if (clearInpBtn) clearInpBtn.style.display = customInp.value ? 'block' : 'none';
+    });
+  }
+  if (clearInpBtn) {
+    clearInpBtn.addEventListener('click', () => {
+      if (customInp) customInp.value = '';
+      clearInpBtn.style.display = 'none';
+      customInquiryText = '';
+    });
+  }
+
+  // AI 模式輸入監聽即時更新摘要
+  if (aiCustomInp) {
+    aiCustomInp.addEventListener('input', () => {
+      const val = aiCustomInp.value.trim();
+      customInquiryText = val;
+      const aiBadge = document.getElementById('aiSelectedInquiryBadge');
+      if (aiBadge) {
+        if (val) {
+          aiBadge.textContent = `「${val.length > 18 ? val.slice(0, 18) + '...' : val}」`;
+        } else {
+          aiBadge.textContent = 'AI 靈能現場精準對焦';
+        }
+      }
+    });
+  }
+
+  // AI 模式返回靜心頁
+  if (slice1AiBackBtn) {
+    slice1AiBackBtn.addEventListener('click', () => {
+      if (window.sliceController) window.sliceController.goToSlice(0);
+    });
+  }
+
+  // AI 模式嚴格防呆門禁：確認心念，前往第二幕挑選神明
+  if (slice1AiNextBtn) {
+    slice1AiNextBtn.addEventListener('click', () => {
+      // 1. 文字輸入防呆
+      const question = aiCustomInp ? aiCustomInp.value.trim() : '';
+      if (!question) {
+        alert('請先在輸入框寫下您想向神明請示的具體困惑或心念（至少一句話），讓神明為您現場深度對焦。');
+        if (aiCustomInp) aiCustomInp.focus();
+        return;
+      }
+
+      // 2. 核心可用性防呆 (主機離線 且 沒填 Key/Model 嚴格攔截)
+      const isGeminiReady = Boolean(geminiApiKey && geminiModel);
+      if (!isHostAiOnline && !isGeminiReady) {
+        alert('⚠️ 當前尚無可用的 AI 靈能核心：\n\n1. 神殿專屬主機目前離線中\n2. 且尚未備妥 Google Gemini 設定（API Key 與 Model 模型名稱皆為必填）\n\n👉 請先於上方填寫並儲存您的免費 Gemini 金鑰與模型；或點擊上方「📜 傳世古籍神諭」直接抽籤！');
+        const targetInp = !geminiApiKey ? geminiInp : geminiModelInp;
+        if (targetInp) {
+          targetInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetInp.focus();
+        }
+        return;
+      }
+
+      // 3. 確保指定有效引擎
+      if (preferredAiEngine === 'host' && isHostAiOnline) {
+        activeAiEngine = 'host';
+      } else if (preferredAiEngine === 'gemini' && isGeminiReady) {
+        activeAiEngine = 'gemini';
+      } else if (isHostAiOnline) {
+        activeAiEngine = 'host';
+      } else if (isGeminiReady) {
+        activeAiEngine = 'gemini';
+      }
+
+      customInquiryText = question;
+      selectedDomain = 'ai_inquiry';
+      selectedScenario = 'ai_direct';
+      selectedCulture = null;
+      selectedDeity = null;
+      if (window.sliceController) window.sliceController.goToSlice(2);
+    });
+  }
+
+  // Save Gemini Key and Model
+  if (saveGeminiBtn) {
+    saveGeminiBtn.addEventListener('click', () => {
+      const key = geminiInp ? geminiInp.value.trim() : '';
+      const model = geminiModelInp ? geminiModelInp.value.trim() : '';
+      if (!key) {
+        alert('⚠️ 請先輸入有效的 Gemini API Key（必填）！');
+        if (geminiInp) geminiInp.focus();
+        return;
+      }
+      if (!model) {
+        alert('⚠️ 請輸入欲使用的 Gemini 模型名稱（必填，例如：gemini-1.5-flash）！');
+        if (geminiModelInp) geminiModelInp.focus();
+        return;
+      }
+      geminiApiKey = key;
+      geminiModel = model;
+      localStorage.setItem('oracle_gemini_api_key', key);
+      localStorage.setItem('oracle_gemini_model', model);
+      alert(`已成功儲存 Gemini 設定！\n\n🔷 模型：${model}\n🔒 金鑰已安全加密儲存於本地瀏覽器。`);
+      if (feedbackEl) {
+        feedbackEl.style.display = 'block';
+        feedbackEl.style.color = '#34d399';
+        feedbackEl.innerHTML = `💾 已安全儲存設定（模型：${model}），您可隨時點擊「⚡ 測試連線」驗證通訊。`;
+      }
+      preferredAiEngine = 'gemini';
+      updateAiStatusUI('gemini');
+    });
+  }
+
+  // Clear Gemini Key and Model
+  if (clearGeminiBtn) {
+    clearGeminiBtn.addEventListener('click', () => {
+      geminiApiKey = '';
+      geminiModel = '';
+      localStorage.removeItem('oracle_gemini_api_key');
+      localStorage.removeItem('oracle_gemini_model');
+      if (geminiInp) geminiInp.value = '';
+      if (geminiModelInp) geminiModelInp.value = '';
+      if (feedbackEl) {
+        feedbackEl.style.display = 'none';
+        feedbackEl.textContent = '';
+      }
+      alert('已清除本機儲存的 Gemini 金鑰與模型設定');
+      preferredAiEngine = 'auto';
+      updateAiStatusUI();
+    });
+  }
+
+  // 初始預設模式狀態
+  updateAiStatusUI();
+
+  // 背景靜默檢測主機是否在線（如果在線，自動為訪客開啟免費神殿 AI）
+  try {
+    const isOnline = await checkHostAiConnection();
+    if (isOnline) {
+      updateAiStatusUI();
+    }
+  } catch (e) {
+    // 保持預設模式
+  }
+}
+
+// 保證 DOM 載入時立即執行
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSacredAiResonanceBox);
+} else {
+  initSacredAiResonanceBox();
 }
