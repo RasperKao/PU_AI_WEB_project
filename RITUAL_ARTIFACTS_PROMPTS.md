@@ -4,13 +4,13 @@
 > **使用說明**：
 > 1. 請直接將各文明的 **【Gemini 網頁版提示詞（中英雙語）】** 複製貼入 Gemini（選用 Imagen 3 圖像生成）。
 > 2. 提示詞皆已嚴格約束為：**「單體法器居中特寫、無背景雜物/純深色或透明背景、3D 高精緻神話遊戲法器、不帶文字框與邊框」**。
-> 3. **【重點覆蓋方式】**：在每個文明段落中，我皆已清楚標明**「📁 生成圖檔直接覆蓋路徑」**。在專案資料夾中已經為您建立了同名的佔位檔案，您在 Gemini 生成完下載後，直接儲存或拖曳進該路徑**「選擇覆蓋 (Overwrite)」**即可！
+> 3. **【重點覆蓋方式】**：所有 17 個文明的法器圖片檔案已直接建立在 `ritual_artifacts/` 目錄下（無子資料夾）。您在 Gemini 生成完下載圖片後，直接儲存或拖曳進 `ritual_artifacts/` **「覆蓋對應名稱的檔案」**即可！
 
 ---
 
 ## 01. 🇹🇼 台灣原住民族 (Indigenous Taiwan)
 * **神聖法器**：**【排灣祖靈琉璃雙蛇陶壺 ＋ 刺球占卜神竿】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/indigenous_taiwan/paiwan_pottery_jar.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/indigenous_taiwan/paiwan_pottery_jar.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/indigenous_taiwan.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/indigenous_taiwan.png)
 * **儀式意境**：向刻有百步蛇與太陽紋的古老陶壺叩問，陶壺口浮現青藍祖靈之光，刺球神竿導引天地靈氣。
 * **Gemini 生成提示詞**：
 ```text
@@ -21,7 +21,7 @@ A sacred indigenous Taiwanese Paiwan ancestral divination pottery jar, accompani
 
 ## 02. 🏮 中華道教與民間神祇 (Chinese Taoist & Folk)
 * **神聖法器**：**【紫檀雕龍靈籤筒 ＋ 硃砂紅木月牙聖筊一對】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/chinese/dragon_cylinder_blocks.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/chinese/dragon_cylinder_blocks.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/chinese.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/chinese.png)
 * **儀式意境**：深紅紫檀木籤筒內插滿燙金竹籤，案前擺放一對打磨圓潤的硃砂色月牙聖筊，神光繚繞。
 * **Gemini 生成提示詞**：
 ```text
@@ -32,7 +32,7 @@ A luxury Chinese Taoist temple divination set: an ornate dark rosewood cylinder 
 
 ## 03. ⛩️ 日本神道與神話 (Japanese Shinto)
 * **神聖法器**：**【手水舍御手洗神泉石槽 ＋ 浮水水占御神籤】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/japanese/shinto_chozuya_basin.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/japanese/shinto_chozuya_basin.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/japanese.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/japanese.png)
 * **儀式意境**：青石雕刻的注連繩水槽內注滿清澈神泉，水面漂浮著和紙御神籤，泉水激起金色與水藍漣漪。
 * **Gemini 生成提示詞**：
 ```text
@@ -43,7 +43,7 @@ A traditional Japanese Shinto sacred stone water basin (手水舍 / Chozuya) ado
 
 ## 04. 🏛️ 古希臘神祇 (Greek)
 * **神聖法器**：**【德爾菲阿波羅三腳青銅聖火鼎 ＋ 金色月桂葉】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/greek/delphi_tripod_brazier.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/greek/delphi_tripod_brazier.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/greek.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/greek.png)
 * **儀式意境**：德爾菲神殿的三足青銅火鼎，鼎內燃燒著阿波羅神聖金火，鼎旁散落著新鮮採摘的金色月桂葉。
 * **Gemini 生成提示詞**：
 ```text
@@ -54,7 +54,7 @@ The sacred bronze tripod brazier of Delphi from ancient Greek mythology, with el
 
 ## 05. ⚡ 北歐與日耳曼神話 (Norse & Germanic)
 * **神聖法器**：**【世界之樹梣木神聖盤 ＋ 發光古老盧恩符文石組】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/norse_german/yggdrasil_rune_board.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/norse_german/yggdrasil_rune_board.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/norse_german.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/norse_german.png)
 * **儀式意境**：由世界之樹梣木雕刻的古老北歐占卜圓盤，盤上刻有生命之樹紋理，散落著數枚雕刻著發光盧恩符文（Fehu, Ansuz, Tiwaz）的古老冰川岩石。
 * **Gemini 生成提示詞**：
 ```text
@@ -65,7 +65,7 @@ A Norse mythology divination altar set: an ancient round Yggdrasil ash wood cast
 
 ## 06. 🏺 古埃及九柱神 (Egyptian)
 * **神聖法器**：**【瑪亞特真理黃金天平 ＋ 鴕鳥正義羽毛 ＋ 聖甲蟲金轉盤】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/egyptian/maat_truth_scales.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/egyptian/maat_truth_scales.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/egyptian.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/egyptian.png)
 * **儀式意境**：青金石與純金打造的正義天平，一側托盤置放純白發光的瑪亞特真理羽毛，天平核心鑲嵌著綠松石聖甲蟲日輪。
 * **Gemini 生成提示詞**：
 ```text
@@ -76,7 +76,7 @@ The divine Egyptian Scales of Ma'at, crafted from solid polished gold and inlaid
 
 ## 07. 🦁 泛非約魯巴與伊法哲思 (West African Yoruba & Ifa)
 * **神聖法器**：**【伊法神聖雕花木盤 (Opon Ifa) ＋ 象牙叩擊棒 ＋ 16顆棕櫚堅果 (Ikin)】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/africa/opon_ifa_board.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/africa/opon_ifa_board.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/africa.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/africa.png)
 * **儀式意境**：邊緣雕刻埃舒（Eshu）面具與神聖幾何的圓形紅木占卜盤，盤面撒有淺色神聖木薯粉，盤旁配有精雕象牙叩擊杖與光潤的深色棕櫚堅果。
 * **Gemini 生成提示詞**：
 ```text
@@ -87,7 +87,7 @@ An authentic sacred West African Yoruba Opon Ifa divination tray carved from ric
 
 ## 08. 🌙 阿拉伯神話與蘇菲哲思 (Arabic & Sufi)
 * **神聖法器**：**【伊斯蘭黃金立體星盤 ＋ 星座齒輪天球儀】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/arabic/islamic_brass_astrolabe.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/arabic/islamic_brass_astrolabe.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/arabic.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/arabic.png)
 * **儀式意境**：由大馬士革工匠打造的高精度黃銅星盤，具有多層相互旋轉的星位網（Rete）與黃道十二宮刻度，鑲嵌紅寶石星點，旋轉間投射出星光軌跡。
 * **Gemini 生成提示詞**：
 ```text
@@ -98,7 +98,7 @@ A masterpiece Islamic Golden Age brass astrolabe (الأسطرلاب), intricate
 
 ## 09. 🦅 馬雅與阿茲特克 (Mesoamerica - Maya & Aztec)
 * **神聖法器**：**【泰茲卡特利波卡黑曜石神鏡 ＋ 翡翠算盤算珠】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/mesoamerica/obsidian_scrying_mirror.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/mesoamerica/obsidian_scrying_mirror.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/mesoamerica.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/mesoamerica.png)
 * **儀式意境**：火山玻璃打磨至極致平滑的深邃黑色圓形黑曜石鏡，邊框鑲嵌綠翡翠與金羽毛，鏡面如深淵倒映著彩虹般的神秘星霧。
 * **Gemini 生成提示詞**：
 ```text
@@ -109,7 +109,7 @@ An ancient Mesoamerican Aztec / Mayan obsidian scrying mirror (Tezcatlipoca's mi
 
 ## 10. 🏔️ 印加與安地斯 (Inca & Andean)
 * **神聖法器**：**【查卡納南十字神聖祭壇布 ＋ 神聖古柯葉 ＋ 結繩記事 (Quipu)】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/inca_quechua/chakana_coca_altar.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/inca_quechua/chakana_coca_altar.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/inca_quechua.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/inca_quechua.png)
 * **儀式意境**：色彩繽紛的安地斯幾何查卡納（Chakana）十字刺繡羊駝毛布，布上灑落三片象徵天、地、冥界（Hanan, Kay, Uku Pacha）的鮮綠古柯葉，一旁垂掛彩線結繩。
 * **Gemini 生成提示詞**：
 ```text
@@ -120,7 +120,7 @@ An ancient Inca divination ritual set: a sacred hand-woven Andean alpaca wool cl
 
 ## 11. 🪷 古印度與梵文哲思 (Sanskrit / Vedic)
 * **神聖法器**：**【吠陀九曜黃金曼陀羅占星盤 ＋ 降魔金剛鈴】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/sanskrit/vedic_jyotish_mandala.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/sanskrit/vedic_jyotish_mandala.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/sanskrit.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/sanskrit.png)
 * **儀式意境**：刻有吠陀九曜星宿（Navagraha）與幾何蓮花的圓形銅製曼陀羅盤，盤心鑲嵌黃金日輪，盤旁立有雕工精細的藏銀金剛法鈴。
 * **Gemini 生成提示詞**：
 ```text
@@ -131,7 +131,7 @@ A Vedic Sanskrit astrology divination mandala plate (Jyotish Yantra), cast in ag
 
 ## 12. 🔥 波斯祆教與神祇 (Persian & Zoroastrian)
 * **神聖法器**：**【阿塔什神聖永恆金火壇 ＋ 荷瑪神聖生命草飲金杯】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/persian/atash_fire_altar.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/persian/atash_fire_altar.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/persian.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/persian.png)
 * **儀式意境**：波斯古波斯波利斯宮殿風格的高足金火盆，燃燒著永恆光明火（Atash），火星如碎鑽躍動，金杯盛裝瓊漿映照天頂繁星。
 * **Gemini 生成提示詞**：
 ```text
@@ -142,7 +142,7 @@ An ancient Persian Zoroastrian sacred fire brazier (Atash Bahram) made of hammer
 
 ## 13. 👑 凱爾特與不列顛 (Celtic & English)
 * **神聖法器**：**【德魯伊歐甘樹曆刻文白樺木杖 ＋ 金槲寄生鐮刀】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/english/druid_ogham_staves.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/english/druid_ogham_staves.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/english.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/english.png)
 * **儀式意境**：雕刻著古老凱爾特歐甘字母（Ogham）的白樺木籤自鹿皮小袋中展開，旁側安放一把德魯伊採集聖草的月牙形金鐮刀，林間螢光繚繞。
 * **Gemini 生成提示詞**：
 ```text
@@ -153,7 +153,7 @@ A mystical Celtic Druidic divination set: several polished birch wood staves car
 
 ## 14. ⚜️ 法蘭西神話與亞瑟傳奇 (French & Arthurian)
 * **神聖法器**：**【阿瓦隆仙泉水晶聖杯 ＋ 皇家鳶尾金花輪盤】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/french/avalon_crystal_chalice.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/french/avalon_crystal_chalice.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/french.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/french.png)
 * **儀式意境**：由哥德式黃金與通透白水晶打造的聖杯，杯中泛起柔和的星光泉水，底座環繞著刻有皇家金鳶尾花的旋轉命運輪盤。
 * **Gemini 生成提示詞**：
 ```text
@@ -164,7 +164,7 @@ A legendary French Arthurian crystal holy grail chalice set in ornate Gothic fil
 
 ## 15. 🏛️ 古羅馬神話 (Italian / Roman)
 * **神聖法器**：**【西比爾女巫神諭羊皮紙金卷軸 ＋ 雙面雅努斯青銅指針盤】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/italian/sibylline_scroll_janus.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/italian/sibylline_scroll_janus.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/italian.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/italian.png)
 * **儀式意境**：古羅馬西比爾女巫的命運預言書卷，邊緣飾以金箔桂冠；中央配備雙面門神雅努斯（過去與未來）的青銅轉輪與日晷刻針。
 * **Gemini 生成提示詞**：
 ```text
@@ -175,7 +175,7 @@ An ancient Roman divination apparatus: an unrolled aged papyrus scroll with glow
 
 ## 16. ⚔️ 伊比利與西班牙 (Spanish & Iberian)
 * **神聖法器**：**【聖地牙哥朝聖黃金扇貝 ＋ 托萊多星盤羅盤】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/spanish/santiago_golden_scallop.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/spanish/santiago_golden_scallop.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/spanish.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/spanish.png)
 * **儀式意境**：雕有紅色聖地牙哥十字的厚重黃金扇貝殼，貝內盛放著晶瑩的朝聖水滴；旁邊放置著托萊多金屬工匠打造的航海與命運指南針。
 * **Gemini 生成提示詞**：
 ```text
@@ -186,7 +186,7 @@ A sacred Spanish Iberian divination set: a gleaming natural scallop shell overla
 
 ## 17. ❄️ 斯拉夫與俄羅斯神話 (Slavic & Russian)
 * **神聖法器**：**【火鳥金羽 ＋ 斯拉夫結界白樺木卜板】**
-* 📁 **生成圖檔直接覆蓋路徑**：[`ritual_artifacts/russian/firebird_feather_tablet.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/russian/firebird_feather_tablet.png)
+* 📁 **生成圖檔直接覆蓋此檔案**：[`ritual_artifacts/russian.png`](file:///c:/Users/WIN11/Desktop/靜宜全端網頁/PU_AI_WEB_project/ritual_artifacts/russian.png)
 * **儀式意境**：傳說中火鳥（Zhar-Ptitsa）掉落的赤金燃燒羽毛，靜置於刻有斯拉夫太陽旋輪（Kolovrat）的白樺木神聖卜板上，羽尖升起不滅暖光。
 * **Gemini 生成提示詞**：
 ```text
