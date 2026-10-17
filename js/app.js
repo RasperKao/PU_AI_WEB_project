@@ -1509,12 +1509,14 @@ function manifestDeity() {
     mandalaEl.innerHTML = getCulturalMandalaSvg(cultKey);
   }
 
-  // 2. 觸發著陸瞬間金色衝擊震波 (Landing Shockwave)
+  // 2. 觸發著陸瞬間金色衝擊震波 (Landing Shockwave，精準配合神祇著陸爆發)
   const shockwaveEl = document.getElementById('landingShockwave');
   if (shockwaveEl) {
     shockwaveEl.classList.remove('trigger-shockwave');
-    void shockwaveEl.offsetWidth; // 強制重繪
-    shockwaveEl.classList.add('trigger-shockwave');
+    setTimeout(() => {
+      void shockwaveEl.offsetWidth; // 強制重繪
+      shockwaveEl.classList.add('trigger-shockwave');
+    }, 850);
   }
 
   // 顯現顯聖降臨舞台（關閉祈禱與試煉）
@@ -1522,6 +1524,19 @@ function manifestDeity() {
 
   // 啟動 3D 游標全息傾斜互動
   setupDeityCard3DTilt();
+
+  // 重置複合神體與背景動畫，確保每次降臨都完整播放「天降登場 ＋ 背景綻放」
+  const compositeWrap = document.getElementById('deityCompositeWrap');
+  if (compositeWrap) {
+    compositeWrap.style.animation = 'none';
+    void compositeWrap.offsetWidth;
+    compositeWrap.style.animation = '';
+  }
+  if (bgImgEl) {
+    bgImgEl.style.animation = 'none';
+    void bgImgEl.offsetWidth;
+    bgImgEl.style.animation = '';
+  }
 
   // 判定 5 大神明屬性
   const element = getDeityElement(selectedDeity);
