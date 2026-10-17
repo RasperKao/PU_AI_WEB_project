@@ -40,15 +40,15 @@
   * **左側第 1 格**：【聖筊】一平朝上一凸朝上（一陽一陰，神明應允）。
   * **中間第 2 格**：【笑筊】雙平平面朝上（兩陽面朝上，神明微笑、主意未定）。
   * **右側第 3 格**：【陰筊/怒筊】雙圓凸面朝上（兩陰面朝上，背朝天，神明怒止示警）。
-* **Gemini / Midjourney 英文 Prompt**：
+* **Gemini / Midjourney 英文 Prompt (已實測完美驗證！)**：
 ```text
-A cinematic horizontal triptych composition with 3 equal side-by-side rectangular panels, epic fine art romanticism oil painting style of sacred Chinese cinnabar-red crescent wooden divination blocks (Poé 筊杯) resting on a radiant temple altar in three distinct divine outcomes:
+A cinematic horizontal triptych composition with 3 equal side-by-side vertical panels, epic fine art romanticism oil painting style of a pair of authentic Taiwanese hand-sized wooden crescent divination moon blocks (Poé 筊杯) resting naturally flat on a red silk altar table:
 
-Left Panel (Panel 1 - Sheng Poé 聖筊): Exactly one flat inner face turned up and one rounded convex outer face turned up, resting in perfect auspicious harmony, bathed in brilliant golden sunbeams and swirling fragrant incense smoke, signifying divine blessing.
-Center Panel (Panel 2 - Xiao Poé 笑筊): Both flat inner surfaces turned up facing the heavens (double flat faces), gently reflecting warm amber candlelight with subtle translucent mist, signifying the deity smiling in thought and amusement.
-Right Panel (Panel 3 - Yin Poé 陰筊): Both rounded convex outer surfaces turned up facing the heavens (double curved hump backs), resting heavily with solemn crimson shadows and subtle curling dark incense embers, signifying divine warning and rejection.
+Left Panel (Panel 1 - Sheng Poé 聖筊): Authentic hand-sized (10cm) crescent blocks lying flat due to gravity. Exactly one block lies flat on its curved back with its smooth flat face pointing up, and the other block lies flat face-down with its rounded lacquered back facing up, in perfect auspicious harmony with golden god-rays and incense smoke.
+Center Panel (Panel 2 - Xiao Poé 笑筊): Both hand-sized crescent blocks lie flat on their rounded backs, with both flat inner faces turned upwards towards the ceiling, reflecting soft amber candlelight and drifting sacred mist.
+Right Panel (Panel 3 - Yin Poé 陰筊): Both hand-sized crescent blocks lie face-down flat on the table, with both rounded convex backs facing upwards to heaven, deep solemn crimson shadows.
 
-All three panels share identical antique temple altar setting, rich impasto brushstrokes, glowing golden floating particles, and museum fine art quality. Clear clean division between 3 panels, no text, no watermark, not a photo, masterwork oil painting.
+Realistic normal hand-held size (palm-sized), naturally resting flat on the table, NOT giant sculptures, NOT standing vertically upright like horns, NOT oversized boats, delicate traditional craftsmanship, rich impasto oil painting, clean 3-panel split, no text, no watermark.
 ```
 
 ---
