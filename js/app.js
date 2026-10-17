@@ -1978,8 +1978,8 @@ function setupCulturalRitualArena() {
   if (presidingNameEl) presidingNameEl.textContent = deityName;
   if (presidingEnEl) presidingEnEl.textContent = (selectedDeity?.en || '').toUpperCase();
   if (cultureBadgeEl) {
-    const cObj = typeof CULTURE_CATEGORIES !== 'undefined' ? (CULTURE_CATEGORIES || []).find(c => c.id === cultKey) : null;
-    cultureBadgeEl.textContent = cObj?.name || cultKey;
+    const langObj = window.oracleData && window.oracleData.getLanguage(cultKey);
+    cultureBadgeEl.textContent = langObj ? langObj.name : (cultKey === 'chinese' ? '🏛️ 東方華夏' : cultKey.toUpperCase());
   }
   if (presidingRoleEl) {
     presidingRoleEl.textContent = `司職：${selectedDeity?.role || '光明神聖 · 智慧啟蒙'}`;
@@ -1993,7 +1993,7 @@ function setupCulturalRitualArena() {
   if (headingTitle) headingTitle.textContent = lore.heading;
   if (recapType) recapType.textContent = lore.artifactName;
   if (promptEl) promptEl.textContent = lore.prompt;
-  if (sealsLabel) sealsLabel.textContent = `${lore.sealName} (0/3)：`;
+  if (sealsLabel) sealsLabel.textContent = `${lore.sealName}進度 (已獲 0 / 需連獲 3)：`;
   if (responseIcon) responseIcon.textContent = '🕊️';
   if (statusText) statusText.textContent = '請屏息凝神，觸碰案前神器啟動天啟……';
 
@@ -2078,16 +2078,16 @@ async function handleDrawCandidatePoem() {
 
       if (responseIcon) responseIcon.textContent = '📜';
       if (guidanceWord) {
-        guidanceWord.textContent = `「【第 ${ritualCandidatePoem.id} 籤】已浮現案前。然天機深遠，汝須叩問神意三次（${lore.sealName}），若神意不合則須重抽！」`;
+        guidanceWord.textContent = `「【第 ${ritualCandidatePoem.id} 籤】已浮現案前。天機深遠，汝須擲筊叩問神意三次（${lore.sealName}），連續三聖方為天命真籤；若有不合則須重抽！」`;
       }
       if (statusText) {
-        statusText.innerHTML = `✦ 候選籤已至案前，請點擊按鈕進行 <span style="color:#fde047; font-weight:800;">第 1/3 次</span> 神聖叩問確認！`;
+        statusText.innerHTML = `✦ 候選籤已至案前！請點擊下方按鈕，擲出【第 1 筊】叩問神意！`;
       }
 
-      // 按鈕切換為「階段二：叩問確認」
+      // 按鈕切換為「階段二：叩問確認（擲出第 1 筊）」
       if (triggerBtn) {
         triggerBtn.disabled = false;
-        triggerBtn.innerHTML = `<span>${lore.btnConfirm} (第 1/3 次)</span>`;
+        triggerBtn.innerHTML = `<span>${lore.btnConfirm}（擲出第 1 筊）</span>`;
         triggerBtn.onclick = () => handleAffirmationToss();
       }
     } catch (err) {
@@ -2202,15 +2202,18 @@ function handleAffirmationToss() {
         guidanceWord.textContent = `「${lore.affirmationText}」`;
       }
       if (sealsLabel) {
-        sealsLabel.textContent = `${lore.sealName} (${ritualAffirmationCount}/3)：`;
+        sealsLabel.textContent = `${lore.sealName}進度 (已獲 ${ritualAffirmationCount} / 需連獲 3)：`;
       }
 
       if (ritualAffirmationCount === 3) {
         // ------------------------------------------
         // 三次全部成功：圓滿天成！晉升 Slice 5
         // ------------------------------------------
+        if (sealsLabel) {
+          sealsLabel.textContent = `${lore.sealName}進度 (已獲 3 / 3 圓滿)：`;
+        }
         if (statusText) {
-          statusText.innerHTML = `🌟 <strong style="color:#fde047;">【三印全滿 · 天門大開】</strong> 神明確認此籤！即將為汝揭曉神聖命定詩篇！`;
+          statusText.innerHTML = `🌟 <strong style="color:#fde047;">【連獲三聖 · 天門大開】</strong> 神意應允確認此籤！即將為汝揭曉神聖命定詩篇！`;
         }
 
         try {
@@ -2224,11 +2227,11 @@ function handleAffirmationToss() {
       } else {
         // 還需要下一次確認
         if (statusText) {
-          statusText.innerHTML = `✦ <span style="color:#34d399; font-weight:800;">第 ${ritualAffirmationCount}/3 次認證通過！</span> 請繼續叩問神意（第 ${ritualAffirmationCount + 1}/3 次）！`;
+          statusText.innerHTML = `✦ <span style="color:#34d399; font-weight:800;">【第 ${ritualAffirmationCount} 筊 · 聖筊允准】！</span> 請乘勝追擊，擲出【第 ${ritualAffirmationCount + 1} 筊】！`;
         }
         if (triggerBtn) {
           triggerBtn.disabled = false;
-          triggerBtn.innerHTML = `<span>${lore.btnConfirm} (第 ${ritualAffirmationCount + 1}/3 次)</span>`;
+          triggerBtn.innerHTML = `<span>${lore.btnConfirm}（擲出第 ${ritualAffirmationCount + 1} 筊）</span>`;
           triggerBtn.onclick = () => handleAffirmationToss();
         }
         isRitualAnimating = false;
@@ -2297,7 +2300,7 @@ function handleDivinationFailure(deityLoreMsg, statusMsg, lore) {
     candidateTitle.textContent = `籤詩已奉還法壇 · 請重新搖動神器叩得新籤`;
   }
   if (sealsLabel) {
-    sealsLabel.textContent = `${lore.sealName} (0/3)：`;
+    sealsLabel.textContent = `${lore.sealName}進度 (已獲 0 / 需連獲 3)：`;
   }
 
   // 按鈕變為「換抽新籤」
