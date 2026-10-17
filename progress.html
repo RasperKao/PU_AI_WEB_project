@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>408 神明 2.5D 高清動態資產 生成監控儀表板</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090c15;
+      --card-bg: rgba(18, 24, 38, 0.7);
+      --gold: #f4c055;
+      --gold-glow: rgba(244, 192, 85, 0.4);
+      --cyan: #38bdf8;
+      --border: rgba(244, 192, 85, 0.15);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 20%, #151d30 0%, var(--bg) 80%);
+      color: var(--text);
+      font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+      min-height: 100vh;
+      padding: 32px 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--cyan);
+      border-radius: 999px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 30%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .hero-stat {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+    .big-percent {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-text {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .stat-text strong {
+      color: #fff;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 16px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #f4c055, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .cult-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .cult-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(244, 192, 85, 0.4);
+    }
+    .cult-card.completed {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.05);
+    }
+    .cult-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .cult-count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .cult-progress {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cult-bar {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.4s;
+    }
+    .completed .cult-bar {
+      background: #10b981;
+    }
+    .refresh-tip {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .btn-return {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 20px;
+      background: rgba(244, 192, 85, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-return:hover {
+      background: var(--gold);
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">
+        <div class="pulse-dot"></div>
+        <span>0 Token 本機 Vulkan GPU 運算中</span>
+      </div>
+      <h1>408 神明 2.5D 高清動態資產生成進度</h1>
+      <p class="subtitle">每尊神明皆完成：AI 主體去背 ＋ 原生背景智能修復 ＋ 1600×1200 超分辨率升頻</p>
+    </header>
+
+    <div class="hero-stat">
+      <div class="progress-header">
+        <div>
+          <div class="stat-text">總計已完成：<strong id="statCompleted">0</strong> / <span id="statTotal">409</span> 尊</div>
+          <div class="stat-text" style="font-size: 13px; margin-top: 4px;">預計剩餘時間：<strong id="statEta">計算中...</strong></div>
+        </div>
+        <div class="big-percent" id="statPercent">0%</div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="mainBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="grid" id="cultGrid">
+      <!-- 17 文明卡片由 JS 動態生成 -->
+    </div>
+
+    <div class="refresh-tip">
+      <span>⚡ 儀表板每 4 秒自動重新整理進度</span><br>
+      <a href="index.html" class="btn-return">返回神諭占卜主頁</a>
+    </div>
+  </div>
+
+  <script>
+    const CULT_ZH = {
+      indigenous_taiwan: '🇹🇼 台灣原住民族',
+      chinese: '🏮 中華道教與民間',
+      japanese: '⛩️ 日本神道與神話',
+      greek: '🏛️ 古希臘神祇',
+      norse_german: '⚡ 北歐與日耳曼',
+      egyptian: '🏺 古埃及九柱神',
+      mesoamerica: '🦅 馬雅與阿茲特克',
+      inca_quechua: '🏔️ 印加與安地斯',
+      sanskrit: '🪷 古印度與梵文',
+      arabic: '🌙 阿拉伯神話',
+      persian: '🔥 波斯祅教與神祇',
+      english: '👑 凱爾特與不列顛',
+      french: '⚜️ 法蘭西神話',
+      italian: '🏛️ 古羅馬神話',
+      spanish: '⚔️ 伊比利神話',
+      russian: '❄️ 斯拉夫與俄羅斯',
+      africa: '🦁 泛非約魯巴神祇'
+    };
+
+    async function loadProgress() {
+      try {
+        const res = await fetch('progress.json?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+
+        document.getElementById('statCompleted').textContent = data.completed;
+        document.getElementById('statTotal').textContent = data.total;
+        document.getElementById('statPercent').textContent = data.percent + '%';
+        document.getElementById('mainBar').style.width = data.percent + '%';
+
+        // 估算剩餘時間 (每尊約 16.5 秒)
+        const remain = data.total - data.completed;
+        const remainMin = Math.round((remain * 16.5) / 60);
+        document.getElementById('statEta').textContent = `約 ${remainMin} 分鐘`;
+
+        const grid = document.getElementById('cultGrid');
+        grid.innerHTML = '';
+
+        for (const [cultKey, st] of Object.entries(data.breakdown || {})) {
+          const zh = CULT_ZH[cultKey] || cultKey;
+          const isDone = st.done >= st.total && st.total > 0;
+          const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+
+          const card = document.createElement('div');
+          card.className = 'cult-card' + (isDone ? ' completed' : '');
+          card.innerHTML = `
+            <div class="cult-title">
+              <span>${zh}</span>
+              <span class="cult-count">${st.done} / ${st.total}</span>
+            </div>
+            <div class="cult-progress">
+              <div class="cult-bar" style="width: ${pct}%;"></div>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      } catch (e) {
+        console.error("載入進度失敗:", e);
+      }
+    }
+
+    loadProgress();
+    setInterval(loadProgress, 4000);
+  </script>
+</body>
+</html>
