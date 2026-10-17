@@ -2054,8 +2054,10 @@ async function handleDrawCandidatePoem() {
   if (window.soundEngine && typeof window.soundEngine[lore.soundDraw] === 'function') {
     try { window.soundEngine[lore.soundDraw](); } catch (e) {}
   }
+  const safeKey = CULTURAL_RITUAL_DATA[cultKey] ? (cultKey === 'german' ? 'norse_german' : (cultKey === 'grecolatin' ? 'greek' : (cultKey === 'indigenous' ? 'indigenous_taiwan' : (cultKey === 'inca' ? 'inca_quechua' : cultKey)))) : 'chinese';
   if (artifactImg) {
-    artifactImg.classList.add('artifact-tossing');
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=23.0`;
+    artifactImg.className = 'ritual-artifact-hero-img artifact-tossing';
   }
 
   if (statusText) statusText.innerHTML = `✦ <span style="color:#fde047;">神器運轉中</span>，正在自太虛神諭中抽取引導之籤……`;
@@ -2097,6 +2099,42 @@ async function handleDrawCandidatePoem() {
       isRitualAnimating = false;
     }
   }, 1000);
+}
+
+/* --------------------------------------------------------------------------
+   動態叩問法器結果圖片智慧載入 (支援 01_affirm / 02_hesitate / 03_deny，未生成自動優雅降級)
+   -------------------------------------------------------------------------- */
+function applyTossOutcomeVisual(cultKey, type) {
+  const artifactImg = document.getElementById('ritualArtifactImg');
+  if (!artifactImg) return;
+
+  const safeKey = CULTURAL_RITUAL_DATA[cultKey] ? (cultKey === 'german' ? 'norse_german' : (cultKey === 'grecolatin' ? 'greek' : (cultKey === 'indigenous' ? 'indigenous_taiwan' : (cultKey === 'inca' ? 'inca_quechua' : cultKey)))) : 'chinese';
+  
+  if (type === 'reset') {
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=23.0`;
+    return;
+  }
+
+  const outcomeMap = {
+    affirm: '01_affirm.png',
+    hesitate: '02_hesitate.png',
+    deny: '03_deny.png'
+  };
+
+  const outcomeFileName = outcomeMap[type] || '01_affirm.png';
+  const targetPath = `ritual_artifacts/toss_results/${safeKey}/${outcomeFileName}?v=23.0`;
+
+  // 測試該結果圖片是否存在
+  const testImg = new Image();
+  testImg.onload = () => {
+    // 存在：無縫切換為該文明具體占卜結果實體圖！
+    artifactImg.src = targetPath;
+  };
+  testImg.onerror = () => {
+    // 尚未生成時：優雅維持案前全景神壇油畫
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=23.0`;
+  };
+  testImg.src = targetPath;
 }
 
 /* --------------------------------------------------------------------------
@@ -2142,6 +2180,7 @@ function handleAffirmationToss() {
       // 【結果一：神聖允准 / 聖筊 / 吉相 (50%)】
       // ==========================================
       ritualAffirmationCount++;
+      applyTossOutcomeVisual(cultKey, 'affirm');
 
       // 播放成功共振音效
       if (window.soundEngine && typeof window.soundEngine[lore.soundAffirm] === 'function') {
@@ -2199,12 +2238,14 @@ function handleAffirmationToss() {
       // ==========================================
       // 【結果二：神意沉思 / 笑筊 / 猶豫待定 (25%)】
       // ==========================================
+      applyTossOutcomeVisual(cultKey, 'hesitate');
       handleDivinationFailure(lore.hesitationText, '【神意沉思 · 笑筊未准】事未明朗，此籤非汝今時之解，請換抽新籤。', lore);
 
     } else {
       // ==========================================
       // 【結果三：嚴肅示警 / 陰筊 / 阻滯駁回 (25%)】
       // ==========================================
+      applyTossOutcomeVisual(cultKey, 'deny');
       handleDivinationFailure(lore.rejectionText, '【神尊示警 · 陰筊駁回】氣場不合，非此命定之籤，退籤更換新求。', lore);
     }
   }, 1000);

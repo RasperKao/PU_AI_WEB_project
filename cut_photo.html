@@ -354,6 +354,12 @@
 
     // 智慧產生清晰明確的卡牌檔名 (包含神明名稱)
     function computeCardFilename(idx) {
+      // 若為 1x3 橫向三聯畫法器模式
+      if (currentGridRows === 1 && currentGridCols === 3 && namingMode !== 'custom') {
+        const tossNames = ['01_affirm.png', '02_hesitate.png', '03_deny.png'];
+        return tossNames[idx] || `outcome_0${idx + 1}.png`;
+      }
+
       const cardList = getCurrentCardList();
       const item = cardList[idx];
       const numStr = String(idx + 1).padStart(2, '0');
@@ -982,7 +988,8 @@
         showToast("正在建立超清 ZIP 壓縮檔，請稍候...");
 
         const zip = new JSZip();
-        const zipFolder = zip.folder(uploadedFileBaseName);
+        const zipSubDir = (currentGridRows === 1 && currentGridCols === 3) ? currentCultureKey : uploadedFileBaseName;
+        const zipFolder = zip.folder(zipSubDir);
         const totalCells = currentGridRows * currentGridCols;
 
         for (let idx = 0; idx < totalCells; idx++) {
