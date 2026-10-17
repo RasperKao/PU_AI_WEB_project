@@ -33,26 +33,17 @@ def process_single_card(card_path, culture, session):
     orig_pil = Image.open(card_path).convert("RGBA")
     w, h = orig_pil.size
 
-    # --- 1. AI Rembg Foreground Extraction ---
-    iso = rembg.remove(orig_pil, session=session)
+    # --- 1. 8% Margin Crop to completely eliminate golden card border ---
+    mx = int(w * 0.08)
+    my = int(h * 0.08)
+    cropped = orig_pil.crop((mx, my, w - mx, h - my))
+    cw, ch = cropped.size
+
+    # --- 2. AI Rembg Foreground Extraction on cropped card ---
+    iso = rembg.remove(cropped, session=session)
     arr_iso = np.array(iso)
     alpha = arr_iso[:, :, 3].astype(float)
-
-    # Suppress outer 5% border margin
-    mx = int(w * 0.05)
-    my = int(h * 0.05)
-    alpha[:my, :] = 0
-    alpha[-my:, :] = 0
-    alpha[:, :mx] = 0
-    alpha[:, -mx:] = 0
-
-    # Suppress top-right name badge region
-    badge_x = int(w * 0.58)
-    badge_y = int(h * 0.28)
-    alpha[:badge_y, badge_x:] = 0
-
-    # Clean & enhance alpha
-    alpha = np.clip((alpha - 60) / (200 - 60) * 255, 0, 255).astype(np.uint8)
+    alpha = np.clip((alpha - 50) / (200 - 50) * 255, 0, 255).astype(np.uint8)
 
     # Filter small noise fragments
     labeled, num = label(alpha > 30)
@@ -64,25 +55,21 @@ def process_single_card(card_path, culture, session):
         alpha[~keep[labeled]] = 0
     arr_iso[:, :, 3] = alpha
 
-    # --- 2. Inpaint Background ---
-    inpaint_mask = np.zeros((h, w), dtype=np.uint8)
-    inpaint_mask[alpha > 20] = 255
-    kernel = np.ones((9, 9), np.uint8)
+    # --- 3. Inpaint Background using Navier-Stokes ---
+    inpaint_mask = np.zeros((ch, cw), dtype=np.uint8)
+    inpaint_mask[alpha > 15] = 255
+    kernel = np.ones((17, 17), np.uint8)
     inpaint_mask = cv2.dilate(inpaint_mask, kernel, iterations=1)
-    # Mask borders & badge
-    inpaint_mask[:int(h * 0.10), :] = 255
-    inpaint_mask[int(h * 0.90):, :] = 255
-    inpaint_mask[:, :int(w * 0.07)] = 255
-    inpaint_mask[:, int(w * 0.93):] = 255
-    inpaint_mask[:badge_y, badge_x:] = 255
+    # Mask top-right badge box region with smooth transition
+    inpaint_mask[:int(ch * 0.25), int(cw * 0.60):] = 255
 
-    bgr = cv2.cvtColor(np.array(orig_pil), cv2.COLOR_RGBA2BGR)
-    inpaint_bgr = cv2.inpaint(bgr, inpaint_mask, 5, cv2.INPAINT_TELEA)
+    bgr_crop = cv2.cvtColor(np.array(cropped), cv2.COLOR_RGBA2BGR)
+    inpaint_bgr = cv2.inpaint(bgr_crop, inpaint_mask, 9, cv2.INPAINT_NS)
 
-    # Soft vignette mask for stage integration
-    y, x = np.ogrid[:h, :w]
-    cx, cy = w / 2, h / 2
-    r_dist = np.sqrt(((x - cx) / (w * 0.47)) ** 2 + ((y - cy) / (h * 0.47)) ** 2)
+    # Soft circular vignette mask for stage integration
+    y, x = np.ogrid[:ch, :cw]
+    cx, cy = cw / 2, ch / 2
+    r_dist = np.sqrt(((x - cx) / (cw * 0.46)) ** 2 + ((y - cy) / (ch * 0.46)) ** 2)
     vignette = np.clip((1.0 - r_dist) * 2.5, 0.0, 1.0)
     bg_alpha = (vignette * 255).astype(np.uint8)
     bg_rgba = cv2.cvtColor(inpaint_bgr, cv2.COLOR_BGR2RGBA)
