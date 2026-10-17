@@ -81,6 +81,7 @@ def process_single_card(card_path, culture, session):
     tmp_bg_in = os.path.abspath(f"scripts/temp/tmp_{culture}_{card_name}_bgin.png")
     tmp_bg_out = os.path.abspath(f"scripts/temp/tmp_{culture}_{card_name}_bgout.png")
 
+    os.makedirs(os.path.dirname(tmp_sp_in), exist_ok=True)
     try:
         Image.fromarray(arr_iso).save(tmp_sp_in)
         Image.fromarray(bg_rgba).save(tmp_bg_in)
