@@ -60,8 +60,8 @@ def process_single_card(card_path, culture, session):
     inpaint_mask[alpha > 15] = 255
     kernel = np.ones((17, 17), np.uint8)
     inpaint_mask = cv2.dilate(inpaint_mask, kernel, iterations=1)
-    # Mask top-right badge box region with smooth transition
-    inpaint_mask[:int(ch * 0.25), int(cw * 0.60):] = 255
+    # Mask top-right badge box region with generous padding to completely eliminate box borders
+    inpaint_mask[:int(ch * 0.26), int(cw * 0.52):] = 255
 
     bgr_crop = cv2.cvtColor(np.array(cropped), cv2.COLOR_RGBA2BGR)
     inpaint_bgr = cv2.inpaint(bgr_crop, inpaint_mask, 9, cv2.INPAINT_NS)
