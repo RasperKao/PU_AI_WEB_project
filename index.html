@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=6.0">
+  <link rel="stylesheet" href="css/style.css?v=6.5">
 </head>
 <body>
 
@@ -297,12 +297,30 @@
               <h3 id="summonedDeityTitle" class="serif gold-text" style="font-size: 28px; margin-bottom: 6px;"></h3>
               <p id="summonedDeityCulture" style="font-size: 13.5px; color: #d1d5db; letter-spacing: 2px; margin-bottom: 22px;"></p>
 
-              <!-- 動態元素出場光幕舞台 (巨幅神尊 + 3D 浮空全息光環) -->
+              <!-- 動態元素出場光幕舞台 (巨幅神尊 + 3D 浮空全息光環 + 文明旋轉法盤 + 繚繞仙雲) -->
               <div id="summonedDeityStage" class="summon-deity-stage">
+                <!-- 天頂金色聚光神束 (Heavenly God Ray Spotlight) -->
+                <div class="summoned-god-ray-beam"></div>
+
+                <!-- 17 大文明專屬旋轉神聖法盤 (Cultural Sacred Rotating Mandala) -->
+                <div id="culturalMandalaDisc" class="cultural-mandala-disc"></div>
+
+                <!-- 多層流動繚繞仙雲 (Multi-layer Celestial Mist & Clouds) -->
+                <div class="celestial-cloud-wrap">
+                  <div class="celestial-mist mist-vortex"></div>
+                  <div class="celestial-mist mist-orbit"></div>
+                  <div class="celestial-mist mist-drift"></div>
+                </div>
+
+                <!-- 元素光暈背景 -->
                 <div id="elementalAuraBackdrop" class="elemental-aura-backdrop"></div>
+                
                 <!-- 雙層旋轉動態神環 -->
                 <div class="summoned-aura-ring inner-ring"></div>
                 <div class="summoned-aura-ring outer-ring"></div>
+
+                <!-- 神明著陸瞬間金色衝擊震波環 (Landing Shockwave) -->
+                <div id="landingShockwave" class="landing-shockwave-ring"></div>
                 
                 <div id="summonedDeityCardWrap" class="summoned-deity-card-wrap">
                   <img id="summonedDeityImg" class="summoned-deity-img" src="" alt="降臨神明" />
@@ -751,10 +769,10 @@
   </div>
 
   <!-- 載入模組化腳本 -->
-  <script src="js/sound.js?v=6.0"></script>
-  <script src="js/data.js?v=6.0"></script>
-  <script src="js/canvas-poster.js?v=6.0"></script>
-  <script src="js/app.js?v=6.0"></script>
+  <script src="js/sound.js?v=6.5"></script>
+  <script src="js/data.js?v=6.5"></script>
+  <script src="js/canvas-poster.js?v=6.5"></script>
+  <script src="js/app.js?v=6.5"></script>
 
 </body>
 </html>

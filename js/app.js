@@ -1279,6 +1279,155 @@ function setupDeityCard3DTilt() {
   });
 }
 
+// 17 大文明背後專屬自轉神聖圖騰法盤 (17 Cultural Sacred Rotating Mandala SVGs)
+function getCulturalMandalaSvg(cultKey) {
+  const c = resolveCultureKey(cultKey);
+  if (c === 'mesoamerica') {
+    // 阿茲特克太陽曆法巨輪 (Aztec Sun Stone Mandala)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="235" stroke="rgba(245,158,11,0.5)" stroke-width="2" fill="none" stroke-dasharray="6,4"/>
+      <circle cx="250" cy="250" r="215" stroke="rgba(251,191,36,0.85)" stroke-width="4" fill="none"/>
+      <circle cx="250" cy="250" r="175" stroke="rgba(245,158,11,0.6)" stroke-width="2" fill="none"/>
+      <circle cx="250" cy="250" r="140" stroke="rgba(217,119,6,0.6)" stroke-width="3" fill="none" stroke-dasharray="8,6"/>
+      <circle cx="250" cy="250" r="85" stroke="rgba(251,191,36,0.9)" stroke-width="3" fill="none"/>
+      <g stroke="rgba(251,191,36,0.95)" stroke-width="3" fill="rgba(245,158,11,0.2)">
+        <polygon points="250,15 268,48 232,48"/>
+        <polygon points="250,485 268,452 232,452"/>
+        <polygon points="15,250 48,268 48,232"/>
+        <polygon points="485,250 452,268 452,232"/>
+        <polygon points="84,84 116,92 92,116"/>
+        <polygon points="416,84 408,116 384,92"/>
+        <polygon points="84,416 92,384 116,408"/>
+        <polygon points="416,416 384,408 408,384"/>
+      </g>
+      <g stroke="rgba(245,158,11,0.7)" stroke-width="2">
+        <line x1="250" y1="35" x2="250" y2="465"/>
+        <line x1="35" y1="250" x2="465" y2="250"/>
+        <line x1="98" y1="98" x2="402" y2="402"/>
+        <line x1="98" y1="402" x2="402" y2="98"/>
+      </g>
+      <circle cx="250" cy="250" r="40" stroke="#fef08a" stroke-width="3" fill="rgba(245,158,11,0.25)"/>
+    </svg>`;
+  } else if (c === 'chinese') {
+    // 道家太極八卦先天神印 (Taoist Taiji Bagua Mandala)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="230" stroke="rgba(245,158,11,0.75)" stroke-width="3" fill="none"/>
+      <circle cx="250" cy="250" r="195" stroke="rgba(251,191,36,0.6)" stroke-width="2" fill="none" stroke-dasharray="12,6"/>
+      <circle cx="250" cy="250" r="150" stroke="rgba(245,158,11,0.85)" stroke-width="3" fill="none"/>
+      <g stroke="rgba(254,240,138,0.9)" stroke-width="3.5" stroke-linecap="round">
+        <line x1="230" y1="28" x2="270" y2="28"/><line x1="230" y1="36" x2="270" y2="36"/><line x1="230" y1="44" x2="270" y2="44"/>
+        <line x1="230" y1="456" x2="246" y2="456"/><line x1="254" y1="456" x2="270" y2="456"/>
+        <line x1="230" y1="464" x2="246" y2="464"/><line x1="254" y1="464" x2="270" y2="464"/>
+        <line x1="230" y1="472" x2="246" y2="472"/><line x1="254" y1="472" x2="270" y2="472"/>
+        <line x1="28" y1="230" x2="28" y2="270"/><line x1="36" y1="230" x2="36" y2="246"/><line x1="36" y1="254" x2="36" y2="270"/><line x1="44" y1="230" x2="44" y2="270"/>
+        <line x1="472" y1="230" x2="472" y2="246"/><line x1="472" y1="254" x2="472" y2="270"/><line x1="464" y1="230" x2="464" y2="270"/><line x1="456" y1="230" x2="456" y2="246"/><line x1="456" y1="254" x2="456" y2="270"/>
+      </g>
+      <circle cx="250" cy="250" r="80" stroke="rgba(251,191,36,0.9)" stroke-width="3" fill="rgba(245,158,11,0.15)"/>
+      <path d="M 250,170 A 40,40 0 0,1 250,250 A 40,40 0 0,0 250,330 A 80,80 0 0,1 250,170 Z" fill="rgba(254,240,138,0.3)"/>
+      <circle cx="250" cy="210" r="12" fill="rgba(254,240,138,0.95)"/>
+      <circle cx="250" cy="290" r="12" fill="rgba(20,15,10,0.85)" stroke="#f59e0b" stroke-width="2"/>
+    </svg>`;
+  } else if (c === 'grecolatin') {
+    // 希臘羅馬奧林帕斯太陽月桂金輪 (Olympian Laurel Solar Wheel)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="235" stroke="rgba(245,158,11,0.7)" stroke-width="3" fill="none"/>
+      <circle cx="250" cy="250" r="210" stroke="rgba(251,191,36,0.65)" stroke-width="2" fill="none" stroke-dasharray="8,4"/>
+      <circle cx="250" cy="250" r="160" stroke="rgba(245,158,11,0.85)" stroke-width="4" fill="none"/>
+      <g stroke="rgba(254,240,138,0.9)" stroke-width="2.5" fill="none">
+        <polygon points="250,30 258,80 250,75 242,80"/>
+        <polygon points="250,470 258,420 250,425 242,420"/>
+        <polygon points="30,250 80,258 75,250 80,242"/>
+        <polygon points="470,250 420,258 425,250 420,242"/>
+        <polygon points="95,95 135,125 125,125 125,135"/>
+        <polygon points="405,95 365,125 375,125 375,135"/>
+        <polygon points="95,405 135,375 125,375 125,365"/>
+        <polygon points="405,405 365,375 375,375 375,365"/>
+      </g>
+      <circle cx="250" cy="250" r="90" stroke="rgba(245,158,11,0.9)" stroke-width="3" fill="rgba(245,158,11,0.15)"/>
+      <g stroke="rgba(254,240,138,0.75)" stroke-width="2">
+        <line x1="250" y1="160" x2="250" y2="340"/>
+        <line x1="160" y1="250" x2="340" y2="250"/>
+        <line x1="186" y1="186" x2="314" y2="314"/>
+        <line x1="186" y1="314" x2="314" y2="186"/>
+      </g>
+      <circle cx="250" cy="250" r="45" stroke="#fef08a" stroke-width="2.5" fill="none"/>
+    </svg>`;
+  } else if (c === 'egyptian') {
+    // 埃及荷魯斯之翼太陽輪 (Horus Winged Sun Wheel)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="230" stroke="rgba(245,158,11,0.65)" stroke-width="3" fill="none"/>
+      <circle cx="250" cy="250" r="200" stroke="rgba(251,191,36,0.85)" stroke-width="2.5" fill="none" stroke-dasharray="10,5"/>
+      <circle cx="250" cy="250" r="155" stroke="rgba(245,158,11,0.75)" stroke-width="3" fill="none"/>
+      <path d="M 60,240 Q 150,210 250,210 Q 350,210 440,240 Q 350,270 250,250 Q 150,270 60,240 Z" fill="rgba(245,158,11,0.22)" stroke="rgba(254,240,138,0.9)" stroke-width="2.5"/>
+      <circle cx="250" cy="235" r="42" fill="rgba(254,240,138,0.35)" stroke="#f59e0b" stroke-width="3.5"/>
+      <circle cx="250" cy="340" r="18" fill="none" stroke="rgba(254,240,138,0.9)" stroke-width="3"/>
+      <line x1="250" y1="358" x2="250" y2="405" stroke="rgba(254,240,138,0.9)" stroke-width="3"/>
+      <line x1="230" y1="372" x2="270" y2="372" stroke="rgba(254,240,138,0.9)" stroke-width="3"/>
+    </svg>`;
+  } else if (c === 'norse_german') {
+    // 北歐盧恩符文與世界之樹 (Yggdrasil & Rune Wheel)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="235" stroke="rgba(56,189,248,0.65)" stroke-width="3" fill="none"/>
+      <circle cx="250" cy="250" r="205" stroke="rgba(245,158,11,0.75)" stroke-width="2" fill="none" stroke-dasharray="6,4"/>
+      <circle cx="250" cy="250" r="160" stroke="rgba(56,189,248,0.8)" stroke-width="3" fill="none"/>
+      <polygon points="250,150 310,250 190,250" fill="none" stroke="rgba(254,240,138,0.9)" stroke-width="3.5"/>
+      <polygon points="210,185 270,285 150,285" fill="none" stroke="rgba(56,189,248,0.85)" stroke-width="3"/>
+      <polygon points="290,185 350,285 230,285" fill="none" stroke="rgba(245,158,11,0.85)" stroke-width="3"/>
+      <circle cx="250" cy="250" r="60" stroke="rgba(254,240,138,0.6)" stroke-width="2" fill="none"/>
+    </svg>`;
+  } else if (c === 'japanese') {
+    // 日本神道八咫鏡與勾玉神輪 (Shinto Mirror & Magatama Wheel)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="230" stroke="rgba(244,114,182,0.65)" stroke-width="3" fill="none"/>
+      <circle cx="250" cy="250" r="200" stroke="rgba(245,158,11,0.8)" stroke-width="2.5" fill="none" stroke-dasharray="14,6"/>
+      <circle cx="250" cy="250" r="150" stroke="rgba(244,114,182,0.85)" stroke-width="3" fill="none"/>
+      <g fill="rgba(254,240,138,0.4)" stroke="#f59e0b" stroke-width="2.5">
+        <path d="M 250,60 C 265,60 275,72 275,85 C 275,100 250,115 250,125 C 235,115 235,95 250,60 Z"/>
+        <path d="M 250,440 C 235,440 225,428 225,415 C 225,400 250,385 250,375 C 265,385 265,405 250,440 Z"/>
+        <path d="M 60,250 C 60,235 72,225 85,225 C 100,225 115,250 125,250 C 115,265 95,265 60,250 Z"/>
+        <path d="M 440,250 C 440,265 428,275 415,275 C 400,275 385,250 375,250 C 385,235 405,235 440,250 Z"/>
+      </g>
+      <circle cx="250" cy="250" r="85" stroke="#fef08a" stroke-width="3.5" fill="rgba(245,158,11,0.18)"/>
+    </svg>`;
+  } else if (c === 'sanskrit') {
+    // 梵文印度千瓣蓮花曼陀羅 (Sahasrara Lotus Mandala)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="235" stroke="rgba(245,158,11,0.65)" stroke-width="2.5" fill="none"/>
+      <circle cx="250" cy="250" r="210" stroke="rgba(239,68,68,0.6)" stroke-width="2" fill="none" stroke-dasharray="8,6"/>
+      <circle cx="250" cy="250" r="165" stroke="rgba(251,191,36,0.85)" stroke-width="3" fill="none"/>
+      <g stroke="rgba(254,240,138,0.9)" stroke-width="2.5" fill="rgba(245,158,11,0.15)">
+        <path d="M 250,40 Q 285,110 250,165 Q 215,110 250,40 Z"/>
+        <path d="M 250,460 Q 285,390 250,335 Q 215,390 250,460 Z"/>
+        <path d="M 40,250 Q 110,285 165,250 Q 110,215 40,250 Z"/>
+        <path d="M 460,250 Q 390,285 335,250 Q 390,215 460,250 Z"/>
+        <path d="M 100,100 Q 170,140 190,190 Q 140,170 100,100 Z"/>
+        <path d="M 400,100 Q 330,140 310,190 Q 360,170 400,100 Z"/>
+        <path d="M 100,400 Q 170,360 190,310 Q 140,330 100,400 Z"/>
+        <path d="M 400,400 Q 330,360 310,310 Q 360,330 400,400 Z"/>
+      </g>
+      <circle cx="250" cy="250" r="75" stroke="#f59e0b" stroke-width="3" fill="none"/>
+      <polygon points="250,195 295,275 205,275" stroke="#fef08a" stroke-width="2.5" fill="none"/>
+      <polygon points="250,305 295,225 205,225" stroke="#fef08a" stroke-width="2.5" fill="none"/>
+    </svg>`;
+  } else {
+    // 萬象天界星穹通用神輪 (Universal Celestial Stellar Wheel)
+    return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="230" stroke="rgba(245,158,11,0.65)" stroke-width="3" fill="none"/>
+      <circle cx="250" cy="250" r="195" stroke="rgba(251,191,36,0.75)" stroke-width="2" fill="none" stroke-dasharray="10,5"/>
+      <circle cx="250" cy="250" r="150" stroke="rgba(245,158,11,0.85)" stroke-width="3" fill="none"/>
+      <circle cx="250" cy="250" r="80" stroke="rgba(254,240,138,0.95)" stroke-width="3" fill="rgba(245,158,11,0.15)"/>
+      <g stroke="rgba(254,240,138,0.9)" stroke-width="2.5" fill="none">
+        <polygon points="250,20 265,55 235,55"/>
+        <polygon points="250,480 265,445 235,445"/>
+        <polygon points="20,250 55,265 55,235"/>
+        <polygon points="480,250 445,265 445,235"/>
+      </g>
+      <line x1="250" y1="40" x2="250" y2="460" stroke="rgba(245,158,11,0.6)" stroke-width="2"/>
+      <line x1="40" y1="250" x2="460" y2="250" stroke="rgba(245,158,11,0.6)" stroke-width="2"/>
+    </svg>`;
+  }
+}
+
 function manifestDeity() {
   const stage = document.getElementById('summonStageContainer');
   const titleEl = document.getElementById('summonedDeityTitle');
@@ -1289,10 +1438,11 @@ function manifestDeity() {
   const auraBackdrop = document.getElementById('elementalAuraBackdrop');
   const elementBadge = document.getElementById('summonedElementBadge');
 
-  const cultClass = getCultureClass(selectedDeity.culture_key || selectedCulture);
+  const cultKey = resolveCultureKey(selectedDeity || selectedCulture);
+  const cultClass = getCultureClass(cultKey);
   if (stage) stage.className = `summon-stage-container ${cultClass}`;
 
-  const langObj = window.oracleData.getLanguages().find(l => l.id === (selectedDeity.culture_key || selectedCulture));
+  const langObj = window.oracleData.getLanguages().find(l => l.id === cultKey);
   const cultName = langObj ? langObj.name_zh : (selectedDeity.culture_name || '神聖殿堂');
 
   // 先將神明專屬資料全部填入 DOM，再顯示畫面！
@@ -1301,6 +1451,20 @@ function manifestDeity() {
   if (imgEl) {
     imgEl.src = selectedDeity.imagePath;
     imgEl.alt = selectedDeity.zh;
+  }
+
+  // 1. 動態注入 17 大文明背後自轉神聖圖騰法盤
+  const mandalaEl = document.getElementById('culturalMandalaDisc');
+  if (mandalaEl) {
+    mandalaEl.innerHTML = getCulturalMandalaSvg(cultKey);
+  }
+
+  // 2. 觸發著陸瞬間金色衝擊震波 (Landing Shockwave)
+  const shockwaveEl = document.getElementById('landingShockwave');
+  if (shockwaveEl) {
+    shockwaveEl.classList.remove('trigger-shockwave');
+    void shockwaveEl.offsetWidth; // 強制重繪
+    shockwaveEl.classList.add('trigger-shockwave');
   }
 
   // 顯現顯聖降臨舞台（關閉祈禱與試煉）
