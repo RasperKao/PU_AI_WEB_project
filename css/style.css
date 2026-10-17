@@ -4864,6 +4864,52 @@ body {
   100% { transform: translateX(40%) translateY(40%) rotate(15deg); }
 }
 
+/* ==========================================================================
+   去卡片化 · 神靈真身法相顯聖 (Borderless Spirit Apparition)
+   徹底解除金色方框、邊界限制，使神祇純真身懸浮於神聖法盤、流雲與天地神光中
+   ========================================================================== */
+.summoned-deity-card-wrap.borderless-spirit-apparition {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.summoned-deity-card-wrap.borderless-spirit-apparition .summoned-deity-frame-glow,
+.summoned-deity-card-wrap.borderless-spirit-apparition .summoned-deity-hologram-shimmer {
+  display: none !important;
+}
+
+.summoned-deity-card-wrap.borderless-spirit-apparition .summoned-deity-img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 440px !important;
+  max-height: 440px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.85))
+          drop-shadow(0 0 30px rgba(254, 240, 138, 0.9))
+          drop-shadow(0 0 65px rgba(245, 158, 11, 0.6)) !important;
+  animation: spiritLifeBreathing 4.6s ease-in-out infinite alternate !important;
+  transform-origin: center bottom;
+  pointer-events: auto;
+}
+
+@keyframes spiritLifeBreathing {
+  0% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.03) rotate(0.8deg);
+  }
+  100% {
+    transform: translateY(-4px) scale(0.99) rotate(-0.5deg);
+  }
+}
+
 .deity-speech-bubble {
   max-width: 680px;
   width: 100%;

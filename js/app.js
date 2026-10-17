@@ -1446,11 +1446,27 @@ function manifestDeity() {
   const cultName = langObj ? langObj.name_zh : (selectedDeity.culture_name || '神聖殿堂');
 
   // 先將神明專屬資料全部填入 DOM，再顯示畫面！
+  // 先將神明專屬資料全部填入 DOM，再顯示畫面！
   if (titleEl) titleEl.textContent = `${selectedDeity.zh} · 顯聖降臨`;
   if (cultureEl) cultureEl.textContent = `${cultName} · ${selectedDeity.role || '守護導師'}`;
+  
+  let isApparition = false;
   if (imgEl) {
-    imgEl.src = selectedDeity.imagePath;
+    const origPath = selectedDeity.imagePath || '';
+    const isolatedPath = origPath.replace(/\.(webp|jpg|png)$/i, '_isolated.webp');
     imgEl.alt = selectedDeity.zh;
+
+    // 優先檢測是否有 AI 生成的去背/去卡片化真身法相圖 (_isolated.webp)
+    const testImg = new Image();
+    testImg.onload = () => {
+      imgEl.src = isolatedPath;
+      if (cardWrap) cardWrap.classList.add('borderless-spirit-apparition');
+    };
+    testImg.onerror = () => {
+      imgEl.src = origPath;
+      if (cardWrap) cardWrap.classList.remove('borderless-spirit-apparition');
+    };
+    testImg.src = isolatedPath;
   }
 
   // 1. 動態注入 17 大文明背後自轉神聖圖騰法盤
@@ -1478,7 +1494,8 @@ function manifestDeity() {
 
   // 清除舊動畫與光暈 class 以觸發重啟
   if (cardWrap) {
-    cardWrap.className = 'summoned-deity-card-wrap';
+    const wasApparition = cardWrap.classList.contains('borderless-spirit-apparition');
+    cardWrap.className = wasApparition ? 'summoned-deity-card-wrap borderless-spirit-apparition' : 'summoned-deity-card-wrap';
     void cardWrap.offsetWidth; // reflow
   }
   if (auraBackdrop) {
