@@ -1645,8 +1645,8 @@ function manifestDeity() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Slice 4: 多元文化占卜儀式壇場 (Cultural Ritual Arena)
+// --------------------------------------------------------------------------
+// Slice 4: 多元文化占卜儀式壇場 (Cultural Ritual Arena)
 // ==========================================================================
 // 全球 17 文明專屬神聖法器與歷史民俗求事資料庫 (17 Civilizations Authentic Ritual Lore)
 // ==========================================================================
@@ -1928,7 +1928,11 @@ function setupCulturalRitualArena() {
   const promptEl = document.getElementById('ritualActionPrompt');
   const triggerBtn = document.getElementById('ritualTriggerBtn');
   const artifactImg = document.getElementById('ritualArtifactImg');
-  const backdropImg = document.getElementById('ritualAltarBackdrop');
+  const deityAvatar = document.getElementById('ritualDeityAvatar');
+  const presidingNameEl = document.getElementById('ritualPresidingDeityName');
+  const presidingEnEl = document.getElementById('ritualPresidingDeityEn');
+  const cultureBadgeEl = document.getElementById('ritualDeityCultureBadge');
+  const presidingRoleEl = document.getElementById('ritualPresidingDeityRole');
   const deityCardWrap = document.getElementById('grandDeityCardWrap');
   const candidatePill = document.getElementById('candidateCardPill');
   const candidateTitle = document.getElementById('candidateCardTitle');
@@ -1955,14 +1959,35 @@ function setupCulturalRitualArena() {
   if (candidatePill) candidatePill.classList.remove('has-candidate');
   if (candidateTitle) candidateTitle.textContent = '尚未求得候選籤 · 點擊案前神器叩求一籤';
 
-  // 1. 神尊顯聖推近放大 (Deity Empowered Zoom)
-  if (deityCardWrap) {
-    deityCardWrap.classList.add('deity-empowered');
-  }
-
   // 取得目前文明設定
   const cultKey = selectedDeity?.culture_key || selectedCulture || 'chinese';
   const lore = CULTURAL_RITUAL_DATA[cultKey] || CULTURAL_RITUAL_DATA.chinese;
+  const deityName = selectedDeity?.zh || '守護神尊';
+
+  // 1. 神尊法相大卡與聖號司職載入 + 顯聖推近放大
+  if (deityAvatar) {
+    const rawPath = selectedDeity?.imagePath || selectedDeity?.card_front_image;
+    if (rawPath) {
+      deityAvatar.src = rawPath;
+    } else {
+      deityAvatar.src = `god_image/${cultKey}/${selectedDeity?.id || 'set1_01'}.webp`;
+    }
+    deityAvatar.alt = deityName;
+  }
+
+  if (presidingNameEl) presidingNameEl.textContent = deityName;
+  if (presidingEnEl) presidingEnEl.textContent = (selectedDeity?.en || '').toUpperCase();
+  if (cultureBadgeEl) {
+    const cObj = typeof CULTURE_CATEGORIES !== 'undefined' ? (CULTURE_CATEGORIES || []).find(c => c.id === cultKey) : null;
+    cultureBadgeEl.textContent = cObj?.name || cultKey;
+  }
+  if (presidingRoleEl) {
+    presidingRoleEl.textContent = `司職：${selectedDeity?.role || '光明神聖 · 智慧啟蒙'}`;
+  }
+
+  if (deityCardWrap) {
+    deityCardWrap.classList.add('deity-empowered');
+  }
 
   // 2. 更新儀式標題、法器名與說明
   if (headingTitle) headingTitle.textContent = lore.heading;
@@ -1972,19 +1997,14 @@ function setupCulturalRitualArena() {
   if (responseIcon) responseIcon.textContent = '🕊️';
   if (statusText) statusText.textContent = '請屏息凝神，觸碰案前神器啟動天啟……';
 
-  const deityName = selectedDeity?.zh || '守護神尊';
   if (guidanceWord) {
     guidanceWord.textContent = `「吾乃【${deityName}】。神威已臨壇加持，汝當澄心明志，搖動案前神器求得候選之籤。」`;
   }
 
-  // 3. 載入對應文明真實法器圖片 (全景靈境背幕 + 核心透明浮空法器層)
-  const safeKey = CULTURAL_RITUAL_DATA[cultKey] ? (cultKey === 'german' ? 'norse_german' : (cultKey === 'grecolatin' ? 'greek' : cultKey)) : 'chinese';
-  if (backdropImg) {
-    backdropImg.src = `ritual_artifacts/${safeKey}.png?v=21.0`;
-    backdropImg.alt = lore.artifactName;
-  }
+  // 3. 載入對應文明真實法器全景油畫聚焦呈現
+  const safeKey = CULTURAL_RITUAL_DATA[cultKey] ? (cultKey === 'german' ? 'norse_german' : (cultKey === 'grecolatin' ? 'greek' : (cultKey === 'indigenous' ? 'indigenous_taiwan' : (cultKey === 'inca' ? 'inca_quechua' : cultKey)))) : 'chinese';
   if (artifactImg) {
-    artifactImg.src = `ritual_artifacts/${safeKey}_spirit.png?v=21.0`;
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=22.0`;
     artifactImg.alt = lore.artifactName;
     artifactImg.className = 'ritual-artifact-hero-img';
   }
