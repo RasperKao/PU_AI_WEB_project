@@ -421,22 +421,45 @@
             </div>
 
             <!-- 神器法案桌面 (Altar Table for Sacred Instruments) -->
-            <div class="sacred-altar-table">
+            <div class="sacred-altar-table" id="sacredAltarTable">
               <div class="altar-table-edge">
                 <span class="altar-table-label">❖ 案前神聖法器 ❖</span>
-                <span id="ritualTypeName" class="altar-method-name gold-text">丹德拉黃道神聖天象星盤</span>
+                <span id="ritualTypeName" class="altar-method-name gold-text">神聖天象法器</span>
               </div>
 
-              <!-- 動態儀式舞台 (由 JS 依文明切換) -->
+              <!-- 候選籤與三聖神印 HUD -->
+              <div id="ritualCandidateHUD" class="ritual-candidate-hud">
+                <div id="candidateCardSlot" class="candidate-card-slot">
+                  <div class="candidate-card-pill" id="candidateCardPill">
+                    <span id="candidateCardIcon" class="candidate-icon">📜</span>
+                    <span id="candidateCardTitle" class="candidate-title">尚未求得候選籤 · 點擊案前神器叩求一籤</span>
+                  </div>
+                </div>
+
+                <div class="three-seals-wrap" id="threeSealsWrap">
+                  <span id="threeSealsLabel" class="three-seals-label">神聖印記認證 (0/3)：</span>
+                  <div id="threeSealsContainer" class="three-seals-container">
+                    <span class="seal-slot" id="sealSlot0" title="天之印記">⚪</span>
+                    <span class="seal-slot" id="sealSlot1" title="地之印記">⚪</span>
+                    <span class="seal-slot" id="sealSlot2" title="人之印記">⚪</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 動態儀式舞台 (由 JS 依文明載入對應法器圖片與動態特效) -->
               <div id="ritualDynamicStage" class="ritual-dynamic-stage">
-                <!-- 華夏籤筒與擲筊 / 日本水占 / 希臘火盆 / 文藝復興經典 / 北歐盧恩石 / 丹德拉星盤 -->
+                <div id="artifactDisplayFrame" class="artifact-display-frame">
+                  <img id="ritualArtifactImg" class="ritual-artifact-hero-img" src="" alt="神聖法器" />
+                  <div id="artifactAuraHalo" class="artifact-aura-halo"></div>
+                  <div id="artifactDynamicVfx" class="artifact-dynamic-vfx"></div>
+                </div>
               </div>
             </div>
 
             <!-- 儀式觸發按鈕 -->
             <div style="margin-top: 20px;">
               <button id="ritualTriggerBtn" class="btn-sacred" style="padding: 15px 46px; font-size: 16px;">
-                <span>🪐 虔敬叩請 · 轉動天機</span>
+                <span>🔮 搖動法器 · 叩求一籤</span>
               </button>
             </div>
 
