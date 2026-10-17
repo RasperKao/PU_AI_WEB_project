@@ -4910,6 +4910,134 @@ body {
   }
 }
 
+/* ==========================================================================
+   2.5D 活化生態場景 · 背景流光 ＋ 蛇身蜿蜒 ＋ 蛇信吐舌動畫 (Living 2.5D Stage)
+   ========================================================================== */
+.summoned-deity-card-wrap.has-living-motion {
+  position: relative !important;
+  width: 540px !important;
+  max-width: 92vw !important;
+  height: 440px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+/* 1. 動態原生場景背景層 (Living Scenery Background Layer) */
+.summoned-deity-bg-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 105%;
+  height: 105%;
+  object-fit: contain;
+  opacity: 0.88;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 45px rgba(16, 185, 129, 0.45))
+          drop-shadow(0 15px 35px rgba(0, 0, 0, 0.9));
+  animation: livingCaveAtmosphere 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes livingCaveAtmosphere {
+  0% {
+    transform: translate(-50%, -50%) scale(0.98);
+    filter: drop-shadow(0 0 35px rgba(16, 185, 129, 0.35)) brightness(0.96);
+  }
+  50% {
+    transform: translate(-50%, -53%) scale(1.025);
+    filter: drop-shadow(0 0 60px rgba(52, 211, 153, 0.6)) brightness(1.08);
+  }
+  100% {
+    transform: translate(-50%, -49%) scale(0.99);
+    filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.4)) brightness(0.98);
+  }
+}
+
+/* 2. 前景神靈本體 (Living Deity Spirit with S-Curve Slither) */
+.has-living-motion .summoned-deity-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  z-index: 2;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9))
+          drop-shadow(0 0 30px rgba(254, 240, 138, 0.9))
+          drop-shadow(0 0 65px rgba(245, 158, 11, 0.65)) !important;
+  animation: snakeOrganicSlither 4.8s ease-in-out infinite alternate !important;
+  transform-origin: center bottom;
+}
+
+@keyframes snakeOrganicSlither {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  35% {
+    transform: translate(-49.5%, -53.5%) scaleX(1.028) scaleY(0.98) rotate(0.9deg);
+  }
+  70% {
+    transform: translate(-50.5%, -55%) scaleX(0.98) scaleY(1.025) rotate(-0.7deg);
+  }
+  100% {
+    transform: translate(-50%, -51%) scaleX(1.015) scaleY(0.99) rotate(0.4deg);
+  }
+}
+
+/* 3. 神祇局部動作層：蛇信（吐舌頭動態，快速吐出、微頻震動、收回） */
+.summoned-deity-part-img {
+  position: absolute;
+  top: 52.76%;
+  left: 37.25%;
+  width: 5.875%;
+  height: 9.55%;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: 15% 15%; /* 蛇嘴內的舌根錨點 */
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.85));
+  animation: snakeTongueFlick 3.4s ease-in-out infinite !important;
+}
+
+@keyframes snakeTongueFlick {
+  0%, 62% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.4) rotate(4deg);
+    opacity: 0.8;
+  }
+  68% {
+    transform: scale(1.15) rotate(-8deg);
+    opacity: 1;
+  }
+  71% {
+    transform: scale(1.3) rotate(7deg);
+    opacity: 1;
+  }
+  74% {
+    transform: scale(1.1) rotate(-5deg);
+    opacity: 1;
+  }
+  77% {
+    transform: scale(1.25) rotate(4deg);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0.5;
+  }
+  82%, 100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
 .deity-speech-bubble {
   max-width: 680px;
   width: 100%;

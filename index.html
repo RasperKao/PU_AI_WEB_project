@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=7.0">
+  <link rel="stylesheet" href="css/style.css?v=8.0">
 </head>
 <body>
 
@@ -323,7 +323,15 @@
                 <div id="landingShockwave" class="landing-shockwave-ring"></div>
                 
                 <div id="summonedDeityCardWrap" class="summoned-deity-card-wrap">
+                  <!-- 2.5D 動態原生場景背景層 (Living Scenery Background Layer) -->
+                  <img id="summonedDeityBgImg" class="summoned-deity-bg-img" src="" alt="神聖場景背景" style="display: none;" />
+                  
+                  <!-- 神祇本體真身 (Living Deity Spirit Layer) -->
                   <img id="summonedDeityImg" class="summoned-deity-img" src="" alt="降臨神明" />
+                  
+                  <!-- 神祇細部動作動態層 (如蛇信吐舌頭、神獸羽翼律動) -->
+                  <img id="summonedDeityPartImg" class="summoned-deity-part-img" src="" alt="神祇動作動態" style="display: none;" />
+
                   <div class="summoned-deity-frame-glow"></div>
                   <!-- 3D 全息金光流轉掃描遮罩 -->
                   <div class="summoned-deity-hologram-shimmer"></div>
@@ -769,10 +777,10 @@
   </div>
 
   <!-- 載入模組化腳本 -->
-  <script src="js/sound.js?v=7.0"></script>
-  <script src="js/data.js?v=7.0"></script>
-  <script src="js/canvas-poster.js?v=7.0"></script>
-  <script src="js/app.js?v=7.0"></script>
+  <script src="js/sound.js?v=8.0"></script>
+  <script src="js/data.js?v=8.0"></script>
+  <script src="js/canvas-poster.js?v=8.0"></script>
+  <script src="js/app.js?v=8.0"></script>
 
 </body>
 </html>

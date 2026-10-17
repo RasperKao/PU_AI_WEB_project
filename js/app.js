@@ -1450,24 +1450,58 @@ function manifestDeity() {
   if (titleEl) titleEl.textContent = `${selectedDeity.zh} · 顯聖降臨`;
   if (cultureEl) cultureEl.textContent = `${cultName} · ${selectedDeity.role || '守護導師'}`;
   
-  let isApparition = false;
-  if (imgEl) {
-    const origPath = selectedDeity.imagePath || '';
-    const isolatedPath = origPath.replace(/\.(webp|jpg|png)$/i, '_isolated.webp');
-    imgEl.alt = selectedDeity.zh;
+  const bgImgEl = document.getElementById('summonedDeityBgImg');
+  const partImgEl = document.getElementById('summonedDeityPartImg');
 
-    // 優先檢測是否有 AI 生成的去背/去卡片化真身法相圖 (_isolated.webp)
-    const testImg = new Image();
-    testImg.onload = () => {
-      imgEl.src = isolatedPath;
-      if (cardWrap) cardWrap.classList.add('borderless-spirit-apparition');
-    };
-    testImg.onerror = () => {
-      imgEl.src = origPath;
-      if (cardWrap) cardWrap.classList.remove('borderless-spirit-apparition');
-    };
-    testImg.src = isolatedPath;
-  }
+  // 優先檢測是否有 AI 拆解的 2.5D 多層活化資源 (god_motion_assets)
+  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp`;
+  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp`;
+  const motionTonguePath = `god_motion_assets/${cultKey}/set1_01_vorun_tongue.webp`;
+
+  const motionTest = new Image();
+  motionTest.onload = () => {
+    // 啟用 2.5D 生態活化動態場景（背景流光 ＋ 蛇身蠕動 ＋ 蛇信吐舌）
+    if (bgImgEl) {
+      bgImgEl.src = motionBgPath;
+      bgImgEl.style.display = 'block';
+    }
+    if (imgEl) {
+      imgEl.src = motionSpiritPath;
+      imgEl.alt = selectedDeity.zh;
+    }
+    if (partImgEl) {
+      partImgEl.src = motionTonguePath;
+      partImgEl.style.display = 'block';
+    }
+    if (cardWrap) {
+      cardWrap.classList.add('has-living-motion');
+      cardWrap.classList.remove('borderless-spirit-apparition');
+    }
+  };
+  motionTest.onerror = () => {
+    // 降級處理：隱藏細分圖層
+    if (bgImgEl) bgImgEl.style.display = 'none';
+    if (partImgEl) partImgEl.style.display = 'none';
+    if (cardWrap) cardWrap.classList.remove('has-living-motion');
+
+    if (imgEl) {
+      const origPath = selectedDeity.imagePath || '';
+      const isolatedPath = origPath.replace(/\.(webp|jpg|png)$/i, '_isolated.webp');
+      imgEl.alt = selectedDeity.zh;
+
+      const testImg = new Image();
+      testImg.onload = () => {
+        imgEl.src = isolatedPath;
+        if (cardWrap) cardWrap.classList.add('borderless-spirit-apparition');
+      };
+      testImg.onerror = () => {
+        imgEl.src = origPath;
+        if (cardWrap) cardWrap.classList.remove('borderless-spirit-apparition');
+      };
+      testImg.src = isolatedPath;
+    }
+  };
+  motionTest.src = motionSpiritPath;
 
   // 1. 動態注入 17 大文明背後自轉神聖圖騰法盤
   const mandalaEl = document.getElementById('culturalMandalaDisc');
@@ -1494,8 +1528,12 @@ function manifestDeity() {
 
   // 清除舊動畫與光暈 class 以觸發重啟
   if (cardWrap) {
-    const wasApparition = cardWrap.classList.contains('borderless-spirit-apparition');
-    cardWrap.className = wasApparition ? 'summoned-deity-card-wrap borderless-spirit-apparition' : 'summoned-deity-card-wrap';
+    const isMotion = cardWrap.classList.contains('has-living-motion');
+    const isApparition = cardWrap.classList.contains('borderless-spirit-apparition');
+    let extra = '';
+    if (isMotion) extra = ' has-living-motion';
+    else if (isApparition) extra = ' borderless-spirit-apparition';
+    cardWrap.className = 'summoned-deity-card-wrap' + extra;
     void cardWrap.offsetWidth; // reflow
   }
   if (auraBackdrop) {
