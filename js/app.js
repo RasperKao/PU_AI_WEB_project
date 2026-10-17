@@ -176,46 +176,111 @@ const ZEN_QUOTES = [
   { text: "一切有為法，如夢幻泡影，如露亦如電，應作如是觀。", author: "──《金剛般若波羅蜜經》" }
 ];
 
+// 智慧文化鍵名辨識與標準化 (支援 17 大文明所有縮寫、別名、資料夾路徑與神名特徵)
+function resolveCultureKey(target) {
+  let key = '';
+  let deityObj = null;
+
+  if (typeof target === 'string') {
+    key = target;
+  } else if (target && typeof target === 'object') {
+    deityObj = target;
+    key = target.culture_key || target.culture_id || target.lang || target.language || '';
+    if (!key && target.folder) {
+      key = target.folder.split('/').pop();
+    }
+    if (!key && target.imagePath) {
+      const parts = target.imagePath.split('/');
+      if (parts.length >= 2) key = parts[parts.length - 2];
+    }
+  }
+
+  if (!key && typeof selectedCulture === 'string') {
+    key = selectedCulture;
+  }
+
+  key = (key || '').toLowerCase().trim();
+
+  // 17 大文明標準別名映射
+  if (['greek', 'grecolatin', 'greco_roman', 'roman', 'greco'].includes(key)) return 'grecolatin';
+  if (['norse', 'norse_german', 'german', 'viking'].includes(key)) return 'norse_german';
+  if (['indigenous', 'indigenous_taiwan', 'taiwan_indigenous', 'taiwan'].includes(key)) return 'indigenous_taiwan';
+  if (['inca', 'inca_quechua', 'quechua', 'andes'].includes(key)) return 'inca_quechua';
+  if (['maya', 'aztec', 'mesoamerica', 'mesoamerican'].includes(key)) return 'mesoamerica';
+  if (['slav', 'slavic', 'russian', 'russia'].includes(key)) return 'russian';
+  if (['india', 'indian', 'hindu', 'sanskrit'].includes(key)) return 'sanskrit';
+  if (['celtic', 'arthurian', 'english', 'avalon'].includes(key)) return 'english';
+  if (['gaul', 'druid', 'french'].includes(key)) return 'french';
+  if (['rome', 'roman_italy', 'italian', 'italy'].includes(key)) return 'italian';
+  if (['iberian', 'spanish', 'spain'].includes(key)) return 'spanish';
+  if (['persia', 'persian', 'zoroastrian'].includes(key)) return 'persian';
+  if (['arab', 'arabic', 'islamic'].includes(key)) return 'arabic';
+  if (['egypt', 'egyptian'].includes(key)) return 'egyptian';
+  if (['japan', 'japanese', 'shinto'].includes(key)) return 'japanese';
+  if (['yoruba', 'orisha', 'africa', 'african'].includes(key)) return 'africa';
+  if (['china', 'chinese', 'taoist', 'taiwanese'].includes(key)) return 'chinese';
+
+  // 若仍無法判定，針對神明中文名進行特徵智慧識別
+  const zh = deityObj?.zh || '';
+  if (zh) {
+    if (/宙斯|赫拉|波塞頓|雅典娜|阿波羅|阿提米絲|阿芙蘿黛蒂|阿瑞斯|赫菲斯托斯|狄蜜特|荷米斯|戴歐尼修斯|黑帝斯|普羅米修斯|珀耳塞福涅|赫斯提亞|厄洛斯|潘|尼刻|海克力士|阿斯克勒庇俄斯|克洛諾斯|蓋亞|烏拉諾斯/.test(zh)) return 'grecolatin';
+    if (/奧丁|索爾|洛基|芙蕾雅|海姆達爾|提爾|巴德爾|尼約德|伊登|弗雷|赫爾|芬里爾|耶夢加德|絲卡蒂|布拉基|維達|瓦利|凡賽堤|諾恩|希芙|烏勒爾/.test(zh)) return 'norse_german';
+    if (/拉|阿努比斯|歐西里斯|伊西斯|荷魯斯|賽特|托特|芭絲特|哈索爾|塞赫麥特|索貝克|阿普皮斯|奈芙蒂斯|普塔|克努姆|阿蒙|泰芙努特|舒|努特|蓋布|瑪特|凱布利|塞勒凱特|貝斯/.test(zh)) return 'egyptian';
+    if (/天照|月讀|素盞嗚|須佐之男|大國主|稻荷|伊邪那岐|伊邪那美|八幡|猿田彥|建御雷|天宇受賣|少彥名|迦具土|木花開耶姬|瓊瓊杵|保食神|水波能賣|志那都比古|海幸彥|山幸彥|宗像三女神|火遠理|菊理媛/.test(zh)) return 'japanese';
+    if (/梵天|濕婆|毗濕奴|象鼻神|迦尼薩|難近母|吉祥天女|妙音天女|閻摩|因陀羅|阿耆尼|伐樓那|伐由|蘇利耶|旃陀羅|迦樓羅|哈奴曼|迦梨|卡莉/.test(zh)) return 'sanskrit';
+    if (/亞瑟王|梅林|摩根勒菲|湖中仙子|薇薇安|格妮薇兒|蘭斯洛特|高文|珀西瓦爾|崔斯坦|綠騎士|吉爾德拉米爾/.test(zh)) return 'english';
+    if (/羽蛇神|庫庫爾坎|奎茲爾科亞特爾|特斯卡特利波卡|威齊洛波契特利|特拉洛克|查克|希佩托特克|托納蒂烏|米克特蘭特庫特利|科亞特利庫埃|查爾奇烏特利奎/.test(zh)) return 'mesoamerica';
+    if (/因蒂|帕查卡馬克|帕查瑪瑪|維拉科查|瑪瑪基利亞|伊拉帕|蘇佩|通帕|曼科·卡帕克|瑪瑪·奧克略|烏爾卡帕查/.test(zh)) return 'inca_quechua';
+    if (/佩倫|韋萊斯|達日博格|莫科什|斯瓦羅格|拉達|莫拉納|斯特里博格|切爾諾博格|別洛博格|西瑪爾格爾|雅利洛/.test(zh)) return 'russian';
+    if (/奧圖姆|阿胡拉|阿里曼|密特拉|阿娜希塔|提什特亞|阿塔爾|沃胡·瑪納|阿莎·瓦希什塔|斯潘塔·阿爾邁蒂|哈羅瓦塔特|阿梅雷塔特/.test(zh)) return 'persian';
+    if (/奧里莎|奧倫米拉|奧貢|香戈|奧順|耶瑪雅|奧雅|埃舒|巴巴盧·阿耶|奧索西|奧洛昆|奧巴塔拉/.test(zh)) return 'africa';
+  }
+
+  return 'chinese';
+}
+
 // 文化專屬 CSS 樣式映射
 function getCultureClass(cultureId) {
-  if (['chinese'].includes(cultureId)) return 'cult-chinese';
-  if (['japanese'].includes(cultureId)) return 'cult-japanese';
-  if (['grecolatin', 'greek'].includes(cultureId)) return 'cult-grecolatin';
-  if (['egyptian'].includes(cultureId)) return 'cult-egyptian';
-  if (['persian'].includes(cultureId)) return 'cult-persian';
-  if (['arabic'].includes(cultureId)) return 'cult-arabic';
-  if (['sanskrit'].includes(cultureId)) return 'cult-sanskrit';
-  if (['indigenous_taiwan'].includes(cultureId)) return 'cult-indigenous';
-  if (['mesoamerica'].includes(cultureId)) return 'cult-mesoamerica';
-  if (['inca_quechua'].includes(cultureId)) return 'cult-inca';
-  if (['africa'].includes(cultureId)) return 'cult-africa';
-  if (['german', 'norse_german'].includes(cultureId)) return 'cult-german';
-  if (['english'].includes(cultureId)) return 'cult-literature';
-  if (['french'].includes(cultureId)) return 'cult-french';
-  if (['spanish'].includes(cultureId)) return 'cult-spanish';
-  if (['italian'].includes(cultureId)) return 'cult-italian';
-  if (['russian'].includes(cultureId)) return 'cult-russian';
+  const c = resolveCultureKey(cultureId);
+  if (c === 'chinese') return 'cult-chinese';
+  if (c === 'japanese') return 'cult-japanese';
+  if (c === 'grecolatin') return 'cult-grecolatin';
+  if (c === 'egyptian') return 'cult-egyptian';
+  if (c === 'persian') return 'cult-persian';
+  if (c === 'arabic') return 'cult-arabic';
+  if (c === 'sanskrit') return 'cult-sanskrit';
+  if (c === 'indigenous_taiwan') return 'cult-indigenous';
+  if (c === 'mesoamerica') return 'cult-mesoamerica';
+  if (c === 'inca_quechua') return 'cult-inca';
+  if (c === 'africa') return 'cult-africa';
+  if (c === 'norse_german') return 'cult-german';
+  if (c === 'english') return 'cult-literature';
+  if (c === 'french') return 'cult-french';
+  if (c === 'spanish') return 'cult-spanish';
+  if (c === 'italian') return 'cult-italian';
+  if (c === 'russian') return 'cult-russian';
   return 'cult-chinese';
 }
 
 function getVesselClass(cultureId) {
-  if (['chinese'].includes(cultureId)) return 'vessel-chinese';
-  if (['japanese'].includes(cultureId)) return 'vessel-japanese';
-  if (['grecolatin', 'greek'].includes(cultureId)) return 'vessel-grecolatin';
-  if (['egyptian'].includes(cultureId)) return 'vessel-egyptian';
-  if (['persian'].includes(cultureId)) return 'vessel-persian';
-  if (['arabic'].includes(cultureId)) return 'vessel-arabic';
-  if (['sanskrit'].includes(cultureId)) return 'vessel-sanskrit';
-  if (['indigenous_taiwan'].includes(cultureId)) return 'vessel-indigenous';
-  if (['mesoamerica'].includes(cultureId)) return 'vessel-mesoamerica';
-  if (['inca_quechua'].includes(cultureId)) return 'vessel-inca';
-  if (['africa'].includes(cultureId)) return 'vessel-africa';
-  if (['english'].includes(cultureId)) return 'vessel-literature';
-  if (['french'].includes(cultureId)) return 'vessel-french';
-  if (['german', 'norse_german'].includes(cultureId)) return 'vessel-german';
-  if (['spanish'].includes(cultureId)) return 'vessel-spanish';
-  if (['italian'].includes(cultureId)) return 'vessel-italian';
-  if (['russian'].includes(cultureId)) return 'vessel-russian';
+  const c = resolveCultureKey(cultureId);
+  if (c === 'chinese') return 'vessel-chinese';
+  if (c === 'japanese') return 'vessel-japanese';
+  if (c === 'grecolatin') return 'vessel-grecolatin';
+  if (c === 'egyptian') return 'vessel-egyptian';
+  if (c === 'persian') return 'vessel-persian';
+  if (c === 'arabic') return 'vessel-arabic';
+  if (c === 'sanskrit') return 'vessel-sanskrit';
+  if (c === 'indigenous_taiwan') return 'vessel-indigenous';
+  if (c === 'mesoamerica') return 'vessel-mesoamerica';
+  if (c === 'inca_quechua') return 'vessel-inca';
+  if (c === 'africa') return 'vessel-africa';
+  if (c === 'english') return 'vessel-literature';
+  if (c === 'french') return 'vessel-french';
+  if (c === 'norse_german') return 'vessel-german';
+  if (c === 'spanish') return 'vessel-spanish';
+  if (c === 'italian') return 'vessel-italian';
+  if (c === 'russian') return 'vessel-russian';
   return 'vessel-chinese';
 }
 
@@ -1036,8 +1101,10 @@ function prepareSlice3PrayerScene() {
     };
   }
 
-  const cultKey = selectedDeity.culture_key || selectedCulture || 'chinese';
+  const cultKey = resolveCultureKey(selectedDeity || selectedCulture);
   const prayerConfig = CULTURAL_PRAYER_CONFIGS[cultKey] || CULTURAL_PRAYER_CONFIGS.chinese;
+
+  console.log(`🕌 [Slice 3 Prepare] 神明:【${selectedDeity.zh}】 文明判定:【${cultKey}】 畫卷:【${prayerConfig.image}】`);
 
   // 1. 即時套用該文明專屬神聖氛圍樣式類別（徹底消除中式預設殘留）
   const stage = document.getElementById('summonStageContainer');
@@ -1053,6 +1120,12 @@ function prepareSlice3PrayerScene() {
   if (prayerArtwork && prayerConfig.image) {
     prayerArtwork.src = prayerConfig.image;
     prayerArtwork.alt = `${selectedDeity.zh} · 虔誠祈請神祇顯聖`;
+    prayerArtwork.onerror = function() {
+      console.warn('祈禱畫卷載入異常，自動切換至 JPG 備援:', this.src);
+      if (this.src.endsWith('.webp')) {
+        this.src = this.src.replace(/\.webp$/, '.jpg');
+      }
+    };
   }
   if (prayerTopTag && prayerConfig.badge) {
     prayerTopTag.textContent = prayerConfig.badge;
@@ -1083,7 +1156,7 @@ function triggerDeitySummonStage(forceManifest = false) {
     deityPreload.src = selectedDeity.imagePath;
   }
   const cloudPreload = new Image();
-  cloudPreload.src = 'prayer_images/celestial_cloud_sanctuary.webp';
+  cloudPreload.src = 'prayer_images/sacred_trial_cosmic.webp';
 
   if (deityPrayerTimer) {
     clearTimeout(deityPrayerTimer);
@@ -1093,7 +1166,7 @@ function triggerDeitySummonStage(forceManifest = false) {
   // 嚴格切換至第一階段：合十祈請（其他狀態徹底關閉）
   setSlice3State('prayer');
 
-  const cultKey = selectedDeity.culture_key || selectedCulture || 'chinese';
+  const cultKey = resolveCultureKey(selectedDeity || selectedCulture);
   const prayerConfig = CULTURAL_PRAYER_CONFIGS[cultKey] || CULTURAL_PRAYER_CONFIGS.chinese;
 
   // 立即套用該文明的專屬神聖氛圍樣式類別（徹底消除中式預設殘留）
@@ -1110,6 +1183,9 @@ function triggerDeitySummonStage(forceManifest = false) {
 
   if (prayerArtwork && prayerConfig.image) {
     prayerArtwork.src = prayerConfig.image;
+    prayerArtwork.onerror = function() {
+      if (this.src.endsWith('.webp')) this.src = this.src.replace(/\.webp$/, '.jpg');
+    };
   }
   if (prayerTopTag && prayerConfig.badge) {
     prayerTopTag.textContent = prayerConfig.badge;
@@ -1158,7 +1234,12 @@ function triggerDeitySummonStage(forceManifest = false) {
 
       if (unmanTitle) unmanTitle.textContent = unmanConfig.title;
       if (unmanNotice) unmanNotice.innerHTML = unmanConfig.notice.replace('{name}', selectedDeity.zh);
-      if (unmanArtwork) unmanArtwork.src = unmanConfig.image || 'prayer_images/sacred_trial_western.webp';
+      if (unmanArtwork) {
+        unmanArtwork.src = unmanConfig.image || 'prayer_images/sacred_trial_western.webp';
+        unmanArtwork.onerror = function() {
+          if (this.src.endsWith('.webp')) this.src = this.src.replace(/\.webp$/, '.jpg');
+        };
+      }
 
       const unmanName = document.getElementById('unmanifestedDeityName');
       if (unmanName) unmanName.textContent = selectedDeity.zh;
