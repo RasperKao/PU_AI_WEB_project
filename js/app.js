@@ -1450,6 +1450,7 @@ function manifestDeity() {
   if (titleEl) titleEl.textContent = `${selectedDeity.zh} · 顯聖降臨`;
   if (cultureEl) cultureEl.textContent = `${cultName} · ${selectedDeity.role || '守護導師'}`;
   
+  const bgWrapEl = document.getElementById('summonedDeityBgWrap');
   const bgImgEl = document.getElementById('summonedDeityBgImg');
 
   // 優先檢測是否有 AI 拆解的 2.5D 多層活化資源 (god_motion_assets)
@@ -1459,10 +1460,8 @@ function manifestDeity() {
   const motionTest = new Image();
   motionTest.onload = () => {
     // 啟用 2.5D 生態活化動態場景（九天降臨 ＋ 背景綻放 ＋ 蛇身自然蠕動）
-    if (bgImgEl) {
-      bgImgEl.src = motionBgPath;
-      bgImgEl.style.display = 'block';
-    }
+    if (bgWrapEl) bgWrapEl.style.display = 'block';
+    if (bgImgEl) bgImgEl.src = motionBgPath;
     if (imgEl) {
       imgEl.src = motionSpiritPath;
       imgEl.alt = selectedDeity.zh;
@@ -1474,7 +1473,7 @@ function manifestDeity() {
   };
   motionTest.onerror = () => {
     // 降級處理：隱藏背景圖層
-    if (bgImgEl) bgImgEl.style.display = 'none';
+    if (bgWrapEl) bgWrapEl.style.display = 'none';
     if (cardWrap) cardWrap.classList.remove('has-living-motion');
 
     if (imgEl) {
@@ -1509,7 +1508,7 @@ function manifestDeity() {
     setTimeout(() => {
       void shockwaveEl.offsetWidth; // 強制重繪
       shockwaveEl.classList.add('trigger-shockwave');
-    }, 850);
+    }, 750);
   }
 
   // 顯現顯聖降臨舞台（關閉祈禱與試煉）
@@ -1525,10 +1524,10 @@ function manifestDeity() {
     void compositeWrap.offsetWidth;
     compositeWrap.style.animation = '';
   }
-  if (bgImgEl) {
-    bgImgEl.style.animation = 'none';
-    void bgImgEl.offsetWidth;
-    bgImgEl.style.animation = '';
+  if (bgWrapEl) {
+    bgWrapEl.style.animation = 'none';
+    void bgWrapEl.offsetWidth;
+    bgWrapEl.style.animation = '';
   }
 
   // 判定 5 大神明屬性
@@ -1551,14 +1550,16 @@ function manifestDeity() {
     elementBadge.className = 'step-badge';
   }
 
-  // 套用專屬屬性動畫與聲音
+  // 套用專屬屬性音效與標籤
+  const is2DMotion = cardWrap && cardWrap.classList.contains('has-living-motion');
+
   if (element === 'water') {
     if (elementBadge) {
       elementBadge.textContent = '🌊 江海汪洋 · 碧波顯聖';
       elementBadge.classList.add('element-badge-water');
     }
     if (auraBackdrop) auraBackdrop.classList.add('aura-water');
-    if (cardWrap) cardWrap.classList.add('anim-water-tidal');
+    if (!is2DMotion && cardWrap) cardWrap.classList.add('anim-water-tidal');
     try { if (window.soundEngine) window.soundEngine.playWaterSplashRipple(); } catch (e) {}
 
   } else if (element === 'fire') {
@@ -1567,7 +1568,7 @@ function manifestDeity() {
       elementBadge.classList.add('element-badge-fire');
     }
     if (auraBackdrop) auraBackdrop.classList.add('aura-fire');
-    if (cardWrap) cardWrap.classList.add('anim-fire-burst');
+    if (!is2DMotion && cardWrap) cardWrap.classList.add('anim-fire-burst');
     try { if (window.soundEngine) window.soundEngine.playFireThunderBurst(); } catch (e) {}
 
   } else if (element === 'underworld') {
@@ -1576,7 +1577,7 @@ function manifestDeity() {
       elementBadge.classList.add('element-badge-underworld');
     }
     if (auraBackdrop) auraBackdrop.classList.add('aura-underworld');
-    if (cardWrap) cardWrap.classList.add('anim-underworld-ascend');
+    if (!is2DMotion && cardWrap) cardWrap.classList.add('anim-underworld-ascend');
     try { if (window.soundEngine) window.soundEngine.playUnderworldDeepChime(); } catch (e) {}
 
   } else if (element === 'nature') {
@@ -1585,7 +1586,7 @@ function manifestDeity() {
       elementBadge.classList.add('element-badge-nature');
     }
     if (auraBackdrop) auraBackdrop.classList.add('aura-nature');
-    if (cardWrap) cardWrap.classList.add('anim-nature-spiral');
+    if (!is2DMotion && cardWrap) cardWrap.classList.add('anim-nature-spiral');
     try { if (window.soundEngine) window.soundEngine.playNatureWoodlandChime(); } catch (e) {}
 
   } else {
@@ -1595,7 +1596,7 @@ function manifestDeity() {
       elementBadge.classList.add('element-badge-celestial');
     }
     if (auraBackdrop) auraBackdrop.classList.add('aura-celestial');
-    if (cardWrap) cardWrap.classList.add('anim-celestial-descend');
+    if (!is2DMotion && cardWrap) cardWrap.classList.add('anim-celestial-descend');
     try { if (window.soundEngine) window.soundEngine.playCelestialFanfare(); } catch (e) {}
   }
 

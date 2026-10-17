@@ -4935,67 +4935,77 @@ body {
   display: none !important;
 }
 
-/* 1. 動態原生場景背景層：純圓形柔光羽化（絕無任何矩形卡框！）＋ 著陸時震撼綻放展開 */
-.summoned-deity-bg-img {
+/* 1. 動態原生場景背景層：純圓形自律呼吸仙境容器（絕對無任何矩形框！）＋ 著陸時震撼綻放展開 */
+.summoned-deity-bg-wrap {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 480px;
-  height: 420px;
-  max-width: 90vw;
-  object-fit: cover;
+  width: 440px;
+  height: 440px;
+  max-width: 88vw;
+  max-height: 88vw;
   border-radius: 50% !important;
+  overflow: hidden !important;
   border: none !important;
   box-shadow: none !important;
-  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 70%);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0) 70%);
-  opacity: 0.9;
+  background: transparent !important;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 72%);
+  opacity: 0.92;
   z-index: 1;
   pointer-events: none;
-  filter: drop-shadow(0 0 50px rgba(16, 185, 129, 0.45));
-  animation: bgGrandBloom 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-             livingCaveAtmosphere 7.5s ease-in-out 1.8s infinite alternate;
+  animation: bgGrandBloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+             livingCaveAtmosphere 7.5s ease-in-out 1.6s infinite alternate;
+}
+
+.summoned-deity-bg-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: block;
 }
 
 @keyframes bgGrandBloom {
-  0%, 30% {
-    transform: translate(-50%, -50%) scale(0.1);
+  0%, 25% {
+    transform: translate(-50%, -50%) scale(0.08);
     opacity: 0;
     filter: blur(18px);
   }
-  55% {
+  50% {
     transform: translate(-50%, -50%) scale(0.5);
-    opacity: 0.65;
+    opacity: 0.7;
     filter: blur(6px);
   }
-  80% {
-    transform: translate(-50%, -50%) scale(1.1);
+  75% {
+    transform: translate(-50%, -50%) scale(1.08);
     opacity: 1;
     filter: blur(0);
   }
   100% {
     transform: translate(-50%, -50%) scale(1.0);
-    opacity: 0.9;
+    opacity: 0.92;
   }
 }
 
 @keyframes livingCaveAtmosphere {
   0% {
     transform: translate(-50%, -50%) scale(0.98);
-    filter: drop-shadow(0 0 35px rgba(16, 185, 129, 0.35)) brightness(0.96);
+    filter: brightness(0.96);
   }
   50% {
     transform: translate(-50%, -52%) scale(1.025);
-    filter: drop-shadow(0 0 60px rgba(52, 211, 153, 0.6)) brightness(1.08);
+    filter: brightness(1.08);
   }
   100% {
     transform: translate(-50%, -49%) scale(0.99);
-    filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.4)) brightness(0.98);
+    filter: brightness(0.98);
   }
 }
 
-/* 2. 神祇複合軀體層：由九天之上破空直降 (Grand Sky Descent Entrance) ＋ 自然浮空呼吸 */
+/* 2. 神祇複合軀體層：由九天之上長驅直降 (Grand Sky Descent Entrance) ＋ 自然浮空呼吸 */
 .deity-composite-wrap {
   position: relative;
   width: 380px;
@@ -5005,14 +5015,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: deityGrandSkyPlunge 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-             snakeOrganicSlither 4.8s ease-in-out 1.5s infinite alternate;
+  animation: deityGrandSkyPlunge 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+             snakeOrganicSlither 4.8s ease-in-out 1.4s infinite alternate;
   will-change: transform;
 }
 
 @keyframes deityGrandSkyPlunge {
   0% {
-    transform: translateY(-560px) scale(0.35) rotate(-8deg);
+    transform: translateY(-640px) scale(0.3) rotate(-8deg);
     opacity: 0;
     filter: blur(20px) brightness(2.6);
   }
