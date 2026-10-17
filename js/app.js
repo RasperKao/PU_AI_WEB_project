@@ -1454,8 +1454,8 @@ function manifestDeity() {
   const bgImgEl = document.getElementById('summonedDeityBgImg');
 
   // 優先檢測是否有 AI 拆解的 2.5D 多層活化資源 (god_motion_assets)
-  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp`;
-  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp`;
+  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=12.0`;
+  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=12.0`;
 
   const motionTest = new Image();
   motionTest.onload = () => {
