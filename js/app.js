@@ -1458,55 +1458,52 @@ function manifestDeity() {
   const bgWrapEl = document.getElementById('summonedDeityBgWrap');
   const bgImgEl = document.getElementById('summonedDeityBgImg');
 
-  // 判定是否為百步蛇神（或已生成 2.5D 生態資源）
-  const isVorun = (selectedDeity.en || '').toUpperCase().includes('VORUN') || 
-                  (selectedDeity.zh || '').includes('百步蛇') ||
-                  cultKey === 'indigenous_taiwan';
+  const origPath = selectedDeity.imagePath || '';
+  // Extract file base name, e.g. "set1_01_zeus" from "god_image_webp/greek/set1_01_zeus.webp"
+  const rawFileName = origPath.split('/').pop().replace(/\.(webp|jpg|png)$/i, '');
+  
+  // For indigenous_taiwan vorun compatibility
+  let cardStem = rawFileName;
+  if (cultKey === 'indigenous_taiwan' && (cardStem.includes('paiwan_vorun') || cardStem.includes('vorun'))) {
+    cardStem = 'set1_01_vorun';
+  }
 
-  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=18.0`;
-  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=18.0`;
+  const motionSpiritPath = `god_motion_assets/${cultKey}/${cardStem}_spirit.webp?v=19.0`;
+  const motionBgPath = `god_motion_assets/${cultKey}/${cardStem}_bg.webp?v=19.0`;
 
-  if (isVorun) {
-    // 啟用 2.5D 生態活化動態場景（純圓形仙境背景 ＋ 體內肌肉波浪蠕動與呼吸）
+  // Dynamically test if this deity has generated 2.5D motion spirit & background
+  const motionImgTest = new Image();
+  motionImgTest.onload = () => {
+    // 啟用 2.5D 生態活化動態場景（專屬原生仙境背景 ＋ 體內呼吸與金色日冕光暈）
     if (cardWrap) {
       cardWrap.classList.add('has-living-motion');
       cardWrap.classList.remove('borderless-spirit-apparition');
     }
-    if (bgWrapEl) bgWrapEl.style.display = 'block';
-    if (bgImgEl) bgImgEl.src = motionBgPath;
-
+    if (bgWrapEl) {
+      bgWrapEl.style.display = 'block';
+      if (bgImgEl) bgImgEl.src = motionBgPath;
+    }
     if (imgEl) {
       imgEl.src = motionSpiritPath;
       imgEl.alt = selectedDeity.zh;
       imgEl.style.display = 'block';
     }
-  } else {
-    // 408 位神祇通用：檢測是否有 _isolated 去背高清圖
+  };
+  motionImgTest.onerror = () => {
+    // 降級回原本卡片或既有去背圖
     if (bgWrapEl) bgWrapEl.style.display = 'none';
-    if (cardWrap) cardWrap.classList.remove('has-living-motion');
+    if (cardWrap) {
+      cardWrap.classList.remove('has-living-motion');
+      cardWrap.classList.remove('borderless-spirit-apparition');
+    }
+    if (imgEl) {
+      imgEl.src = origPath;
+      imgEl.alt = selectedDeity.zh;
+      imgEl.style.display = 'block';
+    }
+  };
+  motionImgTest.src = motionSpiritPath;
 
-    const origPath = selectedDeity.imagePath || '';
-    const isolatedPath = origPath.replace(/\.(webp|jpg|png)$/i, '_isolated.webp');
-
-    const testImg = new Image();
-    testImg.onload = () => {
-      if (cardWrap) cardWrap.classList.add('borderless-spirit-apparition');
-      if (imgEl) {
-        imgEl.src = isolatedPath;
-        imgEl.alt = selectedDeity.zh;
-        imgEl.style.display = 'block';
-      }
-    };
-    testImg.onerror = () => {
-      if (cardWrap) cardWrap.classList.remove('borderless-spirit-apparition');
-      if (imgEl) {
-        imgEl.src = origPath;
-        imgEl.alt = selectedDeity.zh;
-        imgEl.style.display = 'block';
-      }
-    };
-    testImg.src = isolatedPath;
-  }
 
   // 1. 動態注入 17 大文明背後自轉神聖圖騰法盤
   const mandalaEl = document.getElementById('culturalMandalaDisc');
