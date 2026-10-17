@@ -1463,8 +1463,8 @@ function manifestDeity() {
                   (selectedDeity.zh || '').includes('百步蛇') ||
                   cultKey === 'indigenous_taiwan';
 
-  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=16.0`;
-  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=16.0`;
+  const motionSpiritPath = `god_motion_assets/${cultKey}/set1_01_vorun_spirit.webp?v=17.0`;
+  const motionBgPath = `god_motion_assets/${cultKey}/set1_01_vorun_bg.webp?v=17.0`;
 
   if (isVorun) {
     // 啟用 2.5D 生態活化動態場景（純圓形仙境背景 ＋ 體內肌肉波浪蠕動與呼吸）
@@ -1514,13 +1514,17 @@ function manifestDeity() {
     mandalaEl.innerHTML = getCulturalMandalaSvg(cultKey);
   }
 
-  // 2. 觸發著陸瞬間金色衝擊震波 (Landing Shockwave，精準配合神祇著陸爆發)
+  // 2. 觸發著陸瞬間金色衝擊震波 (Landing Shockwave，精準配合神祇著陸爆發與 432Hz 低音共鳴)
   const shockwaveEl = document.getElementById('landingShockwave');
   if (shockwaveEl) {
     shockwaveEl.classList.remove('trigger-shockwave');
     setTimeout(() => {
       void shockwaveEl.offsetWidth; // 強制重繪
       shockwaveEl.classList.add('trigger-shockwave');
+      // 觸發 432Hz 渾厚著陸低音震鳴
+      if (window.soundEngine && typeof window.soundEngine.playLandingImpact === 'function') {
+        window.soundEngine.playLandingImpact();
+      }
     }, 750);
   }
 
@@ -1530,7 +1534,7 @@ function manifestDeity() {
   // 啟動 3D 游標全息傾斜互動
   setupDeityCard3DTilt();
 
-  // 重置複合神體與背景動畫，確保每次降臨都完整播放「天降登場 ＋ 背景綻放」
+  // 重置複合神體、背景、開示語泡泡與按鈕動畫，確保每次降臨都完整播放電影感節奏
   const compositeWrap = document.getElementById('deityCompositeWrap');
   if (compositeWrap) {
     compositeWrap.style.animation = 'none';
@@ -1541,6 +1545,23 @@ function manifestDeity() {
     bgWrapEl.style.animation = 'none';
     void bgWrapEl.offsetWidth;
     bgWrapEl.style.animation = '';
+  }
+  const veilEl = document.querySelector('.cave-sacred-veil');
+  if (veilEl) {
+    veilEl.style.animation = 'none';
+    void veilEl.offsetWidth;
+    veilEl.style.animation = '';
+  }
+  if (speechEl) {
+    speechEl.style.animation = 'none';
+    void speechEl.offsetWidth;
+    speechEl.style.animation = '';
+  }
+  const btnWrapEl = document.getElementById('slice3NextBtnWrap');
+  if (btnWrapEl) {
+    btnWrapEl.style.animation = 'none';
+    void btnWrapEl.offsetWidth;
+    btnWrapEl.style.animation = '';
   }
 
   // 判定 5 大神明屬性

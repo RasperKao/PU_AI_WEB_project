@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=16.0">
+  <link rel="stylesheet" href="css/style.css?v=17.0">
 </head>
 <body>
 
@@ -336,6 +336,9 @@
                 </div>
                 
                 <div id="summonedDeityCardWrap" class="summoned-deity-card-wrap">
+                  <!-- 仙境邊緣金綠流動仙霧與聖域融蝕光環 (Celestial Edge Mist & Sanctuary Veil) -->
+                  <div class="cave-sacred-veil"></div>
+
                   <!-- 2.5D 動態原生場景背景層：純圓形自律呼吸仙境 (Circular Living Scenery Wrap) -->
                   <div id="summonedDeityBgWrap" class="summoned-deity-bg-wrap" style="display: none;">
                     <img id="summonedDeityBgImg" class="summoned-deity-bg-img" src="" alt="神聖場景背景" />
@@ -344,15 +347,17 @@
                   <!-- 神祇真身本體 (由九天長驅飄降登場 ＋ 莊嚴神聖深呼吸與神光起伏) -->
                   <div id="deityCompositeWrap" class="deity-composite-wrap">
                     <img id="summonedDeityImg" class="summoned-deity-img" src="" alt="降臨神明" />
+                    <!-- 靈獸眼神／額頭圖騰神聖靈光一瞬 (Divine Twinkle / Eye Glimmer) -->
+                    <div class="divine-eye-twinkle"></div>
                   </div>
                 </div>
               </div>
 
-              <!-- 神明開示語泡泡 -->
+              <!-- 神明開示語泡泡 (電影感延遲 1.6s 莊嚴浮現) -->
               <div id="summonedDeitySpeech" class="deity-speech-bubble serif"></div>
 
-              <!-- 降臨成功：唯一莊嚴按鈕（隨神入壇） -->
-              <div style="display: flex; justify-content: center; margin-top: 28px;">
+              <!-- 降臨成功：唯一莊嚴按鈕（電影感延遲 2.0s 隨神入壇） -->
+              <div id="slice3NextBtnWrap" class="slice3-next-btn-wrap">
                 <button id="slice3NextBtn" class="btn-sacred" style="padding: 15px 50px; font-size: 16.5px; box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);">
                   <span>踏入神聖儀式壇場 ➔</span>
                 </button>
@@ -787,10 +792,10 @@
   </div>
 
   <!-- 載入模組化腳本 -->
-  <script src="js/sound.js?v=16.0"></script>
-  <script src="js/data.js?v=16.0"></script>
-  <script src="js/canvas-poster.js?v=16.0"></script>
-  <script src="js/app.js?v=16.0"></script>
+  <script src="js/sound.js?v=17.0"></script>
+  <script src="js/data.js?v=17.0"></script>
+  <script src="js/canvas-poster.js?v=17.0"></script>
+  <script src="js/app.js?v=17.0"></script>
 
 </body>
 </html>

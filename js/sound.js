@@ -103,6 +103,75 @@ class SacredSoundEngine {
     this.playBowl(freq, duration);
   }
 
+  // 432Hz 著陸震撼衝擊波音效 (Landing Shockwave & Earth Resonance)
+  playLandingImpact() {
+    if (this.isMuted) return;
+    this.ensureContext();
+    if (!this.ctx) return;
+
+    const now = this.ctx.currentTime;
+
+    // 1. 渾厚神聖低音震波 (108Hz -> 42Hz Sub-bass Rumble)
+    const subOsc = this.ctx.createOscillator();
+    const subGain = this.ctx.createGain();
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(108, now);
+    subOsc.frequency.exponentialRampToValueAtTime(42, now + 1.2);
+
+    subGain.gain.setValueAtTime(0.85, now);
+    subGain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+
+    subOsc.connect(subGain);
+    subGain.connect(this.sfxGain);
+    subOsc.start(now);
+    subOsc.stop(now + 2.2);
+
+    // 2. 西藏金銅法鑼天界鳴響 (432Hz 泛音共鳴)
+    [432, 864, 1296].forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      const amp = 0.35 / (idx + 1);
+      gain.gain.setValueAtTime(amp, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
+
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 3.2);
+    });
+
+    // 3. 金光星塵破空微風 (Bandpass Filtered Noise Shimmer)
+    try {
+      const bufferSize = Math.floor(this.ctx.sampleRate * 1.2);
+      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(2400, now);
+      filter.frequency.exponentialRampToValueAtTime(500, now + 1.2);
+      filter.Q.value = 2.5;
+
+      const noiseGain = this.ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.25, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(this.sfxGain);
+      noise.start(now);
+      noise.stop(now + 1.2);
+    } catch (e) {}
+  }
+
   // 吉兆和弦 (Auspicious Fanfare / Sacred Revelation)
   playAuspiciousFanfare() {
     if (this.isMuted) return;

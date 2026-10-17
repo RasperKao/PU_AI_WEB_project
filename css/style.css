@@ -4935,6 +4935,37 @@ body {
   display: none !important;
 }
 
+/* 仙境邊緣金綠流動仙霧與聖域融蝕光環 (Celestial Edge Mist & Sanctuary Veil) */
+.cave-sacred-veil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 710px;
+  height: 510px;
+  max-width: 96vw;
+  max-height: 88vw;
+  border-radius: 60px;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: 0 0 70px rgba(245, 158, 11, 0.4),
+              0 0 110px rgba(20, 184, 166, 0.25),
+              inset 0 0 60px rgba(245, 158, 11, 0.2);
+  filter: blur(4px);
+  animation: caveVeilPulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes caveVeilPulse {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  100% {
+    opacity: 1.0;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+}
+
 /* 1. 動態原生場景背景層：巨幅宏偉 680px 聖域洞天結界（清楚襯托神明，不再被遮擋！）＋ 著陸時震撼綻放展開 */
 .summoned-deity-bg-wrap {
   position: absolute;
@@ -5137,6 +5168,62 @@ body {
   pointer-events: auto;
 }
 
+/* 靈獸眼神／額頭圖騰神聖靈光一瞬 (Divine Twinkle / Eye Glimmer) */
+.divine-eye-twinkle {
+  position: absolute;
+  top: 30%;
+  left: 48%;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  animation: divineEyeSparkle 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.divine-eye-twinkle::before,
+.divine-eye-twinkle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #ffffff 30%, #fef08a 70%, transparent 100%);
+  border-radius: 50%;
+}
+
+.divine-eye-twinkle::before {
+  width: 16px;
+  height: 3px;
+  box-shadow: 0 0 8px #fef08a, 0 0 16px #f59e0b;
+}
+
+.divine-eye-twinkle::after {
+  width: 3px;
+  height: 16px;
+  box-shadow: 0 0 8px #fef08a, 0 0 16px #f59e0b;
+}
+
+@keyframes divineEyeSparkle {
+  0%, 75% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.4) rotate(45deg);
+  }
+  86% {
+    opacity: 0.85;
+    transform: scale(1.0) rotate(90deg);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: scale(0.1) rotate(135deg);
+  }
+}
+
+/* 神明開示語泡泡 (電影敘事延遲 1.6s 莊嚴浮現) */
 .deity-speech-bubble {
   max-width: 680px;
   width: 100%;
@@ -5150,13 +5237,42 @@ body {
   letter-spacing: 0.8px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(245, 158, 11, 0.15);
   margin-top: 14px;
-  animation: speechBubbleFadeIn 1s ease-out 0.8s backwards;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: speechBubbleCinematicEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.6s forwards;
   text-align: center;
 }
 
-@keyframes speechBubbleFadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes speechBubbleCinematicEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 降臨成功按鈕容器 (電影敘事延遲 2.0s 隨神入壇) */
+.slice3-next-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: nextBtnCinematicEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) 2.0s forwards;
+}
+
+@keyframes nextBtnCinematicEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ==========================================================================
