@@ -38,3 +38,6 @@ desktop.ini
 *.mp4
 tools/
 
+
+cloudflared.exe
+tunnel.log

@@ -2834,11 +2834,13 @@ async function dispatchAiInterpretation(poem, deity, inquiryText) {
       const prompt = `你是【${deityName}】（${deityCulture}）。信眾問：「${inquiryText}」。信眾抽得靈籤《${poem.title}》（${poem.fortune_rank || '吉'}），意涵為「${poem.core_philosophy || ''}」。請以神明慈悲莊嚴口吻，在150字內為信眾指點迷津與具體方針。`;
 
       try {
-        const response = await fetch(`http://localhost:11434/api/generate`, {
+        const targetEndpoint = dynamicHostEndpoint || 'http://localhost:11434';
+        const targetModel = dynamicHostModel || 'llama3.2';
+        const response = await fetch(`${targetEndpoint}/api/generate`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            model: 'llama3',
+            model: targetModel,
             prompt: prompt,
             stream: false
           })
@@ -3487,6 +3489,26 @@ let preferredAiEngine = 'auto'; // 'host' | 'gemini' | 'auto'
 let geminiApiKey = localStorage.getItem('oracle_gemini_api_key') || '';
 let geminiModel = localStorage.getItem('oracle_gemini_model') || '';
 let isHostAiOnline = false;
+let dynamicHostEndpoint = 'http://localhost:11434';
+let dynamicHostModel = 'llama3.2';
+
+// 動態載入神殿主機配置 (若有透過一鍵穿透腳本發布最新端點)
+async function loadHostConfig() {
+  try {
+    const res = await fetch('./host-config.json?t=' + Date.now());
+    if (res.ok) {
+      const cfg = await res.json();
+      if (cfg && cfg.endpoint) {
+        dynamicHostEndpoint = cfg.endpoint.replace(/\/+$/, '');
+      }
+      if (cfg && cfg.model) {
+        dynamicHostModel = cfg.model;
+      }
+    }
+  } catch (e) {
+    // 預設為本地端點
+  }
+}
 
 window.switchMainOracleMode = function(mode) {
   currentMainOracleMode = mode;
@@ -3552,21 +3574,45 @@ window.selectAiEngine = function(engine) {
   updateAiStatusUI(activeAiEngine);
 };
 
-// 背景靜默檢測神殿主機 AI (Ollama) 是否在線
+// 背景靜默檢測神殿主機 AI (Ollama / Cloudflare Tunnel) 是否在線
 async function checkHostAiConnection() {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 1200);
-    const res = await fetch(`http://localhost:11434/api/tags`, {
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
-    if (res.ok) {
-      isHostAiOnline = true;
-      return true;
+  await loadHostConfig();
+
+  // 端點候選順序：
+  // 1. 若當前網頁為 HTTPS (如 GitHub Pages)，無法發出非安全 http://，因此若有 HTTPS 隧道端點優先使用
+  // 2. 若在本地 HTTP，則優先嘗試本地 http://localhost:11434，再嘗試隧道端點
+  const candidateEndpoints = [];
+  if (window.location.protocol === 'https:') {
+    if (dynamicHostEndpoint && dynamicHostEndpoint.startsWith('https://')) {
+      candidateEndpoints.push(dynamicHostEndpoint);
     }
-  } catch (err) {
-    isHostAiOnline = false;
+  } else {
+    candidateEndpoints.push('http://localhost:11434');
+    if (dynamicHostEndpoint && !candidateEndpoints.includes(dynamicHostEndpoint)) {
+      candidateEndpoints.push(dynamicHostEndpoint);
+    }
+  }
+
+  for (const ep of candidateEndpoints) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2500);
+      const res = await fetch(`${ep}/api/tags`, {
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.models && data.models.length > 0) {
+          dynamicHostModel = data.models[0].name;
+        }
+        dynamicHostEndpoint = ep;
+        isHostAiOnline = true;
+        return true;
+      }
+    } catch (err) {
+      // 嘗試下一端點
+    }
   }
   isHostAiOnline = false;
   return false;
@@ -3622,8 +3668,8 @@ function updateAiStatusUI(overrideEngine = null) {
   // 更新狀態橫幅 Banner
   if (isHostAiOnline) {
     if (bannerIcon) bannerIcon.textContent = '🟢';
-    if (bannerTitle) bannerTitle.textContent = '神殿專屬主機在線中 (AI 靈能已啟動)';
-    if (bannerDesc) bannerDesc.textContent = '神殿主機已開啟專屬 AI 服務，全站求籤者無需輸入任何金鑰即可直接提問！';
+    if (bannerTitle) bannerTitle.textContent = `神殿專屬主機在線中 (模型: ${dynamicHostModel})`;
+    if (bannerDesc) bannerDesc.textContent = `神殿主機已開啟專屬 AI 服務 (${dynamicHostModel})，全站求籤者無需輸入任何金鑰即可直接提問！`;
   } else if (isGeminiReady) {
     if (bannerIcon) bannerIcon.textContent = '⚪';
     if (bannerTitle) bannerTitle.textContent = `神殿主機離線 (已就緒個人 Gemini: ${geminiModel})`;
@@ -3640,7 +3686,7 @@ function updateAiStatusUI(overrideEngine = null) {
       choiceHostBtn.classList.remove('disabled');
       choiceHostBtn.classList.toggle('selected', activeAiEngine === 'host');
       choiceHostDot.className = 'choice-indicator-dot dot-online';
-      choiceHostSub.textContent = '免費運算 · 主機在線';
+      choiceHostSub.textContent = `🟢 主機在線 (${dynamicHostModel})`;
     } else {
       choiceHostBtn.classList.add('disabled');
       choiceHostBtn.classList.remove('selected');
