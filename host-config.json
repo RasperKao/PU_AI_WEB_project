@@ -1,5 +1,5 @@
-{
-  "endpoint": "http://localhost:11434",
-  "model": "llama3.2",
-  "updatedAt": "2026-10-19T23:00:00Z"
+﻿{
+    "endpoint":  "https://loud-dozen-america-page.trycloudflare.com",
+    "model":  "llama3.2",
+    "updatedAt":  "2026-10-19T23:39:43+08:00"
 }
