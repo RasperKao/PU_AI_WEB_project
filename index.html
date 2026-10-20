@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=35.0">
+  <link rel="stylesheet" href="css/style.css?v=37.0">
 </head>
 <body>
 
@@ -608,6 +608,32 @@
                 <span id="ritualTypeName" class="altar-method-name gold-text">神聖天象法器</span>
               </div>
 
+              <!-- ❖ 神意印證門檻選擇（在抽候選籤前自選 0~3 次，預選 1 次） ❖ -->
+              <div class="ritual-threshold-selector" id="ritualThresholdSelector">
+                <div class="threshold-header-row">
+                  <span class="threshold-title gold-text serif">❖ 聖意印證門檻</span>
+                  <span class="threshold-hint" id="thresholdHintText">預選 1 聖 · 抽籤前可自由設定</span>
+                </div>
+                <div class="threshold-buttons-row">
+                  <button type="button" class="threshold-pill-btn" data-threshold="0" onclick="window.selectAffirmationThreshold(0)">
+                    <span class="pill-dot">⚡</span>
+                    <span class="pill-label">0 聖 · 直定天命</span>
+                  </button>
+                  <button type="button" class="threshold-pill-btn active" data-threshold="1" onclick="window.selectAffirmationThreshold(1)">
+                    <span class="pill-dot">📜</span>
+                    <span class="pill-label">1 聖 · 一印即允</span>
+                  </button>
+                  <button type="button" class="threshold-pill-btn" data-threshold="2" onclick="window.selectAffirmationThreshold(2)">
+                    <span class="pill-dot">⚖️</span>
+                    <span class="pill-label">2 聖 · 陰陽相照</span>
+                  </button>
+                  <button type="button" class="threshold-pill-btn" data-threshold="3" onclick="window.selectAffirmationThreshold(3)">
+                    <span class="pill-dot">🏛️</span>
+                    <span class="pill-label">3 聖 · 三聖全滿</span>
+                  </button>
+                </div>
+              </div>
+
               <!-- 候選籤與三聖神印 HUD -->
               <div id="ritualCandidateHUD" class="ritual-candidate-hud">
                 <div id="candidateCardSlot" class="candidate-card-slot">
@@ -618,11 +644,24 @@
                 </div>
 
                 <div class="three-seals-wrap" id="threeSealsWrap">
-                  <span id="threeSealsLabel" class="three-seals-label">神聖印記進度 (已獲 0 / 需連獲 3)：</span>
+                  <span id="threeSealsLabel" class="three-seals-label">神聖印記進度 (已獲 0 / 需 1 次)：</span>
                   <div id="threeSealsContainer" class="three-seals-container">
-                    <span class="seal-slot" id="sealSlot0" title="天之印記">⚪</span>
-                    <span class="seal-slot" id="sealSlot1" title="地之印記">⚪</span>
-                    <span class="seal-slot" id="sealSlot2" title="人之印記">⚪</span>
+                    <span class="seal-slot" id="sealSlot0" title="神聖印記">⚪</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 候選籤抽中浮空聚光燈放大舞台 (Spotlight Zoom & Fly-in Overlay) -->
+              <div id="candidateSpotlightOverlay" class="candidate-spotlight-overlay" style="display: none;">
+                <div class="spotlight-dim-backdrop"></div>
+                <div class="spotlight-vertical-cone"></div>
+                <div class="spotlight-floating-card-wrap" id="spotlightFloatingCard">
+                  <div class="spotlight-card-glare"></div>
+                  <div class="spotlight-card-body">
+                    <div class="spotlight-card-crest">✨</div>
+                    <div class="spotlight-card-id serif gold-text" id="spotlightCardPoemId">第 105 籤</div>
+                    <div class="spotlight-card-title serif" id="spotlightCardPoemTitle">【天地乾坤】</div>
+                    <div class="spotlight-card-tag" id="spotlightCardTag">❖ 命定真言 · 候選靈籤已現 ❖</div>
                   </div>
                 </div>
               </div>
@@ -999,7 +1038,7 @@
   <script src="js/sound.js?v=22.0"></script>
   <script src="js/data.js?v=33.0"></script>
   <script src="js/canvas-poster.js?v=22.0"></script>
-  <script src="js/app.js?v=34.0"></script>
+  <script src="js/app.js?v=37.0"></script>
 
 </body>
 </html>

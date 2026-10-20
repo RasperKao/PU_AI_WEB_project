@@ -1663,10 +1663,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/indigenous_taiwan.png',
     artifactName: '排灣百步蛇雙陶壺 ＋ 刺球神竿與五彩琉璃珠',
     heading: '祖靈神竿 · 琉璃靈占',
-    prompt: '請先澄心默禱向祖靈稟報姓名與困局，隨後搖動神竿抽取靈籤，並依祖靈之火三度確認：',
+    prompt: '請先澄心默禱向祖靈稟報姓名與困局，隨後搖動神竿抽取靈籤，並依祖靈之火印證神意：',
     btnDraw: '🎋 搖動神竿 · 叩求靈籤',
-    btnConfirm: '✨ 傾注神泉 · 叩請祖靈三光認證',
-    sealName: '祖靈三光靈印',
+    btnConfirmBase: '🕊️ 祈請神鳥 · 叩請相思祖靈印',
+    btnConfirm: '🕊️ 祈請神鳥 · 叩請相思祖靈印',
+    actionVerb: '相思鳥占',
+    actionFormat: (n) => `（拋擲第 ${n} 粒神樹種子）`,
+    baseSealName: '相思祖靈神印',
+    sealName: '相思祖靈神印',
     affirmationText: '【祖靈神火應允】青藍祖靈之火騰躍，琉璃神珠落於日輪吉位！',
     hesitationText: '【祖靈沉思未定】神鳥於密林盤旋啼鳴未決，祖靈示意心念未純，此籤收回。',
     rejectionText: '【祖靈示警暫止】陶壺神煙散去，珠落盤外，祖靈示警時機未至，請換籤再求。',
@@ -1678,10 +1682,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/chinese.png',
     artifactName: '紫檀雕龍靈籤筒 ＋ 硃砂紅木月牙聖筊',
     heading: '心誠則靈 · 搖籤擲筊',
-    prompt: '請先於心中默禱姓名與困局，隨後點擊靈籤筒搖籤，並以紅木聖筊三度叩問神意：',
+    prompt: '請先於心中默禱姓名與困局，隨後點擊靈籤筒搖籤，並以紅木聖筊叩問神尊聖意：',
     btnDraw: '🔮 搖動靈籤筒 · 叩求一籤',
-    btnConfirm: '✨ 虔誠擲筊 · 叩請神尊三聖認證',
-    sealName: '天地人三聖筊確認',
+    btnConfirmBase: '✨ 虔誠擲筊 · 叩請神尊聖意',
+    btnConfirm: '✨ 虔誠擲筊 · 叩請神尊聖意',
+    actionVerb: '擲筊',
+    actionFormat: (n) => `（擲出第 ${n} 筊）`,
+    baseSealName: '天地人聖筊',
+    sealName: '天地人聖筊',
     affirmationText: '【聖筊大吉】一平一凸、陰陽和合！神尊首肯應許！',
     hesitationText: '【笑筊沉思】兩平朝天、神明發笑！神意示意事未明朗，非此命定之籤。',
     rejectionText: '【陰筊怒示】兩凸朝天、神明不允！此籤非汝今時之解，退籤重抽。',
@@ -1693,10 +1701,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/japanese.png',
     artifactName: '手水舍神聖御手洗石槽 ＋ 浮水水占御神籤',
     heading: '澄心御手洗 · 水占靈感',
-    prompt: '將御神籤浮於手水舍清泉之上，泉水漸漸映透墨跡，需獲神泉三次澄明認可：',
+    prompt: '將御神籤浮於手水舍清泉之上，泉水漸漸映透墨跡，祈請神泉澄明認可：',
     btnDraw: '⛩️ 奉納神籤 · 迎取候選靈符',
-    btnConfirm: '💧 浸潤神泉 · 叩請水占三澄靈印',
-    sealName: '水占三澄御神印',
+    btnConfirmBase: '💧 浸潤神泉 · 叩請水占御神印',
+    btnConfirm: '💧 浸潤神泉 · 叩請水占御神印',
+    actionVerb: '水占御印',
+    actionFormat: (n) => `（祈請第 ${n} 次神泉御印）`,
+    baseSealName: '水占澄心御神印',
+    sealName: '水占澄心御神印',
     affirmationText: '【神水昭然】清泉波紋金光蕩漾，金色神諭墨跡躍然紙上！',
     hesitationText: '【墨意淡隱】神水漣漪未平，神文字半現即隱，神官輕鈴提醒心意未定。',
     rejectionText: '【散墨不顯】神泉水氣散亂，墨痕隱沒不顯，神明示意更換新籤。',
@@ -1708,10 +1720,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/greek.png',
     artifactName: '德爾菲三腳青銅聖火鼎 ＋ 阿波羅金色月桂葉',
     heading: '德爾菲聖火 · 燃香問諭',
-    prompt: '將月桂葉投於阿波羅聖火鼎，隨金色神火升騰三度叩問德爾菲神諭：',
+    prompt: '將月桂葉投於阿波羅聖火鼎，隨金色神火升騰叩問德爾菲神諭：',
     btnDraw: '🔥 喚醒神火 · 抽取命運金卡',
-    btnConfirm: '🌿 投入月桂 · 叩請阿波羅三火印記',
-    sealName: '阿波羅神火三印',
+    btnConfirmBase: '🌿 投入月桂 · 叩請阿波羅神火印記',
+    btnConfirm: '🌿 投入月桂 · 叩請阿波羅神火印記',
+    actionVerb: '神火示諭',
+    actionFormat: (n) => `（叩請第 ${n} 次神火示諭）`,
+    baseSealName: '阿波羅神火印記',
+    sealName: '阿波羅神火印記',
     affirmationText: '【純金神火凌空】聖火鼎噴薄純金火柱，阿波羅太陽神光破雲普照！',
     hesitationText: '【火苗青煙微明】月桂青煙盤旋未決，德爾菲先知示意神諭隱晦，退籤重省。',
     rejectionText: '【神火嘶啞熄退】火星暴裂縮回炭底，神殿宣告神諭閉合，換籤重求。',
@@ -1723,10 +1739,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/norse_german.png',
     artifactName: '世界之樹梣木神聖盤 ＋ 發光盧恩符文石組',
     heading: '世界之樹 · 符文啟示',
-    prompt: '自獸皮袋抽出一枚盧恩符文石置於梣木盤，投擲三次聆聽諾倫三女神命運編織：',
+    prompt: '自獸皮袋抽出一枚盧恩符文石置於梣木盤，投擲聆聽諾倫三女神命運編織：',
     btnDraw: '⚡ 探摸獸皮袋 · 抽取候選符文',
-    btnConfirm: 'ᛟ 投擲符文石 · 叩請諾倫三極光印',
-    sealName: '諾倫命運三極光印',
+    btnConfirmBase: 'ᛟ 投擲符文石 · 叩請諾倫命運光印',
+    btnConfirm: 'ᛟ 投擲符文石 · 叩請諾倫命運光印',
+    actionVerb: '盧恩神木',
+    actionFormat: (n) => `（拋擲第 ${n} 枚盧恩符文）`,
+    baseSealName: '諾倫命運極光印',
+    sealName: '諾倫命運極光印',
     affirmationText: '【符文正位朝天】符文正面光明，爆發璀璨冰藍極光，三女神順行應許！',
     hesitationText: '【符文覆面無字】符文翻向背面不可見，命運女神遮蔽天機，換石重摸。',
     rejectionText: '【逆位寒風受阻】符文倒立（Merkstave），寒風呼嘯警示受阻，重求新石。',
@@ -1738,10 +1758,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/egyptian.png',
     artifactName: '瑪亞特真理黃金天平 ＋ 正義白羽毛',
     heading: '真理天平 · 靈魂稱量',
-    prompt: '自聖甲蟲秘匣浮現象形神碑，於瑪亞特天平稱量三次，需獲絕對真理平衡：',
+    prompt: '自聖甲蟲秘匣浮現象形神碑，於瑪亞特天平進行稱量，尋求絕對真理平衡：',
     btnDraw: '🏺 開啟秘匣 · 浮現象形神碑',
-    btnConfirm: '⚖️ 稱量真理 · 叩請瑪亞特三柱天平印',
-    sealName: '瑪亞特三柱真理神印',
+    btnConfirmBase: '⚖️ 稱量真理 · 叩請瑪亞特天平印',
+    btnConfirm: '⚖️ 稱量真理 · 叩請瑪亞特天平印',
+    actionVerb: '真理稱量',
+    actionFormat: (n) => `（進行第 ${n} 次真理稱量）`,
+    baseSealName: '瑪亞特真理神印',
+    sealName: '瑪亞特真理神印',
     affirmationText: '【真理絕對平衡】黃金天平兩端齊平，純白天羽與聖甲蟲金光共鳴！',
     hesitationText: '【天平微幅晃動】天平左右懸而未決，阿蒙神舟未動，退回換取新神碑。',
     rejectionText: '【天平沉墜失衡】天平向濁世傾墜，羽毛飛散，真理不納此問，換碑重求。',
@@ -1753,10 +1777,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/africa.png',
     artifactName: '伊法雕花紅木神盤 (Opon Ifa) ＋ 象牙叩擊杖 ＋ 棕櫚堅果',
     heading: '伊法奧度 · 祖靈古訓',
-    prompt: '象牙杖叩盤顯露金沙奧度，投擲四枚棕櫚堅果三次，尋求奧盧倫與埃舒指引：',
+    prompt: '象牙杖叩盤顯露金沙奧度，投擲四枚棕櫚堅果，尋求奧盧倫與埃舒指引：',
     btnDraw: '🦁 叩擊紅木盤 · 顯現奧度候選卦',
-    btnConfirm: '🌰 拋擲堅果 · 叩請伊法三光祖靈印',
-    sealName: '伊法奧度三祖靈印',
+    btnConfirmBase: '🌰 拋擲堅果 · 叩請伊法祖靈印',
+    btnConfirm: '🌰 拋擲堅果 · 叩請伊法祖靈印',
+    actionVerb: '祖靈占果',
+    actionFormat: (n) => `（拋擲第 ${n} 顆伊法神果）`,
+    baseSealName: '伊法奧度祖靈印',
+    sealName: '伊法奧度祖靈印',
     affirmationText: '【奧度吉兆順行 (Ire)】堅果排列大吉，金沙大放光華，埃舒神慈悲應許！',
     hesitationText: '【卦象平衝未定】堅果位居邊界，神靈提示淨心重理心念，換卦重叩。',
     rejectionText: '【堅果散亂相逆 (Ibi)】堅果相斥跌出盤外，金沙散亂，非今時之道，重請新卦。',
@@ -1768,10 +1796,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/arabic.png',
     artifactName: '伊斯蘭黃金立體天文星盤 ＋ 星座指針',
     heading: '天狼照耀 · 星盤密碼',
-    prompt: '旋轉星盤星圖網對齊天球座標，三次校準命運吉星交會相位：',
+    prompt: '旋轉星盤星圖網對齊天球座標，校準命運吉星交會相位：',
     btnDraw: '🪐 轉動星盤 · 鎖定星象候選籤',
-    btnConfirm: '✨ 校準星軌 · 叩請天狼三星交會印',
-    sealName: '天狼三星交會印',
+    btnConfirmBase: '✨ 校準星軌 · 叩請天狼星象印',
+    btnConfirm: '✨ 校準星軌 · 叩請天狼星象印',
+    actionVerb: '星軌校準',
+    actionFormat: (n) => `（校準第 ${n} 重星軌天相）`,
+    baseSealName: '天狼星象交會印',
+    sealName: '天狼星象交會印',
     affirmationText: '【吉星角宿共振 (Sa\'d)】星盤指針與天頂吉星完美重合，銀河藍金星爆！',
     hesitationText: '【星位平衝待定】天球光芒柔弱，星軌未成角宿，提示重轉星盤。',
     rejectionText: '【凶星刑剋逆位 (Nahs)】星軌逆行錯位，星盤光芒暗淡，天機阻滯換抽新圖。',
@@ -1783,10 +1815,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/mesoamerica.png',
     artifactName: '泰茲卡特利波卡黑曜石神鏡 ＋ 翡翠玉珠',
     heading: '煙霧神鏡 · 曆法天機',
-    prompt: '凝視黑曜石神鏡之反光青煙，三次呼喚羽蛇神金陽透破迷霧：',
+    prompt: '凝視黑曜石神鏡之反光青煙，呼喚羽蛇神金陽透破迷霧：',
     btnDraw: '🦅 拂拭神鏡 · 喚出曆法候選牌',
-    btnConfirm: '☀️ 凝神觀煙 · 叩請羽蛇神三日輪印',
-    sealName: '羽蛇神三日輪印',
+    btnConfirmBase: '☀️ 凝神觀煙 · 叩請羽蛇神日輪印',
+    btnConfirm: '☀️ 凝神觀煙 · 叩請羽蛇神日輪印',
+    actionVerb: '金陽觀照',
+    actionFormat: (n) => `（觀測第 ${n} 輪神鏡日光）`,
+    baseSealName: '羽蛇神日輪神印',
+    sealName: '羽蛇神日輪神印',
     affirmationText: '【金陽透鏡映照】神鏡騰起金色祥煙，日光化為純金神環刺破迷霧！',
     hesitationText: '【灰煙繚繞未散】鏡面倒影模糊不顯，神鏡沉睡，再行擦拭換牌重求。',
     rejectionText: '【深淵漆黑無光】鏡面如吞噬深淵無絲毫反光，神靈拒照，退回重求。',
@@ -1798,10 +1834,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/inca_quechua.png',
     artifactName: '印加太陽神黃金神盤 ＋ 雙色神聖古柯葉',
     heading: '因蒂日輪 · 大地古柯',
-    prompt: '朝雪山阿普吹氣祈請，拋撒三片神聖古柯葉，需三次皆獲翠綠朝天吉相：',
+    prompt: '朝雪山阿普吹氣祈請，拋撒神聖古柯葉，觀測是否獲翠綠朝天吉相：',
     btnDraw: '☀️ 捧呈金盤 · 抽出一紙山神籤',
-    btnConfirm: '🍃 拋撒古柯葉 · 叩請安地斯山神三印',
-    sealName: '安地斯山神三印',
+    btnConfirmBase: '🍃 拋撒古柯葉 · 叩請安地斯山神印',
+    btnConfirm: '🍃 拋撒古柯葉 · 叩請安地斯山神印',
+    actionVerb: '山神古柯',
+    actionFormat: (n) => `（拋撒第 ${n} 重黃金古柯）`,
+    baseSealName: '安地斯山神印',
+    sealName: '安地斯山神印',
     affirmationText: '【翠綠向陽吉相 (Allin)】古柯葉翠綠朝天落在太陽神徽之上，山神允准！',
     hesitationText: '【葉片重疊折損】葉片相交遮蔽，山風微弱，大地之母示意心意未通。',
     rejectionText: '【白面翻覆盤外 (Mana Allin)】古柯葉蒼白背面向天飄散盤外，收回換籤。',
@@ -1813,10 +1853,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/sanskrit.png',
     artifactName: '青銅吠陀火祭祭壇 (Havan Kund) ＋ 金剛菩提念珠',
     heading: '阿耆尼聖火 · 吠陀真言',
-    prompt: '向吠陀銅火壇奉獻酥油與香木，以阿耆尼聖火旋勢三次確認天命：',
+    prompt: '向吠陀銅火壇奉獻酥油與香木，以阿耆尼聖火旋勢確認天命：',
     btnDraw: '🕉️ 誦念真言 · 浮現梵文候選籤',
-    btnConfirm: '🔥 奉納酥油 · 叩請阿耆尼聖火三印',
-    sealName: '阿耆尼聖火三印',
+    btnConfirmBase: '🔥 奉納酥油 · 叩請阿耆尼聖火印',
+    btnConfirm: '🔥 奉納酥油 · 叩請阿耆尼聖火印',
+    actionVerb: '聖火旋勢',
+    actionFormat: (n) => `（奉納第 ${n} 重阿耆尼聖火）`,
+    baseSealName: '阿耆尼聖火印',
+    sealName: '阿耆尼聖火印',
     affirmationText: '【順時純金火舌】阿耆尼聖火順時針螺旋騰空，純金火舌香氣四溢！',
     hesitationText: '【火苗溫吞微弱】火焰平緩未熾，檀木未透，火神示意心念未一，再求新籤。',
     rejectionText: '【逆旋霹靂雜煙】火舌爆出雜響冒出黑煙，火神不納此問，換籤重禱。',
@@ -1828,10 +1872,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/persian.png',
     artifactName: '阿塔什銀鍍金聖火甕 ＋ 聖枝神束 (Baresman)',
     heading: '阿胡拉光明 · 聖枝清音',
-    prompt: '輕擊聖枝神束叩向阿塔什火壇，三次聆聽天籟共振與白金聖火光芒：',
+    prompt: '輕擊聖枝神束叩向阿塔什火壇，聆聽天籟共振與白金聖火光芒：',
     btnDraw: '🔥 瞻仰聖火 · 浮現善思金牌',
-    btnConfirm: '⚔️ 叩擊聖枝 · 叩請善思光明三印',
-    sealName: '善思光明三印',
+    btnConfirmBase: '⚔️ 叩擊聖枝 · 叩請善思光明印',
+    btnConfirm: '⚔️ 叩擊聖枝 · 叩請善思光明印',
+    actionVerb: '聖枝清音',
+    actionFormat: (n) => `（叩擊第 ${n} 次聖枝神音）`,
+    baseSealName: '善思光明神印',
+    sealName: '善思光明神印',
     affirmationText: '【聖枝天籟清鳴】金屬長鳴如天籟，聖火甕騰起白金烈焰，光明之神應允！',
     hesitationText: '【餘音沉濁微弱】敲擊聲悶濁無延音，聖火未動，善思未顯，換籤重敲。',
     rejectionText: '【暗啞火縮炭底】聲響沉啞，白金火光縮回炭底，黑暗阻礙，重換新籤。',
@@ -1843,10 +1891,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/english.png',
     artifactName: '德魯伊三螺旋銀聖釜 ＋ 歐甘樹木占卜籤',
     heading: '阿瑟聖釜 · 歐甘神木',
-    prompt: '投入槲寄生入銀聖釜神泉，三次觀測水面是否激盪出完美三螺旋仙靈光環：',
+    prompt: '投入槲寄生入銀聖釜神泉，觀測水面是否激盪出完美三螺旋仙靈光環：',
     btnDraw: '🗡️ 探摸聖釜 · 抽出一柄石中劍籤',
-    btnConfirm: '🌿 投入槲寄生 · 叩請仙靈三螺旋光印',
-    sealName: '仙靈三螺旋光印',
+    btnConfirmBase: '🌿 投入槲寄生 · 叩請仙靈螺旋光印',
+    btnConfirm: '🌿 投入槲寄生 · 叩請仙靈螺旋光印',
+    actionVerb: '歐甘漣漪',
+    actionFormat: (n) => `（觀測第 ${n} 重三螺旋水紋）`,
+    baseSealName: '仙靈螺旋光印',
+    sealName: '仙靈螺旋光印',
     affirmationText: '【三螺旋金紋顯聖】水面漣漪完美旋出三重螺旋金光環，星月倒影大放！',
     hesitationText: '【微波散亂迷霧】水紋細碎不成圓，迷霧低垂，湖中女士未示，重撥神泉。',
     rejectionText: '【波紋遭葉擊碎】水面遭落葉擊碎泛黑，仙靈隱匿，此籤作廢換籤重求。',
@@ -1858,9 +1910,13 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/french.png',
     artifactName: '百合花金色聖體顯靈座 ＋ 白水晶真理球',
     heading: '聖體晶光 · 貞德祈恩',
-    prompt: '撫觸金色顯靈座之白水晶球，三次引導天界神光折射，祈求聖靈印記：',
+    prompt: '撫觸金色顯靈座之白水晶球，引導天界神光折射，祈求聖靈印記：',
     btnDraw: '⚜️ 瞻仰晶球 · 顯化聖女候選籤',
+    btnConfirmBase: '✨ 祈請天光 · 叩請三位一體聖印',
     btnConfirm: '✨ 祈請天光 · 叩請三位一體聖印',
+    actionVerb: '晶光天啟',
+    actionFormat: (n) => `（祈請第 ${n} 次天光折射）`,
+    baseSealName: '三位一體聖印',
     sealName: '三位一體聖印',
     affirmationText: '【七彩聖光綻放】水晶球通體純白透亮，折射出絢爛七彩聖光，天使齊鳴！',
     hesitationText: '【折射平淡冷白】水晶球光華柔弱無彩，主保聖人提示心念尚待磨礪。',
@@ -1873,10 +1929,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/italian.png',
     artifactName: '文藝復興大理石黃金鼎 ＋ 命運神籤 (Sortes)',
     heading: '文藝金鼎 · 普萊內斯泰神籤',
-    prompt: '搖動大理石金鼎使青銅籤牌落地，三次觀測是否仰天顯現勝利月桂冠：',
+    prompt: '搖動大理石金鼎使青銅籤牌落地，觀測是否仰天顯現勝利月桂冠：',
     btnDraw: '🏛️ 搖動金鼎 · 躍出候選青銅籤',
-    btnConfirm: '📜 擲落神籤 · 叩請命運三月桂冠印',
-    sealName: '命運三月桂冠印',
+    btnConfirmBase: '📜 擲落神籤 · 叩請命運月桂冠印',
+    btnConfirm: '📜 擲落神籤 · 叩請命運月桂冠印',
+    actionVerb: '月桂神籤',
+    actionFormat: (n) => `（擲落第 ${n} 枚青銅神籤）`,
+    baseSealName: '命運月桂冠印',
+    sealName: '命運月桂冠印',
     affirmationText: '【桂冠顯印大吉 (Faustum)】青銅籤仰天現出勝利月桂冠金印，諸神嘉許！',
     hesitationText: '【籤落立側未定】神籤立於石隙不倒不仰，西比爾女先知示意命運未定。',
     rejectionText: '【覆面倒扣朝地 (Dirum)】神籤倒扣朝下金光盡失，凶兆阻滯，換籤重卜。',
@@ -1888,10 +1948,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/spanish.png',
     artifactName: '安達魯西亞鎏金寶石聖杯 ＋ 雕骨玫瑰念珠',
     heading: '寶石聖杯 · 玫瑰默禱',
-    prompt: '在鎏金聖杯案前撥動三顆聖念珠，三次觀測聖燭火焰是否純金挺拔：',
+    prompt: '在鎏金聖杯案前撥動聖念珠，觀測聖燭火焰是否純金挺拔：',
     btnDraw: '🍷 敬奉聖杯 · 展開泥金候選卷軸',
-    btnConfirm: '✝️ 撥動念珠 · 叩請聖三三榮光印',
-    sealName: '聖三三榮光印',
+    btnConfirmBase: '✝️ 撥動念珠 · 叩請聖三榮光印',
+    btnConfirm: '✝️ 撥動念珠 · 叩請聖三榮光印',
+    actionVerb: '玫瑰默禱',
+    actionFormat: (n) => `（撥動第 ${n} 顆聖念珠）`,
+    baseSealName: '聖三榮光印',
+    sealName: '聖三榮光印',
     affirmationText: '【聖燭純金挺拔】聖燭火苗筆直挺拔、紅寶石迸發紅金暖光，主聽其求！',
     hesitationText: '【燭焰低垂微晃】燭火隨微風搖曳忽明忽暗，天意沉思，再行祈告換籤。',
     rejectionText: '【燭淚奔流欲滅】火苗跳動冒出黑煙，祈請未准，換卡再求。',
@@ -1903,10 +1967,14 @@ const CULTURAL_RITUAL_DATA = {
     artifactImg: 'ritual_artifacts/russian.png',
     artifactName: '斯拉夫木雕鍍金神龕盒 ＋ 純銀聖像金牌 ＋ 蜂蠟祈福燭',
     heading: '木雕神龕 · 融蠟神啟',
-    prompt: '開啟神龕盒滴下神聖蜂蠟入冰水盆，三次觀測是否凝結為圓滿金環雙翼：',
+    prompt: '開啟神龕盒滴下神聖蜂蠟入冰水盆，觀測是否凝結為圓滿金環雙翼：',
     btnDraw: '❄️ 開啟神龕 · 浮現斯拉夫守護牌',
-    btnConfirm: '🕯️ 滴注融蠟 · 叩請斯拉夫三聖光印',
-    sealName: '斯拉夫三聖光印',
+    btnConfirmBase: '🕯️ 滴注融蠟 · 叩請斯拉夫聖光印',
+    btnConfirm: '🕯️ 滴注融蠟 · 叩請斯拉夫聖光印',
+    actionVerb: '融蠟神啟',
+    actionFormat: (n) => `（滴注第 ${n} 滴神聖融蠟）`,
+    baseSealName: '斯拉夫聖光印',
+    sealName: '斯拉夫聖光印',
     affirmationText: '【蜂蠟凝成金環】蜂蠟在水中凝結為金色圓環與雙翼，純銀聖像光華大盛！',
     hesitationText: '【蠟散零星小珠】蜂蠟散為零星小珠未成實形，聖靈提醒尚待時機。',
     rejectionText: '【蠟塊沉底暗淡】蠟塊直接沉落盆底暗淡無光，嚴肅警示，收回重求。',
@@ -1924,8 +1992,93 @@ CULTURAL_RITUAL_DATA.indigenous = CULTURAL_RITUAL_DATA.indigenous_taiwan;
 
 // 儀式當前動態狀態變數
 let ritualCandidatePoem = null;
-let ritualAffirmationCount = 0; // 0 to 3
+let ritualAffirmationCount = 0; // 當前成功累計次數
+let targetAffirmationCount = 1; // 預設門檻為 1 次（一印即允，最符合現代直覺）
 let isRitualAnimating = false;
+
+// ❖ 門檻切換方法 (0: 免確認直出, 1: 一印即允, 2: 雙印相照, 3: 三聖全滿)
+window.selectAffirmationThreshold = function(count) {
+  count = parseInt(count, 10);
+  if (isNaN(count) || count < 0 || count > 3) count = 1;
+  if (isRitualAnimating || ritualCandidatePoem) return; // 抽籤前才允許切換
+  targetAffirmationCount = count;
+
+  // 播放切換輕脆回饋音效
+  try {
+    if (window.soundEngine && typeof window.soundEngine.playShengJiaoTone === 'function') {
+      window.soundEngine.playShengJiaoTone();
+    }
+  } catch (e) {}
+
+  // 更新按鈕 active 樣式
+  document.querySelectorAll('.threshold-pill-btn').forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.threshold, 10) === count);
+  });
+
+  // 更新提示文字
+  const hintEl = document.getElementById('thresholdHintText');
+  if (hintEl) {
+    if (count === 0) hintEl.textContent = '⚡ 免覆問印證 · 抽中候選籤直接解密！';
+    else if (count === 1) hintEl.textContent = '📜 一印即允 · 獲得 1 次應許即成天命！';
+    else if (count === 2) hintEl.textContent = '⚖️ 雙印相照 · 需連續 2 次應許！';
+    else if (count === 3) hintEl.textContent = '🏛️ 古典最高考驗 · 需連續 3 次應許！';
+  }
+
+  // 動態更新神印 HUD
+  renderAffirmationSealsHUD();
+};
+
+// 全域委派監聽點擊，確保任何裝置與內嵌元素均能 100% 響應點擊
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.threshold-pill-btn');
+  if (btn) {
+    e.preventDefault();
+    const count = parseInt(btn.dataset.threshold, 10);
+    if (!isNaN(count)) {
+      window.selectAffirmationThreshold(count);
+    }
+  }
+});
+
+// 動態更新神印 HUD
+function renderAffirmationSealsHUD() {
+  const sealsContainer = document.getElementById('threeSealsContainer');
+  const sealsLabel = document.getElementById('threeSealsLabel');
+  const cultKey = selectedDeity?.culture_key || selectedCulture || 'chinese';
+  const lore = CULTURAL_RITUAL_DATA[cultKey] || CULTURAL_RITUAL_DATA.chinese;
+  const sealBase = lore.baseSealName || lore.sealName || '聖意印記';
+
+  if (!sealsContainer) return;
+  sealsContainer.innerHTML = '';
+
+  if (targetAffirmationCount === 0) {
+    // 0 聖：直定天命，完全拿掉圓圈圈，以橫向金色膠囊徽章優雅呈現
+    if (sealsLabel) sealsLabel.style.display = 'none';
+    const badge = document.createElement('div');
+    badge.className = 'direct-pass-horizontal-badge';
+    badge.innerHTML = `<span class="direct-pass-icon">⚡</span><span class="direct-pass-text">${sealBase} · 直定天命模式（免覆問印證 · 抽籤即解密）</span>`;
+    sealsContainer.appendChild(badge);
+  } else {
+    // 1~3 聖：標準神印進度，顯示圓圈圈印記槽位
+    if (sealsLabel) {
+      sealsLabel.style.display = 'inline-block';
+      sealsLabel.textContent = `${sealBase}進度 (已獲 ${ritualAffirmationCount} / 需 ${targetAffirmationCount})：`;
+    }
+    for (let i = 0; i < targetAffirmationCount; i++) {
+      const slot = document.createElement('span');
+      slot.className = 'seal-slot';
+      slot.id = `sealSlot${i}`;
+      slot.title = `第 ${i + 1} 重印記`;
+      if (i < ritualAffirmationCount) {
+        slot.classList.add('ignited');
+        slot.textContent = '🌟';
+      } else {
+        slot.textContent = '⚪';
+      }
+      sealsContainer.appendChild(slot);
+    }
+  }
+}
 
 /* --------------------------------------------------------------------------
    Slice 4 初始化法壇舞台與專屬法器
@@ -1944,7 +2097,6 @@ function setupCulturalRitualArena() {
   const deityCardWrap = document.getElementById('grandDeityCardWrap');
   const candidatePill = document.getElementById('candidateCardPill');
   const candidateTitle = document.getElementById('candidateCardTitle');
-  const sealsLabel = document.getElementById('threeSealsLabel');
   const guidanceWord = document.getElementById('ritualDeityGuidanceWord');
   const statusText = document.getElementById('ritualPrayerStatusText');
   const responseIcon = document.getElementById('ritualResponseIcon');
@@ -1954,17 +2106,14 @@ function setupCulturalRitualArena() {
   ritualAffirmationCount = 0;
   isRitualAnimating = false;
 
-  // 重置三神印 HUD
-  for (let i = 0; i < 3; i++) {
-    const slot = document.getElementById(`sealSlot${i}`);
-    if (slot) {
-      slot.classList.remove('ignited');
-      slot.textContent = '⚪';
-    }
-  }
+  // 同步初始化門檻按鈕與神印 HUD (預設維持 targetAffirmationCount，若未定義則設為 1)
+  if (typeof targetAffirmationCount !== 'number') targetAffirmationCount = 1;
+  window.selectAffirmationThreshold(targetAffirmationCount);
 
   // 重設候選籤標籤
-  if (candidatePill) candidatePill.classList.remove('has-candidate');
+  if (candidatePill) {
+    candidatePill.classList.remove('has-candidate', 'slot-locked-pulse');
+  }
   if (candidateTitle) candidateTitle.textContent = '尚未求得候選籤 · 點擊案前神器叩求一籤';
 
   // 取得目前文明設定
@@ -2001,9 +2150,8 @@ function setupCulturalRitualArena() {
   if (headingTitle) headingTitle.textContent = lore.heading;
   if (recapType) recapType.textContent = lore.artifactName;
   if (promptEl) promptEl.textContent = lore.prompt;
-  if (sealsLabel) sealsLabel.textContent = `${lore.sealName}進度 (已獲 0 / 需連獲 3)：`;
   if (responseIcon) responseIcon.textContent = '🕊️';
-  if (statusText) statusText.textContent = '請屏息凝神，觸碰案前神器啟動天啟……';
+  if (statusText) statusText.textContent = '請先確認上方門檻，隨後點擊案前神器啟動天啟……';
 
   if (guidanceWord) {
     guidanceWord.textContent = `「吾乃【${deityName}】。神威已臨壇加持，汝當澄心明志，搖動案前神器求得候選之籤。」`;
@@ -2012,7 +2160,7 @@ function setupCulturalRitualArena() {
   // 3. 載入對應文明真實法器全景油畫聚焦呈現
   const safeKey = CULTURAL_RITUAL_DATA[cultKey] ? (cultKey === 'german' ? 'norse_german' : (cultKey === 'grecolatin' ? 'greek' : (cultKey === 'indigenous' ? 'indigenous_taiwan' : (cultKey === 'inca' ? 'inca_quechua' : cultKey)))) : 'chinese';
   if (artifactImg) {
-    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=22.0`;
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=24.0`;
     artifactImg.alt = lore.artifactName;
     artifactImg.className = 'ritual-artifact-hero-img';
   }
@@ -2034,7 +2182,7 @@ function setupCulturalRitualArena() {
 }
 
 /* --------------------------------------------------------------------------
-   階段一：搖動法器 · 抽出候選籤牌 (Draw Candidate Poem)
+   階段一：搖動法器 · 抽出候選籤牌 ＋ 浮空放大特寫 ➔ 漸漸縮小歸位
    -------------------------------------------------------------------------- */
 async function handleDrawCandidatePoem() {
   if (isRitualAnimating) return;
@@ -2064,7 +2212,7 @@ async function handleDrawCandidatePoem() {
   }
   const safeKey = CULTURAL_RITUAL_DATA[cultKey] ? (cultKey === 'german' ? 'norse_german' : (cultKey === 'grecolatin' ? 'greek' : (cultKey === 'indigenous' ? 'indigenous_taiwan' : (cultKey === 'inca' ? 'inca_quechua' : cultKey)))) : 'chinese';
   if (artifactImg) {
-    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=23.0`;
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=24.0`;
     artifactImg.className = 'ritual-artifact-hero-img artifact-tossing';
   }
 
@@ -2078,33 +2226,110 @@ async function handleDrawCandidatePoem() {
       ritualCandidatePoem = poems[randIndex];
       ritualCandidatePoem.languageId = selectedCulture;
 
-      // 更新候選籤牌預覽 HUD
-      if (candidatePill) candidatePill.classList.add('has-candidate');
-      if (candidateTitle) {
-        candidateTitle.innerHTML = `✨ 候選靈籤已現：<strong style="color:#fbbf24;">第 ${ritualCandidatePoem.id} 籤【${ritualCandidatePoem.title || '天地乾坤'}】</strong>`;
+      // ========================================================
+      // 🌟 浮空聚光燈特寫放大舞台 (Spotlight Zoom & Fly-in Animation)
+      // ========================================================
+      const spotlightOverlay = document.getElementById('candidateSpotlightOverlay');
+      const spotlightCard = document.getElementById('spotlightFloatingCard');
+      const spotlightPoemId = document.getElementById('spotlightCardPoemId');
+      const spotlightPoemTitle = document.getElementById('spotlightCardPoemTitle');
+      const spotlightCultureTag = document.getElementById('spotlightCardTag');
+
+      if (spotlightPoemId) spotlightPoemId.textContent = `第 ${ritualCandidatePoem.id} 籤`;
+      if (spotlightPoemTitle) spotlightPoemTitle.textContent = `【${ritualCandidatePoem.title || '命運神諭'}】`;
+      if (spotlightCultureTag) spotlightCultureTag.textContent = `❖ ${lore.heading} · 候選靈籤已現 ❖`;
+
+      if (spotlightOverlay) {
+        spotlightOverlay.style.display = 'flex';
+        if (spotlightCard) spotlightCard.classList.remove('anim-fly-to-slot');
       }
 
-      if (responseIcon) responseIcon.textContent = '📜';
-      if (guidanceWord) {
-        guidanceWord.textContent = `「【第 ${ritualCandidatePoem.id} 籤】已浮現案前。天機深遠，汝須擲筊叩問神意三次（${lore.sealName}），連續三聖方為天命真籤；若有不合則須重抽！」`;
-      }
-      if (statusText) {
-        statusText.innerHTML = `✦ 候選籤已至案前！請點擊下方按鈕，擲出【第 1 筊】叩問神意！`;
+      // 播放抽中神聖音效
+      if (window.soundEngine && typeof window.soundEngine.playCardFlip === 'function') {
+        try { window.soundEngine.playCardFlip(); } catch(e) {}
       }
 
-      // 按鈕切換為「階段二：叩問確認（擲出第 1 筊）」
-      if (triggerBtn) {
-        triggerBtn.disabled = false;
-        triggerBtn.innerHTML = `<span>${lore.btnConfirm}（擲出第 1 筊）</span>`;
-        triggerBtn.onclick = () => handleAffirmationToss();
-      }
+      // 停留 1.1 秒讓使用者看清楚放大的特寫籤牌，然後漸漸縮小飛入圖片一槽位
+      setTimeout(() => {
+        if (spotlightCard) {
+          spotlightCard.classList.add('anim-fly-to-slot');
+        }
+
+        setTimeout(() => {
+          if (spotlightOverlay) spotlightOverlay.style.display = 'none';
+
+          // 更新候選籤牌預覽 HUD（觸發鎖定發光動畫）
+          if (candidatePill) {
+            candidatePill.classList.add('has-candidate');
+            candidatePill.classList.remove('slot-locked-pulse');
+            void candidatePill.offsetWidth; // 強制重繪以觸發動畫
+            candidatePill.classList.add('slot-locked-pulse');
+          }
+          if (candidateTitle) {
+            candidateTitle.innerHTML = `✨ 候選靈籤已現：<strong style="color:#fbbf24;">第 ${ritualCandidatePoem.id} 籤【${ritualCandidatePoem.title || '天地乾坤'}】</strong>`;
+          }
+
+          // 判斷是否需要擲筊/印證
+          if (targetAffirmationCount === 0) {
+            // ==========================================
+            // 【門檻 0 聖：直定天命 · 免擲筊】
+            // ==========================================
+            if (responseIcon) responseIcon.textContent = '⚡';
+            if (guidanceWord) {
+              guidanceWord.textContent = `「【第 ${ritualCandidatePoem.id} 籤】已現案前。天心感應，直通天啟，神威直接賜福揭曉！」`;
+            }
+            if (statusText) {
+              statusText.innerHTML = `🌟 <strong style="color:#fde047;">【天心直定 · 零等待解密】</strong> 正在為汝揭曉神聖命定詩篇……`;
+            }
+            if (triggerBtn) {
+              triggerBtn.disabled = true;
+              triggerBtn.innerHTML = `<span>⚡ 天命直定 · 即刻揭曉</span>`;
+            }
+
+            try {
+              if (window.soundEngine) window.soundEngine.playAuspiciousFanfare();
+            } catch (e) {}
+
+            setTimeout(async () => {
+              await finalizeSuccessfulOracle(ritualCandidatePoem, `${lore.baseSealName || lore.sealName} · 天心直定應驗`);
+            }, 1000);
+
+          } else {
+            // ==========================================
+            // 【門檻 1 ~ 3 聖：需依文明傳統叩問】
+            // ==========================================
+            if (responseIcon) responseIcon.textContent = '📜';
+            const actionText = lore.actionFormat ? lore.actionFormat(1) : `（第 1 次印證）`;
+            if (guidanceWord) {
+              if (cultKey === 'chinese') {
+                guidanceWord.textContent = `「【第 ${ritualCandidatePoem.id} 籤】已浮現案前。天機深遠，汝須擲筊叩問神意（需連續 ${targetAffirmationCount} 聖）；若有不合則須重抽！」`;
+              } else {
+                guidanceWord.textContent = `「【第 ${ritualCandidatePoem.id} 籤】已浮現案前。天機深遠，汝須依古訓叩問神意（需獲 ${targetAffirmationCount} 次印證）；若有不合則須重抽！」`;
+              }
+            }
+            if (statusText) {
+              statusText.innerHTML = `✦ 候選籤已至案前！請點擊下方按鈕，${actionText} 叩問神意！`;
+            }
+
+            // 按鈕切換：使用該文明專屬動作稱謂！
+            const confirmBase = lore.btnConfirmBase || lore.btnConfirm;
+            if (triggerBtn) {
+              triggerBtn.disabled = false;
+              triggerBtn.innerHTML = `<span>${confirmBase} ${actionText}</span>`;
+              triggerBtn.onclick = () => handleAffirmationToss();
+            }
+            isRitualAnimating = false;
+          }
+        }, 750);
+      }, 1100);
+
     } catch (err) {
       console.error('Failed to draw candidate poem:', err);
       alert('神壇感應暫受干擾，請再試一次。');
       if (triggerBtn) triggerBtn.disabled = false;
+      isRitualAnimating = false;
     } finally {
       if (artifactImg) artifactImg.classList.remove('artifact-tossing');
-      isRitualAnimating = false;
     }
   }, 1000);
 }
@@ -2119,7 +2344,7 @@ function applyTossOutcomeVisual(cultKey, type) {
   const safeKey = CULTURAL_RITUAL_DATA[cultKey] ? (cultKey === 'german' ? 'norse_german' : (cultKey === 'grecolatin' ? 'greek' : (cultKey === 'indigenous' ? 'indigenous_taiwan' : (cultKey === 'inca' ? 'inca_quechua' : cultKey)))) : 'chinese';
   
   if (type === 'reset') {
-    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=23.0`;
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=24.0`;
     return;
   }
 
@@ -2130,23 +2355,21 @@ function applyTossOutcomeVisual(cultKey, type) {
   };
 
   const outcomeFileName = outcomeMap[type] || '01_affirm.png';
-  const targetPath = `ritual_artifacts/toss_results/${safeKey}/${outcomeFileName}?v=23.0`;
+  const targetPath = `ritual_artifacts/toss_results/${safeKey}/${outcomeFileName}?v=24.0`;
 
   // 測試該結果圖片是否存在
   const testImg = new Image();
   testImg.onload = () => {
-    // 存在：無縫切換為該文明具體占卜結果實體圖！
     artifactImg.src = targetPath;
   };
   testImg.onerror = () => {
-    // 尚未生成時：優雅維持案前全景神壇油畫
-    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=23.0`;
+    artifactImg.src = `ritual_artifacts/${safeKey}.png?v=24.0`;
   };
   testImg.src = targetPath;
 }
 
 /* --------------------------------------------------------------------------
-   階段二：三度叩問神意（要求成功三次 · 50% 公平物理律）
+   階段二：叩問神意（支援目標次數 1~3 次 · 公平物理律）
    -------------------------------------------------------------------------- */
 function handleAffirmationToss() {
   if (isRitualAnimating || !ritualCandidatePoem) return;
@@ -2157,13 +2380,13 @@ function handleAffirmationToss() {
   const guidanceWord = document.getElementById('ritualDeityGuidanceWord');
   const statusText = document.getElementById('ritualPrayerStatusText');
   const responseIcon = document.getElementById('ritualResponseIcon');
-  const sealsLabel = document.getElementById('threeSealsLabel');
 
   if (triggerBtn) triggerBtn.disabled = true;
 
   const cultKey = selectedDeity?.culture_key || selectedCulture || 'chinese';
   const lore = CULTURAL_RITUAL_DATA[cultKey] || CULTURAL_RITUAL_DATA.chinese;
   const deityName = selectedDeity?.zh || '神尊';
+  const confirmBase = lore.btnConfirmBase || lore.btnConfirm;
 
   // 法器翻轉動態
   if (artifactImg) {
@@ -2176,7 +2399,7 @@ function handleAffirmationToss() {
   }
 
   if (statusText) {
-    statusText.innerHTML = `✦ 正進行第 <span style="color:#fde047; font-weight:800;">${ritualAffirmationCount + 1}/3 次</span> 神意叩問，神器翻轉顯化中……`;
+    statusText.innerHTML = `✦ 正進行第 <span style="color:#fde047; font-weight:800;">${ritualAffirmationCount + 1}/${targetAffirmationCount} 次</span> 神意叩問，神器翻轉顯化中……`;
   }
 
   setTimeout(async () => {
@@ -2209,19 +2432,21 @@ function handleAffirmationToss() {
       if (guidanceWord) {
         guidanceWord.textContent = `「${lore.affirmationText}」`;
       }
+      
+      const sealsLabel = document.getElementById('threeSealsLabel');
       if (sealsLabel) {
-        sealsLabel.textContent = `${lore.sealName}進度 (已獲 ${ritualAffirmationCount} / 需連獲 3)：`;
+        sealsLabel.textContent = `${lore.baseSealName || lore.sealName}進度 (已獲 ${ritualAffirmationCount} / 需 ${targetAffirmationCount})：`;
       }
 
-      if (ritualAffirmationCount === 3) {
+      if (ritualAffirmationCount >= targetAffirmationCount) {
         // ------------------------------------------
-        // 三次全部成功：圓滿天成！晉升 Slice 5
+        // 達成目標次數：圓滿天成！晉升 Slice 5
         // ------------------------------------------
         if (sealsLabel) {
-          sealsLabel.textContent = `${lore.sealName}進度 (已獲 3 / 3 圓滿)：`;
+          sealsLabel.textContent = `${lore.baseSealName || lore.sealName}進度 (已獲 ${targetAffirmationCount} / ${targetAffirmationCount} 圓滿)：`;
         }
         if (statusText) {
-          statusText.innerHTML = `🌟 <strong style="color:#fde047;">【連獲三聖 · 天門大開】</strong> 神意應允確認此籤！即將為汝揭曉神聖命定詩篇！`;
+          statusText.innerHTML = `🌟 <strong style="color:#fde047;">【神意圓滿應許 · 天門大開】</strong> 神意確認此籤！即將為汝揭曉神聖命定詩篇！`;
         }
 
         try {
@@ -2229,17 +2454,18 @@ function handleAffirmationToss() {
         } catch (e) {}
 
         setTimeout(async () => {
-          await finalizeSuccessfulOracle(ritualCandidatePoem, `${lore.sealName} · 三聖全滿應驗`);
+          await finalizeSuccessfulOracle(ritualCandidatePoem, `${lore.baseSealName || lore.sealName} · 印證圓滿`);
         }, 1500);
 
       } else {
         // 還需要下一次確認
+        const nextActionText = lore.actionFormat ? lore.actionFormat(ritualAffirmationCount + 1) : `（第 ${ritualAffirmationCount + 1} 次印證）`;
         if (statusText) {
-          statusText.innerHTML = `✦ <span style="color:#34d399; font-weight:800;">【第 ${ritualAffirmationCount} 筊 · 聖筊允准】！</span> 請乘勝追擊，擲出【第 ${ritualAffirmationCount + 1} 筊】！`;
+          statusText.innerHTML = `✦ <span style="color:#34d399; font-weight:800;">【第 ${ritualAffirmationCount} 次印證 · 聖相應許】！</span> 請乘勝追擊，進行 ${nextActionText}！`;
         }
         if (triggerBtn) {
           triggerBtn.disabled = false;
-          triggerBtn.innerHTML = `<span>${lore.btnConfirm}（擲出第 ${ritualAffirmationCount + 1} 筊）</span>`;
+          triggerBtn.innerHTML = `<span>${confirmBase} ${nextActionText}</span>`;
           triggerBtn.onclick = () => handleAffirmationToss();
         }
         isRitualAnimating = false;
@@ -2250,19 +2476,19 @@ function handleAffirmationToss() {
       // 【結果二：神意沉思 / 笑筊 / 猶豫待定 (25%)】
       // ==========================================
       applyTossOutcomeVisual(cultKey, 'hesitate');
-      handleDivinationFailure(lore.hesitationText, '【神意沉思 · 笑筊未准】事未明朗，此籤非汝今時之解，請換抽新籤。', lore);
+      const hesitateMsg = cultKey === 'chinese' ? '【神意沉思 · 笑筊未准】事未明朗，此籤非汝今時之解，請換抽新籤。' : '【神意沉思 · 聖兆猶豫】天機隱晦，此籤非汝今時之解，請換抽新籤。';
+      handleDivinationFailure(lore.hesitationText, hesitateMsg, lore);
 
     } else {
       // ==========================================
       // 【結果三：嚴肅示警 / 陰筊 / 阻滯駁回 (25%)】
       // ==========================================
       applyTossOutcomeVisual(cultKey, 'deny');
-      handleDivinationFailure(lore.rejectionText, '【神尊示警 · 陰筊駁回】氣場不合，非此命定之籤，退籤更換新求。', lore);
+      const denyMsg = cultKey === 'chinese' ? '【神尊示警 · 陰筊駁回】氣場不合，非此命定之籤，退籤更換新求。' : '【神意示警 · 兆象阻滯】氣場不合，非此命定之籤，退籤更換新求。';
+      handleDivinationFailure(lore.rejectionText, denyMsg, lore);
     }
   }, 1000);
 }
-
-
 
 /* --------------------------------------------------------------------------
    叩問不OK處理（退回候選籤、印記歸零、提示換籤）
@@ -2275,7 +2501,6 @@ function handleDivinationFailure(deityLoreMsg, statusMsg, lore) {
   const guidanceWord = document.getElementById('ritualDeityGuidanceWord');
   const statusText = document.getElementById('ritualPrayerStatusText');
   const responseIcon = document.getElementById('ritualResponseIcon');
-  const sealsLabel = document.getElementById('threeSealsLabel');
 
   // 播放未允或沉悶音效
   if (window.soundEngine && typeof window.soundEngine[lore.soundDeny] === 'function') {
@@ -2286,15 +2511,9 @@ function handleDivinationFailure(deityLoreMsg, statusMsg, lore) {
   }
 
   // 重置印記
-  for (let i = 0; i < 3; i++) {
-    const slot = document.getElementById(`sealSlot${i}`);
-    if (slot) {
-      slot.classList.remove('ignited');
-      slot.textContent = '⚪';
-    }
-  }
   ritualAffirmationCount = 0;
   ritualCandidatePoem = null;
+  renderAffirmationSealsHUD();
 
   if (responseIcon) responseIcon.textContent = '🍃';
   if (guidanceWord) {
@@ -2303,12 +2522,11 @@ function handleDivinationFailure(deityLoreMsg, statusMsg, lore) {
   if (statusText) {
     statusText.textContent = `✦ ${statusMsg}`;
   }
-  if (candidatePill) candidatePill.classList.remove('has-candidate');
+  if (candidatePill) {
+    candidatePill.classList.remove('has-candidate', 'slot-locked-pulse');
+  }
   if (candidateTitle) {
     candidateTitle.textContent = `籤詩已奉還法壇 · 請重新搖動神器叩得新籤`;
-  }
-  if (sealsLabel) {
-    sealsLabel.textContent = `${lore.sealName}進度 (已獲 0 / 需連獲 3)：`;
   }
 
   // 按鈕變為「換抽新籤」
