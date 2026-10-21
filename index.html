@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=53.0">
+  <link rel="stylesheet" href="css/style.css?v=54.0">
 </head>
 <body>
 
@@ -987,11 +987,13 @@
 
       <!-- 篩選與切換工具列 -->
       <div class="codex-filter-bar">
-        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <label style="font-size: 13px; color: var(--gold-300);">文明體系：</label>
-          <select id="codexCultureSelect" style="background: #14110d; color: #fff; border: 1px solid var(--border-gold); padding: 8px 14px; border-radius: 8px; font-size: 13px;">
-            <!-- filled by js -->
-          </select>
+        <div class="codex-filter-controls">
+          <div class="codex-select-group">
+            <label for="codexCultureSelect" class="codex-label">文明體系：</label>
+            <select id="codexCultureSelect" class="codex-select">
+              <!-- filled by js -->
+            </select>
+          </div>
 
           <div class="codex-tabs">
             <button id="codexTypeDeities" class="codex-tab-btn active">408位神祇守護卡</button>

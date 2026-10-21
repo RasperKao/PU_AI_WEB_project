@@ -2134,6 +2134,35 @@ body {
   padding: 16px 20px;
 }
 
+.codex-filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.codex-select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.codex-label {
+  font-size: 13px;
+  color: var(--gold-300);
+  white-space: nowrap;
+}
+
+.codex-select {
+  background: #14110d;
+  color: #fff;
+  border: 1px solid var(--border-gold);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  max-width: 320px;
+}
+
 .codex-tabs {
   display: flex;
   gap: 8px;
@@ -7312,6 +7341,22 @@ html, body {
     display: none !important; /* 手機端首頁隱藏長引言，留出空間給開場按鈕 */
   }
 
+  /* 手機端各大模式標題自動優雅自適應折行，絕不爆框或截斷 */
+  .section-title {
+    font-size: clamp(17px, 4.6vw, 22px) !important;
+    line-height: 1.4 !important;
+    letter-spacing: 1px !important;
+    word-break: break-word !important;
+    margin-bottom: 6px !important;
+  }
+
+  .section-desc {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    padding: 0 4px !important;
+    margin-bottom: 12px !important;
+  }
+
   /* 通用步驟卡片基底：自然彈性適配，不截斷內容 */
   .flow-step-card {
     padding: 10px 10px 8px !important;
@@ -9086,27 +9131,83 @@ html, body {
   /* =========================================================
      萬神圖鑑手機端優化 (Mythology Codex Mobile)
      ========================================================= */
+  /* =========================================================
+     萬神圖鑑手機端優化 (Mythology Codex Mobile)
+     ========================================================= */
   .codex-filter-bar {
+    display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 8px !important;
-    padding: 10px 12px !important;
+    gap: 12px !important;
+    padding: 12px 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
-  .codex-culture-select-wrap {
+  .codex-filter-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
     width: 100% !important;
+    box-sizing: border-box !important;
   }
 
-  .codex-culture-select {
+  .codex-select-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
     width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .codex-label {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    color: var(--gold-300) !important;
+  }
+
+  #codexCultureSelect,
+  .codex-select {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
     font-size: 13px !important;
+    padding: 9px 12px !important;
+    background: #14110d !important;
+    color: #fff !important;
+    border: 1px solid var(--border-gold) !important;
+    border-radius: 8px !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
   }
 
-  .codex-toggle-group {
+  .codex-tabs {
     width: 100% !important;
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 4px !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+  }
+
+  .codex-tab-btn {
+    width: 100% !important;
+    padding: 8px 4px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    border-radius: 8px !important;
+  }
+
+  .codex-progress-box {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+    padding-top: 4px !important;
+    border-top: 1px dashed rgba(245, 158, 11, 0.25) !important;
   }
 
   .codex-gallery-grid {
@@ -9161,7 +9262,20 @@ html, body {
   }
 
   .amulet-preview-frame {
-    max-height: 380px !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    aspect-ratio: 9/16 !important;
+    max-height: min(540px, 66vh) !important;
+    margin: 0 auto !important;
+    border-radius: 20px !important;
+  }
+
+  .amulet-preview-frame canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    image-rendering: -webkit-optimize-contrast !important;
+    image-rendering: auto !important;
   }
 }
 

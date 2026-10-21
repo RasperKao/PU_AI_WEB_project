@@ -217,9 +217,9 @@ class AmuletPosterGenerator {
     // 6. 靈籤聖詩或神祇祈福語 (書法金句)
     ctx.save();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '600 36px "Noto Serif TC", serif';
+    ctx.font = '700 40px "Noto Serif TC", serif';
     const mainPoemText = poem ? (poem.original_poem_text || (poem.original_poem || []).join('，')) : (deity ? deity.symbols : '天道酬勤，心誠則靈。');
-    this.wrapText(mainPoemText, w / 2, currentY + 30, 840, 56, 'center');
+    this.wrapText(mainPoemText, w / 2, currentY + 30, 860, 60, 'center');
     currentY += 130;
     ctx.restore();
 
@@ -227,25 +227,25 @@ class AmuletPosterGenerator {
     const affirmText = poem ? (poem.core_philosophy || poem.vernacular_explanation || '') : (deity ? `守護職掌：${deity.role}。今日心定，萬事吉祥。` : '');
     if (affirmText) {
       ctx.save();
-      const panelX = 100;
-      const panelW = w - 200;
-      const panelH = 210;
+      const panelX = 90;
+      const panelW = w - 180;
+      const panelH = 220;
 
-      ctx.fillStyle = 'rgba(217, 119, 6, 0.08)';
+      ctx.fillStyle = 'rgba(217, 119, 6, 0.12)';
       this.drawRoundRect(panelX, currentY, panelW, panelH, 16);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+      ctx.lineWidth = 2;
       ctx.stroke();
 
       ctx.fillStyle = '#fde68a';
-      ctx.font = '600 24px "Noto Sans TC", sans-serif';
+      ctx.font = '700 28px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('❖ 神 諭 啟 示 ❖', w / 2, currentY + 45);
+      ctx.fillText('❖ 神 諭 啟 示 ❖', w / 2, currentY + 48);
 
-      ctx.fillStyle = '#e5e7eb';
-      ctx.font = '400 24px "Noto Sans TC", sans-serif';
-      this.wrapText(affirmText, w / 2, currentY + 115, panelW - 60, 38, 'center');
+      ctx.fillStyle = '#f3f4f6';
+      ctx.font = '500 30px "Noto Sans TC", sans-serif';
+      this.wrapText(affirmText, w / 2, currentY + 120, panelW - 60, 46, 'center');
 
       currentY += panelH + 50;
       ctx.restore();
@@ -255,8 +255,8 @@ class AmuletPosterGenerator {
     if (poem && poem.fortune_indicators) {
       const fi = poem.fortune_indicators;
       ctx.save();
-      ctx.fillStyle = '#d1d5db';
-      ctx.font = '500 24px "Noto Sans TC", sans-serif';
+      ctx.fillStyle = '#e5e7eb';
+      ctx.font = '600 28px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
       const indicatorText = `幸運方位：${fi.lucky_direction || '南方'}   |   幸運色：${fi.lucky_colors || '赤紅金橙'}   |   綜合吉數：${fi.overall_score || 92}分`;
       ctx.fillText(indicatorText, w / 2, currentY);
