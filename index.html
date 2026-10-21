@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=37.0">
+  <link rel="stylesheet" href="css/style.css?v=51.0">
 </head>
 <body>
 
@@ -60,7 +60,7 @@
     <!-- ====================================================================
          模式一：命運神諭 (Oracle Divination)
          ==================================================================== -->
-    <main id="mode-oracle" class="tab-content active">
+    <main id="mode-oracle" class="tab-content active" data-active-slice="0">
       <div class="section-header">
         <span class="section-tag">ANCIENT WISDOM PORTAL</span>
         <h2 class="section-title serif gold-text">凝神問事 · 叩請世界神諭</h2>
@@ -82,12 +82,12 @@
             </div>
             <p id="zenQuoteText" class="zen-quote-text">「當你向內看時，你的視野才會變得清晰。向外看的人在做夢，向內看的人才是清醒的。」</p>
             <div id="zenQuoteAuthor" class="zen-quote-sub">── 卡爾·榮格 · 靈魂心靈對話</div>
-            <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-              <button id="zenNextQuoteBtn" class="btn-secondary" style="font-size: 13px; padding: 10px 20px;">
-                🔄 換一則古哲啟示
-              </button>
-              <button id="slice0StartBtn" class="btn-sacred" style="padding: 14px 36px; font-size: 16px;">
+            <div class="zen-action-btns-wrap">
+              <button id="slice0StartBtn" class="btn-sacred">
                 <span>✨ 靜心入定 · 開啟神諭 ➔</span>
+              </button>
+              <button id="zenNextQuoteBtn" class="btn-secondary">
+                🔄 換一則古哲啟示
               </button>
             </div>
           </div>
@@ -189,53 +189,58 @@
               </div>
 
               <!-- Google Gemini 自備金鑰區 (BYOK) -->
-              <div class="gemini-byok-section" id="geminiByokSection">
-                <div class="section-badge-header">
-                  <span class="badge-dot-gemini"></span>
-                  <span class="section-badge-title">🔷 自備 Google Gemini 金鑰（個人專屬 AI 核心）</span>
-                </div>
-                <div class="engine-desc-row">
-                  <p>✨ <strong>免開機、零等待</strong>：填入您在 Google 官方申請的免費 API Key，即可在任何裝置隨時解鎖 AI 深度神諭解籤。</p>
-                </div>
-                <div class="engine-input-row">
-                  <label for="geminiApiKeyInput">Gemini API Key：<span style="color:#ef4444;">*</span></label>
-                  <div class="password-input-wrap">
-                    <input type="password" id="geminiApiKeyInput" placeholder="請貼上您的 Google AI Studio API Key (AIzaSy...)" autocomplete="off" />
-                    <button type="button" id="toggleApiKeyVisibilityBtn" class="btn-toggle-eye" onclick="window.toggleApiKeyVisibility(event)" title="顯示/隱藏金鑰以利校對" aria-label="切換金鑰顯示">
-                      <span id="apiKeyEyeIcon">👁️</span>
-                    </button>
+              <div class="gemini-byok-section collapsed" id="geminiByokSection">
+                <div class="section-badge-header" onclick="window.toggleGeminiCollapse()" style="cursor: pointer; justify-content: space-between;" title="點擊展開/收合設定">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge-dot-gemini"></span>
+                    <span class="section-badge-title">🔷 自備 Google Gemini 金鑰（個人專屬 AI 核心）</span>
                   </div>
+                  <button type="button" class="btn-gemini-toggle" id="geminiCollapseToggleBtn" aria-label="切換展開">⚙️ 展開設定</button>
                 </div>
-                <div class="engine-input-row" style="margin-top: 8px;">
-                  <label for="geminiModelInput">AI Model 名稱：<span style="color:#ef4444;">*</span></label>
-                  <input type="text" id="geminiModelInput" list="geminiModelDatalist" placeholder="例如：gemini-1.5-flash 或 gemini-2.0-flash" autocomplete="off" />
-                  <datalist id="geminiModelDatalist">
-                    <option value="gemini-1.5-flash">
-                    <option value="gemini-2.0-flash">
-                    <option value="gemini-1.5-pro">
-                    <option value="gemini-2.5-flash">
-                  </datalist>
-                </div>
-                <div class="model-quick-pills">
-                  <span style="font-size: 11px; color: #9ca3af;">常用推薦點擊代入：</span>
-                  <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-1.5-flash'">⚡ gemini-1.5-flash (推薦)</button>
-                  <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-2.0-flash'">🚀 gemini-2.0-flash</button>
-                  <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-1.5-pro'">🧠 gemini-1.5-pro</button>
-                </div>
-                <div style="display: flex; gap: 8px; margin: 10px 0 12px 0; justify-content: flex-end; flex-wrap: wrap;">
-                  <button type="button" id="testGeminiKeyBtn" class="btn-sub-action-secondary">⚡ 測試連線</button>
-                  <button type="button" id="saveGeminiKeyBtn" class="btn-sub-action">💾 儲存並啟用金鑰與模型</button>
-                  <button type="button" id="clearGeminiKeyBtn" class="btn-sub-action-danger">🗑️ 清除金鑰與模型</button>
-                </div>
-                <div id="geminiTestFeedback" style="font-size: 12.5px; margin: -4px 0 10px 0; display: none;"></div>
-                <div class="privacy-guarantee-box">
-                  <span class="lock-icon">🔒</span>
-                  <span><strong>端對端隱私承諾</strong>：本站為純前端靜態架構，您的金鑰僅儲存在您個人的本地瀏覽器，直接與 Google 官方伺服器通訊，站方絕對無法取得或儲存您的任何私鑰。</span>
-                </div>
-                <div class="free-key-guide-link">
-                  <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">
-                    👉 點此前往 Google AI Studio 免費領取個人 API Key（1分鐘搞定，完全免費免綁信用卡）↗
-                  </a>
+                <div class="gemini-collapsible-body" id="geminiCollapsibleBody">
+                  <div class="engine-desc-row">
+                    <p>✨ <strong>免開機、零等待</strong>：填入您在 Google 官方申請的免費 API Key，即可在任何裝置隨時解鎖 AI 深度神諭解籤。</p>
+                  </div>
+                  <div class="engine-input-row">
+                    <label for="geminiApiKeyInput">Gemini API Key：<span style="color:#ef4444;">*</span></label>
+                    <div class="password-input-wrap">
+                      <input type="password" id="geminiApiKeyInput" placeholder="請貼上您的 Google AI Studio API Key (AIzaSy...)" autocomplete="off" />
+                      <button type="button" id="toggleApiKeyVisibilityBtn" class="btn-toggle-eye" onclick="window.toggleApiKeyVisibility(event)" title="顯示/隱藏金鑰以利校對" aria-label="切換金鑰顯示">
+                        <span id="apiKeyEyeIcon">👁️</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="engine-input-row" style="margin-top: 8px;">
+                    <label for="geminiModelInput">AI Model 名稱：<span style="color:#ef4444;">*</span></label>
+                    <input type="text" id="geminiModelInput" list="geminiModelDatalist" placeholder="例如：gemini-1.5-flash 或 gemini-2.0-flash" autocomplete="off" />
+                    <datalist id="geminiModelDatalist">
+                      <option value="gemini-1.5-flash">
+                      <option value="gemini-2.0-flash">
+                      <option value="gemini-1.5-pro">
+                      <option value="gemini-2.5-flash">
+                    </datalist>
+                  </div>
+                  <div class="model-quick-pills">
+                    <span style="font-size: 11px; color: #9ca3af;">常用推薦點擊代入：</span>
+                    <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-1.5-flash'">⚡ gemini-1.5-flash (推薦)</button>
+                    <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-2.0-flash'">🚀 gemini-2.0-flash</button>
+                    <button type="button" class="model-pill-tag" onclick="document.getElementById('geminiModelInput').value='gemini-1.5-pro'">🧠 gemini-1.5-pro</button>
+                  </div>
+                  <div style="display: flex; gap: 8px; margin: 10px 0 12px 0; justify-content: flex-end; flex-wrap: wrap;">
+                    <button type="button" id="testGeminiKeyBtn" class="btn-sub-action-secondary">⚡ 測試連線</button>
+                    <button type="button" id="saveGeminiKeyBtn" class="btn-sub-action">💾 儲存並啟用金鑰與模型</button>
+                    <button type="button" id="clearGeminiKeyBtn" class="btn-sub-action-danger">🗑️ 清除金鑰與模型</button>
+                  </div>
+                  <div id="geminiTestFeedback" style="font-size: 12.5px; margin: -4px 0 10px 0; display: none;"></div>
+                  <div class="privacy-guarantee-box">
+                    <span class="lock-icon">🔒</span>
+                    <span><strong>端對端隱私承諾</strong>：本站為純前端靜態架構，您的金鑰僅儲存在您個人的本地瀏覽器，直接與 Google 官方伺服器通訊，站方絕對無法取得或儲存您的任何私鑰。</span>
+                  </div>
+                  <div class="free-key-guide-link">
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">
+                      👉 點此前往 Google AI Studio 免費領取個人 API Key（1分鐘搞定，完全免費免綁信用卡）↗
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -301,75 +306,95 @@
         </section>
 
         <!-- ==================== Slice 2: 挑選神明 (24 Deities per Culture) ==================== -->
+        <!-- ==================== Slice 2: 挑選神明 (24 Deities per Culture) ==================== -->
         <section id="oracleSlice2" class="oracle-slice flow-step-card">
-          <div style="margin-bottom: 16px;">
+          <div class="slice2-header-wrap">
             <div class="step-badge">第二幕 · 萬神殿堂</div>
             <h3 class="step-heading serif">叩問世界文明 · 感召守護導師</h3>
             <p class="step-caption">請先選取您最渴望感召的古老文明體系，為您開啟該神殿的 24 位智慧守護神：</p>
           </div>
 
-          <!-- 頂部全域隨機神明感召卡 (免挑文明 · 跨 17 文明宿命盲選) -->
-          <div class="global-random-deity-banner" id="globalRandomDeityBox">
-            <div class="random-banner-info">
-              <div class="random-banner-title-row">
-                <span class="random-icon">🎲</span>
-                <h4 class="serif gold-text random-title">宿命盲選 · 跨文明全域隨機感召</h4>
-                <span class="random-tag">天命牽引 · 免挑文明</span>
-              </div>
-              <p class="random-banner-desc">
-                不想手動挑選文明？誠心凝神，讓宇宙靈能從全球 17 大文明（408 尊神明）中，為您牽引此刻最具緣分的守護神祇。
-              </p>
-            </div>
-            <button type="button" id="randomGlobalDeityBtn" class="btn-sacred-random">
-              <span>🎲 宿命盲選 · 全球神明感召 ➔</span>
+          <!-- 方案 A：頂部雙向模式切換膠囊 (Segmented Mode Pill Bar) -->
+          <div class="slice2-mode-segmented-bar">
+            <button type="button" class="slice2-seg-btn active" id="btnSlice2ModeCulture" onclick="window.switchSlice2SubMode('culture')">
+              <span class="seg-btn-icon">🏛️</span>
+              <span class="seg-btn-text">17 大文明殿堂自選</span>
+            </button>
+            <button type="button" class="slice2-seg-btn" id="btnSlice2ModeRandom" onclick="window.switchSlice2SubMode('random')">
+              <span class="seg-btn-icon">🎲</span>
+              <span class="seg-btn-text">跨文明天命盲選</span>
             </button>
           </div>
 
-          <div class="pantheon-divider-text">
-            <span>❖ 或者由下方 17 大世界經典文明中，自選專屬智慧神殿 ❖</span>
-          </div>
-
-          <!-- 17 大世界經典文明矩陣 (無水平捲軸，整齊平鋪) -->
-          <div id="culturesGrid" class="cultures-pantheon-grid">
-            <!-- 由 js 動態渲染 17 文明卡片 -->
-          </div>
-
-          <!-- 第一步引導：未選文明時顯示 -->
-          <div id="cultureSelectHint" class="domain-select-hint">
-            <span class="hint-pulse-dot"></span>
-            <span>👆 請先點選上方其中一個古老文明，為您推開神殿大門顯現 24 尊守護神祇</span>
-          </div>
-
-          <!-- 第二階段：推開神殿大門 · 24 尊神祇光幕綻放 -->
-          <div id="deitiesSection" class="deities-section hidden">
-            <div class="deities-deck-header">
-              <h4 id="deitiesDeckTitle" class="serif gold-text" style="font-size: 18px; margin: 0;">❖ 【東方華夏】殿堂 · 24 尊智慧神祇 ❖</h4>
-              <span style="font-size: 13px; color: #9ca3af;">（滑鼠滑過即時解說，點擊鎖定神明）</span>
+          <!-- 子模式一：17 文明與 24 神祇自主探索容器 (預設展示) -->
+          <div id="slice2CultureContainer" class="slice2-submode-container active">
+            <!-- 17 大世界經典文明矩陣 (橫向卷軸滑動列) -->
+            <div id="culturesGrid" class="cultures-pantheon-grid">
+              <!-- 由 js 動態渲染 17 文明卡片 -->
             </div>
 
-            <!-- 24 神明卡片網格 -->
-            <div id="deitySelectGrid" class="deity-select-grid">
-              <!-- 由 js 動態渲染該文明 24 神明 -->
+            <!-- 第一步引導：未選文明時顯示 -->
+            <div id="cultureSelectHint" class="domain-select-hint">
+              <span class="hint-pulse-dot"></span>
+              <span>👆 請先點選上方其中一個古老文明，為您推開神殿大門顯現 24 尊守護神祇</span>
             </div>
 
-            <!-- 所選神明預覽展示條 -->
-            <div id="selectedDeityBanner" class="culture-preview-banner">
-              <img id="selectedDeityBannerImg" src="" alt="神明頭像" style="width: 56px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--gold-400);" />
-              <div style="flex: 1;">
-                <h4 id="selectedDeityBannerTitle" class="serif gold-text" style="font-size: 18px; margin-bottom: 2px;">天上聖母 · 媽祖</h4>
-                <p id="selectedDeityBannerDesc" style="font-size: 13px; color: #d1d5db; line-height: 1.5;">護佑航行、化解險厄、慈悲渡生之海之女神。</p>
+            <!-- 第二階段：推開神殿大門 · 24 尊神祇光幕綻放 -->
+            <div id="deitiesSection" class="deities-section hidden">
+              <div class="deities-deck-header">
+                <h4 id="deitiesDeckTitle" class="serif gold-text">❖ 【東方華夏】殿堂 · 24 尊智慧神祇 ❖</h4>
+                <span class="deities-deck-hint">（滑動挑選，點擊鎖定神明）</span>
+              </div>
+
+              <!-- 24 神明卡片網格 -->
+              <div id="deitySelectGrid" class="deity-select-grid">
+                <!-- 由 js 動態渲染該文明 24 神明 -->
+              </div>
+
+              <!-- 所選神明預覽展示條 -->
+              <div id="selectedDeityBanner" class="culture-preview-banner">
+                <img id="selectedDeityBannerImg" src="" alt="神明頭像" />
+                <div class="selected-deity-info">
+                  <h4 id="selectedDeityBannerTitle" class="serif gold-text">天上聖母 · 媽祖</h4>
+                  <p id="selectedDeityBannerDesc">護佑航行、化解險厄、慈悲渡生之海之女神。</p>
+                </div>
+              </div>
+
+              <div class="slice-actions-bar">
+                <div class="slice2-secondary-actions-row">
+                  <button id="slice2BackBtn" class="btn-secondary">
+                    <span>← 返回課題</span>
+                  </button>
+                  <button id="randomDeityBtn" class="btn-secondary btn-culture-random">
+                    <span id="randomCultureDeityBtnText">🎲 本殿 24 神隨選</span>
+                  </button>
+                </div>
+                <button id="slice2NextBtn" class="btn-sacred">
+                  <span>✨ 鎖定此尊神明，進入祈請 ➔</span>
+                </button>
               </div>
             </div>
+          </div>
 
-            <div class="slice-actions-bar">
-              <button id="slice2BackBtn" class="btn-secondary">
-                <span>← 返回修改課題</span>
+          <!-- 子模式二：跨文明天命盲選容器 (獨立沉浸介面) -->
+          <div id="slice2RandomContainer" class="slice2-submode-container hidden">
+            <div class="slice2-random-hero-card">
+              <div class="random-hero-crest">🎲</div>
+              <span class="random-hero-badge">天命牽引 · 跨 17 文明宿命盲選</span>
+              <h4 class="serif gold-text random-hero-title">萬神感應 · 叩請命定導師</h4>
+              <p class="random-hero-desc">
+                不拘泥特定文明體系，放空雜念、誠心入定。由宇宙靈能從全球 17 大經典文明（共 408 位智慧神祇）中，為您現場牽引此刻最具緣分的守護導師。
+              </p>
+              <button type="button" id="randomGlobalDeityBtn" class="btn-sacred-random hero-pulse-btn">
+                <span>🎲 啟動天命感召 · 全球神明降臨 ➔</span>
               </button>
-              <button id="randomDeityBtn" class="btn-secondary" style="border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1);">
-                <span id="randomCultureDeityBtnText">🎲 殿堂緣分 · 在【此文明】24 尊神祇隨機感召</span>
-              </button>
-              <button id="slice2NextBtn" class="btn-sacred" style="padding: 12px 32px; font-size: 15px;">
-                <span>✨ 選擇此尊神祇 ➔</span>
+              <div class="random-hero-subnote">
+                <span>✨ 抽取後將立即為您顯現神尊莊嚴法相、神職司掌與專屬護佑啟示</span>
+              </div>
+            </div>
+            <div class="slice2-random-bottom-bar">
+              <button type="button" class="btn-secondary" onclick="window.switchSlice2SubMode('culture')">
+                <span>← 返回 17 文明自選手動瀏覽</span>
               </button>
             </div>
           </div>
@@ -537,7 +562,7 @@
 
               <!-- 降臨成功：唯一莊嚴按鈕（電影感延遲 2.0s 隨神入壇） -->
               <div id="slice3NextBtnWrap" class="slice3-next-btn-wrap">
-                <button id="slice3NextBtn" class="btn-sacred" style="padding: 15px 50px; font-size: 16.5px; box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);">
+                <button id="slice3NextBtn" class="btn-sacred" style="box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);">
                   <span>踏入神聖儀式壇場 ➔</span>
                 </button>
               </div>
@@ -553,7 +578,7 @@
             <div id="ritualSpotlightBeam" class="ritual-spotlight-beam"></div>
 
             <div class="step-badge">第四幕 · 神聖法壇</div>
-            <h3 id="ritualHeadingTitle" class="step-heading serif" style="margin-bottom: 12px;">心誠則靈 · 叩請天意</h3>
+            <h3 id="ritualHeadingTitle" class="step-heading serif">心誠則靈 · 叩請天意</h3>
 
             <!-- 崇高本殿神尊大聖龕 (Grand Presiding Deity Sanctuary Altar) -->
             <div id="ritualPresidingDeityShrine" class="ritual-presiding-grand-shrine">
@@ -565,7 +590,7 @@
                   <img id="ritualDeityAvatar" class="presiding-deity-full-img" src="" alt="神祇法相" />
                   <div class="grand-deity-shimmer"></div>
                   <div class="grand-deity-badge-tag">
-                    <span>✨ 臨壇坐鎮 · 神威顯聖</span>
+                    <span>✨ 臨壇顯聖</span>
                   </div>
                 </div>
               </div>
@@ -573,7 +598,7 @@
               <!-- 神尊名號與司職 -->
               <div class="grand-deity-caption-box">
                 <div class="grand-deity-name-row">
-                  <h4 id="ritualPresidingDeityName" class="serif gold-text grand-name-zh">阿胡拉·馬茲達</h4>
+                  <h4 id="ritualPresidingDeityName" class="serif grand-name-zh">阿胡拉·馬茲達</h4>
                   <span id="ritualPresidingDeityEn" class="grand-name-en">AHURA MAZDA</span>
                 </div>
                 <div class="grand-deity-meta-row">
@@ -679,14 +704,14 @@
             </div>
 
             <!-- 儀式觸發按鈕 -->
-            <div style="margin-top: 20px;">
-              <button id="ritualTriggerBtn" class="btn-sacred" style="padding: 15px 46px; font-size: 16px;">
+            <div class="ritual-action-wrap">
+              <button id="ritualTriggerBtn" class="btn-sacred">
                 <span>🔮 搖動法器 · 叩求一籤</span>
               </button>
             </div>
 
-            <div style="margin-top: 18px;">
-              <button id="slice4BackBtn" class="btn-secondary" style="font-size: 13px; padding: 7px 20px;">
+            <div class="ritual-back-wrap">
+              <button id="slice4BackBtn" class="btn-secondary">
                 ← 返回神明座前
               </button>
             </div>
@@ -695,7 +720,7 @@
 
         <!-- ==================== Slice 5: 文明聖器載體卡牌揭曉 (Artifact Vessel Reveal) ==================== -->
         <section id="oracleSlice5" class="oracle-slice">
-          <div id="artifactVesselContainer" class="artifact-vessel-container vessel-chinese">
+          <div id="artifactVesselContainer" class="artifact-vessel-container vessel-chinese" data-active-tab="shrine">
             
             <div class="vessel-seal-header">
               <div>
@@ -703,6 +728,18 @@
                 <span id="vesselCultureBadge" style="font-size: 12px; color: var(--gold-300); margin-left: 8px;">華夏宗廟靈籤聖座</span>
               </div>
               <div id="vesselHolySeal" style="font-size: 20px; filter: drop-shadow(0 0 6px #f59e0b);">📜 聖籤真傳</div>
+            </div>
+
+            <!-- 分頁導航列 (手機/窄螢幕下顯示，一鍵自由切換 3D神殿 與 傳世籤詩，免滾動，保證卡牌完整不裁切) -->
+            <div class="slice5-segmented-nav" id="slice5SegmentedNav" role="tablist" aria-label="第五幕展示分頁">
+              <button type="button" class="slice5-seg-btn active" id="slice5TabShrineBtn" role="tab" aria-selected="true" onclick="window.switchSlice5Tab('shrine')">
+                <span class="seg-icon">⛩️</span>
+                <span class="seg-label">聖器神殿 (3D卡牌)</span>
+              </button>
+              <button type="button" class="slice5-seg-btn" id="slice5TabScrollBtn" role="tab" aria-selected="false" onclick="window.switchSlice5Tab('scroll')">
+                <span class="seg-icon">📜</span>
+                <span class="seg-label">傳世籤詩 (解密釋義)</span>
+              </button>
             </div>
 
             <div class="vessel-stage-wrapper">
@@ -737,6 +774,15 @@
 
                   <!-- 底部階梯台基 / 須彌座 (動態填入) -->
                   <div class="shrine-base-pedestal" id="shrineBasePedestal"></div>
+                </div>
+
+                <div class="shrine-bottom-controls">
+                  <button type="button" class="card-zoom-hint-btn" onclick="window.previewActiveOracleCard()" title="點擊放大欣賞神卡高清立繪">
+                    <span>🔍 點擊卡牌查看高清大圖</span>
+                  </button>
+                  <button type="button" class="shrine-to-scroll-btn" onclick="window.switchSlice5Tab('scroll')" title="前往解讀籤詩白話釋義">
+                    <span>📜 前往解讀傳世籤詩 ➔</span>
+                  </button>
                 </div>
               </div>
 
@@ -818,10 +864,13 @@
 
                   <!-- 操作按鈕列 -->
                   <div class="parchment-actions">
-                    <button id="slice5AmuletBtn" class="btn-sacred" style="font-size: 14px; padding: 12px 24px;">
+                    <button type="button" class="btn-secondary slice5-back-to-shrine-btn" onclick="window.switchSlice5Tab('shrine')" title="返回查看 3D 神殿卡牌">
+                      <span>⛩️ 查看 3D 卡牌</span>
+                    </button>
+                    <button id="slice5AmuletBtn" class="btn-sacred" style="font-size: 14px; padding: 12px 20px;">
                       ✨ 一鍵生成此籤專屬御守海報
                     </button>
-                    <button id="slice5RecapBtn" class="btn-secondary" style="font-size: 14px; padding: 12px 24px;">
+                    <button id="slice5RecapBtn" class="btn-secondary" style="font-size: 14px; padding: 12px 20px;">
                       📜 查看問事歷程錦囊 ➔
                     </button>
                   </div>
@@ -1007,11 +1056,11 @@
       </div>
 
       <div class="deity-confirm-actions">
-        <button id="deityConfirmCancelBtn" class="btn-secondary" style="padding: 12px 24px;">
-          <span>🔄 重選其他神祇</span>
+        <button id="deityConfirmCancelBtn" class="btn-secondary">
+          <span>🔄 另擇神祇</span>
         </button>
-        <button id="deityConfirmProceedBtn" class="btn-sacred" style="padding: 14px 38px; font-size: 16px;">
-          <span>🌟 誠心確認 · 恭請神祇降臨 ➔</span>
+        <button id="deityConfirmProceedBtn" class="btn-sacred">
+          <span>🌟 誠心確認 · 恭請降臨 ➔</span>
         </button>
       </div>
     </div>
@@ -1020,6 +1069,7 @@
   <!-- 神明懸浮 PDF 箋注彈出框 (Hover Popover Annotation) -->
   <div id="deityHoverPopover" class="deity-hover-popover" aria-hidden="true">
     <div id="popoverArrow" class="popover-arrow arrow-bottom"></div>
+    <button type="button" id="popoverCloseBtn" class="popover-close-btn" onclick="hideDeityHoverPopover(event)" aria-label="關閉神明解說">✕</button>
     <div class="popover-inner">
       <div class="popover-header">
         <span id="popoverCulture" class="popover-culture">🏛️ 東方華夏</span>

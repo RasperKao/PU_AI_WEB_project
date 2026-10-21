@@ -1158,6 +1158,31 @@ body {
   padding: 14px;
   border: 1px solid rgba(56, 189, 248, 0.2);
   margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.gemini-byok-section.collapsed {
+  padding: 10px 14px;
+}
+
+.gemini-byok-section.collapsed .gemini-collapsible-body {
+  display: none;
+}
+
+.btn-gemini-toggle {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-gemini-toggle:hover {
+  background: rgba(56, 189, 248, 0.3);
+  color: #ffffff;
 }
 
 .section-badge-header {
@@ -1810,6 +1835,26 @@ body {
   cursor: pointer;
 }
 
+.card-zoom-hint-btn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px dashed rgba(245, 158, 11, 0.4);
+  color: var(--gold-300);
+  font-size: 11px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.card-zoom-hint-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: var(--gold-400);
+  color: #ffffff;
+}
+
 .card-3d-box.flipped {
   transform: rotateY(180deg);
 }
@@ -2436,6 +2481,144 @@ body {
   transform: translateY(0);
 }
 
+.zen-action-btns-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+#slice0StartBtn {
+  padding: 14px 36px;
+  font-size: 16px;
+}
+
+#zenNextQuoteBtn {
+  padding: 10px 20px;
+  font-size: 13px;
+}
+
+/* =========================================================
+   Slice 2: 方案 A 頂部雙向模式切換膠囊 (Segmented Mode Pill Bar)
+   ========================================================= */
+.slice2-mode-segmented-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(18, 14, 10, 0.75);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 12px;
+  padding: 5px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.slice2-seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #d1d5db;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.slice2-seg-btn:hover {
+  color: var(--gold-200);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.slice2-seg-btn.active {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.35), rgba(180, 83, 9, 0.5));
+  border-color: var(--border-gold-bright);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(245, 158, 11, 0.35);
+}
+
+.slice2-submode-container.hidden {
+  display: none !important;
+}
+
+/* 跨文明天命盲選獨立沉浸 Hero 卡牌 */
+.slice2-random-hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px;
+  background: rgba(18, 14, 10, 0.85);
+  border: 1px solid var(--border-gold-bright);
+  border-radius: 20px;
+  box-shadow: var(--shadow-gold);
+  margin: 16px auto;
+  max-width: 580px;
+}
+
+.random-hero-crest {
+  font-size: 44px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.6));
+}
+
+.random-hero-badge {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--gold-300);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  margin-bottom: 12px;
+}
+
+.random-hero-title {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.random-hero-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #d1d5db;
+  margin-bottom: 20px;
+  max-width: 90%;
+}
+
+.hero-pulse-btn {
+  width: 100%;
+  max-width: 360px;
+  padding: 14px 28px !important;
+  font-size: 15.5px !important;
+  justify-content: center !important;
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.5) !important;
+}
+
+.random-hero-subnote {
+  font-size: 11.5px;
+  color: #9ca3af;
+  margin-top: 14px;
+}
+
+.slice2-random-bottom-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.slice2-secondary-actions-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: auto;
+}
+
 /* 17 大文明神聖殿堂矩陣 (無滾動條，整齊平鋪) */
 .cultures-pantheon-grid {
   display: grid;
@@ -2607,7 +2790,7 @@ body {
   background: rgba(18, 14, 10, 0.85);
   border: 1px solid var(--border-gold);
   border-radius: 14px;
-  padding: 14px 20px;
+  padding: 12px 20px;
   margin-bottom: 24px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
   transition: all 0.3s ease;
@@ -2616,6 +2799,36 @@ body {
 .culture-preview-banner:hover {
   border-color: var(--gold-400);
   box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+#selectedDeityBannerImg {
+  width: 90px;
+  height: 68px;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-gold-bright);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.selected-deity-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#selectedDeityBannerTitle {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+#selectedDeityBannerDesc {
+  font-size: 13.5px;
+  color: #d1d5db;
+  line-height: 1.45;
+  margin: 0;
 }
 
 /* 神明法相現身 · 聚光燈中央確認光幕 */
@@ -2857,7 +3070,7 @@ body {
   flex-wrap: wrap;
 }
 
-/* 神明懸浮 PDF 箋注彈出框 (Hover Popover Annotation) */
+/* 神明懸浮 PDF 箋注彈出框 (Hover / Tap Popover Annotation) */
 .deity-hover-popover {
   position: fixed;
   top: 0;
@@ -2871,12 +3084,39 @@ body {
   box-shadow: 
     0 16px 36px rgba(0, 0, 0, 0.95),
     0 0 24px rgba(245, 158, 11, 0.35);
-  pointer-events: none;
+  pointer-events: auto;
   z-index: 99998;
   opacity: 0;
   transform: scale(0.92) translateY(6px);
   transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform, left, top;
+}
+
+.popover-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fef08a;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.popover-close-btn:hover {
+  background: rgba(239, 68, 68, 0.4);
+  border-color: #ef4444;
+  color: #fff;
 }
 
 .deity-hover-popover.visible {
@@ -3694,6 +3934,42 @@ body {
   grid-template-columns: 360px 1fr;
   gap: 36px;
   align-items: start;
+}
+
+/* 第五幕 分頁導航列 (桌面版並列展示，隱藏分頁導航與跨分頁跳轉按鈕) */
+.slice5-segmented-nav {
+  display: none;
+}
+.shrine-to-scroll-btn {
+  display: none;
+}
+.slice5-back-to-shrine-btn {
+  display: none;
+}
+.shrine-bottom-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+.card-zoom-hint-btn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px dashed rgba(245, 158, 11, 0.4);
+  color: var(--gold-300);
+  font-size: 11px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: inline-block;
+}
+.card-zoom-hint-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: var(--gold-400);
+  color: #ffffff;
 }
 
 @media (max-width: 990px) {
@@ -5881,23 +6157,20 @@ body {
   display: none !important;
 }
 
-/* 仙境邊緣金綠流動仙霧與聖域融蝕光環 (Celestial Edge Mist & Sanctuary Veil) */
+/* 仙境邊緣金光神聖融蝕光環 (Celestial Circular Sanctuary Halo) */
 .cave-sacred-veil {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 710px;
-  height: 510px;
-  max-width: 96vw;
-  max-height: 88vw;
-  border-radius: 60px;
+  width: min(500px, 86vw);
+  height: min(500px, 86vw);
+  border-radius: 50%;
   pointer-events: none;
   z-index: 1;
-  box-shadow: 0 0 70px rgba(245, 158, 11, 0.4),
-              0 0 110px rgba(20, 184, 166, 0.25),
-              inset 0 0 60px rgba(245, 158, 11, 0.2);
-  filter: blur(4px);
+  box-shadow: 0 0 60px rgba(245, 158, 11, 0.4),
+              inset 0 0 50px rgba(245, 158, 11, 0.25);
+  filter: blur(5px);
   animation: caveVeilPulse 7s ease-in-out infinite alternate;
 }
 
@@ -5912,23 +6185,21 @@ body {
   }
 }
 
-/* 1. 動態原生場景背景層：巨幅宏偉 680px 聖域洞天結界（清楚襯托神明，不再被遮擋！）＋ 著陸時震撼綻放展開 */
+/* 1. 動態原生場景背景層：純圓形天宮法鏡結界（360度柔和羽化消隱，徹底消除水平硬切線！）＋ 著陸時震撼綻放展開 */
 .summoned-deity-bg-wrap {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 680px !important;
-  height: 480px !important;
-  max-width: 94vw !important;
-  max-height: 84vw !important;
-  border-radius: 50px !important;
+  width: min(460px, 82vw) !important;
+  height: min(460px, 82vw) !important;
+  border-radius: 50% !important;
   overflow: hidden !important;
-  border: 2px solid rgba(251, 191, 36, 0.5) !important;
-  box-shadow: 0 0 60px rgba(245, 158, 11, 0.45), inset 0 0 60px rgba(0, 0, 0, 0.75) !important;
-  background: #0f172a !important;
-  mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 100%);
-  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 100%);
+  border: 2px solid rgba(251, 191, 36, 0.65) !important;
+  box-shadow: 0 0 60px rgba(245, 158, 11, 0.5), inset 0 0 60px rgba(0, 0, 0, 0.85) !important;
+  background: #080706 !important;
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 96%) !important;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 96%) !important;
   opacity: 1 !important;
   z-index: 1;
   pointer-events: none;
@@ -5940,6 +6211,7 @@ body {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  transform: scale(1.2) !important;
   border: none !important;
   box-shadow: none !important;
   display: block;
@@ -6084,14 +6356,14 @@ body {
 
 @keyframes divineCoronaBreathing {
   0% {
-    transform: scale(1.0) translateY(0px);
+    transform: scale(1.45) translateY(0px);
     filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.85))
             drop-shadow(0 0 16px rgba(254, 240, 138, 0.8))
             drop-shadow(0 0 38px rgba(251, 191, 36, 0.6))
             drop-shadow(0 0 70px rgba(245, 158, 11, 0.35));
   }
   50% {
-    transform: scale(1.05) translateY(-10px);
+    transform: scale(1.53) translateY(-8px);
     filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.95))
             drop-shadow(0 0 24px rgba(254, 240, 138, 1.0))
             drop-shadow(0 0 55px rgba(251, 191, 36, 0.9))
@@ -6099,7 +6371,7 @@ body {
             drop-shadow(0 0 140px rgba(217, 119, 6, 0.35));
   }
   100% {
-    transform: scale(1.0) translateY(0px);
+    transform: scale(1.45) translateY(0px);
     filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.85))
             drop-shadow(0 0 16px rgba(254, 240, 138, 0.8))
             drop-shadow(0 0 38px rgba(251, 191, 36, 0.6))
@@ -6816,6 +7088,74 @@ body {
   100% { transform: scale(1); }
 }
 
+/* 5. 儀式行動操作按鈕群組 (桌面與通用基底) */
+.ritual-action-wrap {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+#ritualTriggerBtn {
+  padding: 14px 44px;
+  font-size: 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#ritualTriggerBtn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 35px rgba(251, 191, 36, 0.7);
+}
+
+.ritual-back-wrap {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+#slice4BackBtn {
+  font-size: 13px;
+  padding: 7px 20px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 方案 A：印證按鈕雙行主副標膠囊基底 */
+.ritual-btn-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1.25;
+  width: 100%;
+}
+
+.ritual-btn-main {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  text-align: center;
+}
+
+.ritual-btn-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fde047;
+  letter-spacing: 1px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    🌐 萬神殿堂 · 全裝置自適應多維矩陣系統 (Universal Device Matrix System)
    覆蓋主流機型：
@@ -6837,24 +7177,43 @@ html, body {
    📱 1. 主流長直屏手機與折疊機外屏 (Mobile Portrait: max-width: 768px)
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
-  /* 容器自適應留白 */
-  .app-container {
-    padding: 10px 12px 60px;
-    max-width: 100vw;
+  /* 手機端自然自適應視窗 (Natural Responsive Fit, No Accidental Crop) */
+  html, body {
+    min-height: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
   }
 
-  /* 頂部導覽列：採用 Grid 雙層緊湊佈局 (節省 200px+ 垂直空間) */
+  .app-container {
+    min-height: 100dvh;
+    padding: 6px 10px 16px !important;
+    max-width: 100vw !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  /* 頂部導覽列：採用 Grid 雙層緊湊佈局 (高度約 58px，完全不佔大空間) */
   .top-nav {
+    flex-shrink: 0 !important;
     display: grid !important;
     grid-template-columns: 1fr auto;
     grid-template-areas: 
       "brand sound"
       "tabs tabs";
     align-items: center;
-    gap: 8px 10px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    border-radius: 16px;
+    gap: 5px 8px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    background: rgba(18, 14, 10, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
   .brand-logo {
@@ -6864,15 +7223,15 @@ html, body {
   }
 
   .brand-emblem {
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
-    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    border-radius: 8px;
     flex-shrink: 0;
   }
 
   .brand-title {
-    font-size: clamp(14px, 4.2vw, 17px);
+    font-size: clamp(13px, 3.8vw, 15px);
     letter-spacing: 0.5px;
     white-space: nowrap;
     overflow: hidden;
@@ -6880,7 +7239,7 @@ html, body {
   }
 
   .brand-sub {
-    display: none; /* 手機端隱藏超長英文副標，防止擠壓換行 */
+    display: none; /* 手機端隱藏超長英文副標 */
   }
 
   .sound-controls {
@@ -6890,9 +7249,9 @@ html, body {
   }
 
   .sound-toggle-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
   }
 
   .nav-tabs {
@@ -6901,340 +7260,899 @@ html, body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 4px;
-    padding: 3px;
-    border-radius: 10px;
-    overflow: visible;
+    padding: 2px;
+    border-radius: 9px;
   }
 
   .nav-btn {
-    padding: 6px 2px;
-    font-size: clamp(11px, 3.2vw, 13px);
+    padding: 5px 2px;
+    font-size: clamp(11px, 3.2vw, 12.5px);
     justify-content: center;
     gap: 4px;
     white-space: nowrap;
-    border-radius: 8px;
+    border-radius: 7px;
   }
 
-  /* 徹底隱藏占卜切片時的冗餘全域大標題，直接釋放 120px 空間，各幕已有專屬標籤 */
-  #mode-oracle .section-header {
+  /* 進入問事步驟時 (Slice 1 ~ 6)，隱藏外部大標題，各幕已有專屬標籤；Slice 0 保留標題 */
+  #mode-oracle:not([data-active-slice="0"]) .section-header {
+    display: none !important;
+  }
+
+  #mode-oracle[data-active-slice="0"] .section-header {
+    text-align: center;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+  }
+
+  #mode-oracle[data-active-slice="0"] .section-tag {
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    margin-bottom: 3px;
+    display: inline-block;
+  }
+
+  #mode-oracle[data-active-slice="0"] .section-title {
+    font-size: clamp(18px, 5vw, 22px);
+    margin: 0 0 4px 0;
+  }
+
+  #mode-oracle[data-active-slice="0"] .section-desc {
+    display: none !important; /* 手機端首頁隱藏長引言，留出空間給開場按鈕 */
+  }
+
+  /* 通用步驟卡片基底：自然彈性適配，不截斷內容 */
+  .flow-step-card {
+    padding: 10px 10px 8px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .step-badge {
+    font-size: 10px !important;
+    padding: 2px 8px !important;
+    margin-bottom: 2px !important;
+    display: inline-block !important;
+  }
+
+  .step-heading {
+    font-size: clamp(14px, 4vw, 17px) !important;
+    margin-bottom: 2px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 資訊降噪：小螢幕隱藏冗長說明文字，騰出黃金空間 */
+  .step-caption {
+    display: none !important;
+  }
+
+  /* 徹底杜絕非當前幕次隱形佔位：未激活切片一律 display: none !important */
+  .oracle-slice:not(.active),
+  #oracleSlice0:not(.active),
+  #oracleSlice1:not(.active),
+  #oracleSlice2:not(.active),
+  #oracleSlice3:not(.active),
+  #oracleSlice4:not(.active),
+  #oracleSlice5:not(.active),
+  #oracleSlice6:not(.active) {
     display: none !important;
   }
 
   .oracle-slice-deck {
-    min-height: auto !important;
-  }
-
-  /* 通用步驟卡片基底 */
-  .flow-step-card {
-    padding: 14px 12px;
-    border-radius: 18px;
-  }
-
-  .step-badge {
-    font-size: 11px;
-    padding: 3px 10px;
-    margin-bottom: 6px;
-  }
-
-  .step-heading {
-    font-size: clamp(16px, 4.6vw, 20px);
-    margin-bottom: 4px;
-    line-height: 1.35;
-  }
-
-  .step-caption {
-    font-size: 12px;
-    margin-bottom: 12px;
-    line-height: 1.4;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
   }
 
   /* =========================================================
-     Slice 0: 開場靜心箴言
+     Slice 0: 開場靜心箴言 (完美縱向堆疊，絕對不裁切按鈕！)
      ========================================================= */
+  #oracleSlice0.active {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 10px 16px !important;
+  }
+
   .zen-intro-box {
-    padding: 24px 12px 30px;
+    padding: 12px 10px 16px !important;
+    width: 100% !important;
+    max-width: 400px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .zen-soul-spark-wrap {
+    margin: 0 auto 10px !important;
   }
 
   .zen-quote-text {
-    font-size: clamp(15px, 4.4vw, 20px) !important;
-    line-height: 1.7 !important;
-    margin-bottom: 16px !important;
+    font-size: clamp(14.5px, 4.2vw, 17.5px) !important;
+    line-height: 1.6 !important;
+    margin-bottom: 8px !important;
   }
 
   .zen-quote-sub {
+    font-size: 11px !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* 兩個按鈕垂直堆疊：主行動按鈕在上、次要按鈕在下，寬度 100%，按鍵絕不掉出！ */
+  .zen-action-btns-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 300px !important;
+    margin: 10px auto 0 !important;
+  }
+
+  #slice0StartBtn {
+    width: 100% !important;
+    padding: 12px 20px !important;
+    font-size: 15px !important;
+    order: 1 !important;
+    margin: 0 !important;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.45) !important;
+    justify-content: center !important;
+  }
+
+  #zenNextQuoteBtn {
+    width: 100% !important;
+    padding: 8px 16px !important;
     font-size: 12px !important;
-    margin-bottom: 24px !important;
+    order: 2 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 1px dashed rgba(245, 158, 11, 0.4) !important;
+    color: var(--gold-200) !important;
+    justify-content: center !important;
   }
 
   /* =========================================================
-     Slice 1: 澄心提問 (模式切換、7 大領域、微情境)
+     Slice 1: 澄心提問 (緊湊自適應，零外滾動，按鈕 100% 釘在螢幕內)
      ========================================================= */
+  #oracleSlice1.active {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 8px 10px 8px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
   .oracle-main-mode-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin: 8px 0 14px 0;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    margin: 3px 0 5px 0 !important;
   }
 
   .main-mode-btn {
-    padding: 8px 8px;
-    gap: 6px;
-    border-radius: 12px;
+    padding: 6px 6px !important;
+    gap: 4px !important;
+    border-radius: 10px !important;
   }
 
   .mode-btn-icon {
-    font-size: 20px;
+    font-size: 17px !important;
   }
 
   .mode-btn-title {
-    font-size: 12.5px;
+    font-size: 12px !important;
   }
 
   .mode-btn-desc {
-    font-size: 10px;
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    display: none !important; /* 手機端隱藏次要副標，維持緊湊高度 */
   }
 
-  .mode-badge-pill {
-    font-size: 9px;
-    padding: 1px 6px;
-    top: 4px;
-    right: 4px;
-  }
-
-  /* 7 大領域微型網格 */
+  /* 7 大課題領域：橫向滑動微膠囊列 (高度僅 44px，輕滑即選) */
   .domains-grid {
-    grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
-    gap: 8px;
-    margin-bottom: 12px;
+    display: flex !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    margin-bottom: 4px !important;
+    padding: 2px 2px 4px !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  .domains-grid::-webkit-scrollbar {
+    display: none !important;
   }
 
   .domain-card {
-    padding: 8px 4px;
-    border-radius: 12px;
+    flex: 0 0 82px !important;
+    padding: 4px 3px !important;
+    border-radius: 9px !important;
+    text-align: center !important;
   }
 
   .domain-icon {
-    font-size: 22px;
-    margin-bottom: 2px;
+    font-size: 17px !important;
+    margin-bottom: 2px !important;
   }
 
   .domain-name {
-    font-size: 12px;
+    font-size: 11px !important;
+    white-space: nowrap !important;
   }
 
   .domain-desc {
-    font-size: 9.5px;
-    display: none; /* 手機端隱藏超細描述，點開自動顯現 */
+    display: none !important;
   }
 
   /* 困惑微情境晶片區：內部自適應滾動，防止撐爆螢幕 */
   .scenarios-container {
-    max-height: clamp(180px, 32dvh, 260px);
-    overflow-y: auto;
-    padding-right: 4px;
-    -webkit-overflow-scrolling: touch;
+    max-height: clamp(80px, 16vh, 120px) !important;
+    overflow-y: auto !important;
+    padding-right: 4px !important;
+    -webkit-overflow-scrolling: touch !important;
+    margin-bottom: 4px !important;
+  }
+
+  .scenarios-title {
+    font-size: 11px !important;
+    margin-bottom: 3px !important;
+    color: var(--gold-300) !important;
   }
 
   .scenario-chips {
-    gap: 6px;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 4px !important;
   }
 
   .scenario-chip {
-    padding: 6px 10px;
-    font-size: 11.5px;
-    border-radius: 8px;
+    padding: 5px 6px !important;
+    font-size: 10.5px !important;
+    border-radius: 6px !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
   }
 
-  .custom-inquiry-input {
-    font-size: 12.5px;
-    padding: 10px 12px;
+  /* 心念具象化備註框：緊湊收納 */
+  .classic-inquiry-box,
+  .custom-inquiry-box,
+  .ai-question-box {
+    margin: 3px 0 !important;
+    padding: 4px 8px !important;
+    border-radius: 8px !important;
   }
 
-  .inquiry-summary-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    position: sticky;
-    bottom: 8px;
-    z-index: 25;
-    background: rgba(18, 14, 11, 0.94);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border-gold-bright);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
+  .classic-inquiry-box p,
+  .classic-inquiry-box .inquiry-sub-hint,
+  .custom-inquiry-box p,
+  .custom-inquiry-box .inquiry-sub-hint,
+  .ai-question-box p,
+  .ai-question-box .inquiry-sub-hint {
+    display: none !important; /* 智慧降噪：隱藏備註說明提示，省下 40px */
   }
 
-  /* =========================================================
-     Slice 2: 挑選文明與 24 神祇
-     ========================================================= */
-  .global-random-deity-banner {
-    padding: 10px 12px;
-    border-radius: 14px;
-    margin-bottom: 10px;
-  }
-
-  .random-title {
-    font-size: 13.5px;
-  }
-
-  .random-tag {
-    font-size: 9.5px;
-    padding: 1px 6px;
-  }
-
-  .random-banner-desc {
-    font-size: 11px;
-    line-height: 1.35;
-    margin: 4px 0 8px;
-  }
-
-  .btn-sacred-random {
-    padding: 8px 14px;
-    font-size: 12px;
-    width: 100%;
-    justify-content: center;
-  }
-
-  .pantheon-divider-text {
-    font-size: 11px;
-    margin: 10px 0;
-  }
-
-  /* 17 文明平鋪網格：限制最大高度並內部平滑滾動 */
-  .cultures-pantheon-grid {
-    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)) !important;
-    gap: 6px !important;
-    max-height: clamp(180px, 32dvh, 280px);
-    overflow-y: auto;
-    padding: 4px;
-    border-radius: 12px;
-    -webkit-overflow-scrolling: touch;
-    border: 1px solid rgba(245, 158, 11, 0.15);
-    background: rgba(8, 6, 4, 0.4);
-  }
-
-  .culture-pantheon-card {
-    padding: 8px 4px !important;
-    border-radius: 10px;
-  }
-
-  .culture-icon {
-    font-size: 20px;
-  }
-
-  .culture-name-zh {
-    font-size: 11.5px;
-  }
-
-  /* 24 尊神明網格 */
-  .deity-select-grid {
-    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)) !important;
-    gap: 6px !important;
-    max-height: clamp(200px, 35dvh, 300px);
-    overflow-y: auto;
-    padding: 4px;
-    border-radius: 12px;
-    -webkit-overflow-scrolling: touch;
-    border: 1px solid rgba(245, 158, 11, 0.15);
-  }
-
-  .deity-select-card {
-    padding: 4px;
-    border-radius: 10px;
-  }
-
-  .deity-card-img-wrap {
-    height: 72px;
-    border-radius: 6px;
-  }
-
-  .deity-name-zh {
-    font-size: 11px;
-    margin-top: 2px;
-  }
-
-  .slice-actions-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 10px;
-    position: sticky;
-    bottom: 6px;
-    z-index: 25;
-    background: rgba(18, 14, 11, 0.94);
-    backdrop-filter: blur(12px);
-    padding: 8px;
-    border-radius: 12px;
-    border: 1px solid var(--border-gold-bright);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
-  }
-
-  .slice-actions-bar .btn-sacred,
-  .slice-actions-bar .btn-secondary {
-    width: 100%;
-    padding: 9px 16px !important;
-    font-size: 13.5px !important;
-    justify-content: center;
-  }
-
-  /* =========================================================
-     Slice 3: 祈請合十與神明顯聖 (單屏 100% 免滑動滿版精準適配)
-     ========================================================= */
-  .summon-stage-container {
-    padding: 10px 8px !important;
-    border-radius: 18px !important;
-  }
-
-  .prayer-sanctuary-artwork-wrap {
-    max-height: clamp(170px, 26dvh, 230px) !important;
-  }
-
-  .prayer-artwork-img {
-    max-height: clamp(150px, 24dvh, 210px) !important;
-  }
-
-  .prayer-chant-standalone-plinth {
-    padding: 6px 10px !important;
-    margin-top: 4px !important;
-    border-radius: 10px !important;
-  }
-
-  .prayer-chant-title {
-    font-size: 13.5px !important;
+  .inquiry-header-row {
     margin-bottom: 2px !important;
   }
 
-  .prayer-chant-text {
+  .inquiry-title {
+    font-size: 11.5px !important;
+  }
+
+  .custom-inquiry-input {
     font-size: 11px !important;
+    padding: 5px 8px !important;
+    margin-top: 1px !important;
+    height: 30px !important;
+  }
+
+  .custom-inquiry-textarea {
+    font-size: 11px !important;
+    padding: 5px 8px !important;
+    min-height: 48px !important;
+    height: 48px !important;
+  }
+
+  /* 底端操作按鈕列：永遠 100% 釘在螢幕底端，神聖毛玻璃懸浮！ */
+  .inquiry-summary-bar {
+    position: relative !important;
+    bottom: auto !important;
+    background: rgba(18, 14, 11, 0.95) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid var(--border-gold-bright) !important;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.7) !important;
+    padding: 6px 8px !important;
+    border-radius: 12px !important;
+    margin-top: 4px !important;
+    z-index: 30 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .inquiry-summary-bar > div:first-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    font-size: 11px !important;
+  }
+
+  .inquiry-summary-bar > div:first-child span {
+    font-size: 11px !important;
+  }
+
+  .inquiry-summary-bar > div:first-child strong {
+    font-size: 11.5px !important;
+  }
+
+  .inquiry-summary-bar div[style*="display: flex"],
+  .inquiry-summary-bar > div:last-child {
+    display: flex !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .inquiry-summary-bar .btn-secondary,
+  #slice1BackBtn,
+  #slice1AiBackBtn {
+    flex: 0 0 auto !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    width: auto !important;
+  }
+
+  .inquiry-summary-bar .btn-sacred,
+  #slice1NextBtn,
+  #slice1AiNextBtn {
+    flex: 1 1 auto !important;
+    padding: 8px 10px !important;
+    font-size: 12.5px !important;
+    width: auto !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+
+  /* =========================================================
+     Slice 2: 挑選文明與 24 神祇 (方案 A 頂部雙向模式膠囊切換，零外滾動)
+     ========================================================= */
+  #oracleSlice2.active {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 8px 10px 8px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .slice2-header-wrap {
+    margin-bottom: 2px !important;
+  }
+
+  .slice2-mode-segmented-bar {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    background: rgba(18, 14, 10, 0.75) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    border-radius: 10px !important;
+    padding: 3px !important;
+    margin: 2px 0 5px 0 !important;
+  }
+
+  .slice2-seg-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 6px 8px !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    border: none !important;
+    color: #9ca3af !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+
+  .slice2-seg-btn.active {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.4), rgba(180, 83, 9, 0.55)) !important;
+    border: 1px solid var(--border-gold-bright) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35) !important;
+  }
+
+  /* 17 文明橫向卷軸滑動列 (高僅 44px，極致省下高度) */
+  .cultures-pantheon-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    max-height: none !important;
+    padding: 3px 4px !important;
+    margin-bottom: 3px !important;
+    border-radius: 10px !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    border: 1px solid rgba(245, 158, 11, 0.15) !important;
+    background: rgba(8, 6, 4, 0.4) !important;
+  }
+
+  .cultures-pantheon-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .culture-pantheon-card {
+    flex: 0 0 78px !important;
+    padding: 4px 2px !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+  }
+
+  .culture-icon {
+    font-size: 16px !important;
+  }
+
+  .culture-name-zh {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+
+  .deities-deck-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 2px 6px !important;
+    margin-bottom: 2px !important;
+    background: rgba(245, 158, 11, 0.05) !important;
+    border-left: 2px solid var(--gold-500) !important;
+    border-radius: 6px !important;
+  }
+
+  #deitiesDeckTitle {
+    font-size: 11.5px !important;
+    margin: 0 !important;
+  }
+
+  .deities-deck-hint {
+    font-size: 9.5px !important;
+    color: #9ca3af !important;
+  }
+
+  /* 24 尊神明網格：全尺寸流體自適應 RWD（左右完美圖示無切邊，上下保留滾動暗示） */
+  .deity-select-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(100px, 28vw, 125px), 1fr)) !important;
+    gap: 6px !important;
+    max-height: clamp(140px, 24vh, 210px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 4px 6px !important;
+    border-radius: 10px !important;
+    -webkit-overflow-scrolling: touch !important;
+    border: 1px solid rgba(245, 158, 11, 0.18) !important;
+    background: rgba(8, 6, 4, 0.45) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .deity-select-card {
+    padding: 4px 3px !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: rgba(18, 14, 10, 0.85) !important;
+    border: 1.5px solid rgba(245, 158, 11, 0.22) !important;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  .deity-select-card:hover,
+  .deity-select-card:active {
+    border-color: var(--gold-400) !important;
+  }
+
+  .deity-select-card.selected {
+    border-color: var(--gold-400) !important;
+    background: rgba(245, 158, 11, 0.2) !important;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.4) !important;
+  }
+
+  .deity-avatar-thumb {
+    width: 100% !important;
+    aspect-ratio: 4 / 3 !important;
+    height: auto !important;
+    max-height: 56px !important;
+    border-radius: 6px !important;
+    object-fit: cover !important;
+    margin-bottom: 2px !important;
+    display: block !important;
+  }
+
+  .deity-title-zh {
+    font-size: clamp(10px, 2.7vw, 11px) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    margin-bottom: 1px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 98% !important;
+  }
+
+  .deity-title-en {
+    font-size: clamp(7.5px, 2vw, 8.5px) !important;
+    color: var(--gold-300) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin-bottom: 0 !important;
+    max-width: 98% !important;
+    letter-spacing: 0.3px !important;
+  }
+
+  /* 關鍵！手機端小卡片隱藏 20 字冗長司職，解放給點擊彈出的 Smart Popover 解說氣泡！ */
+  .deity-role-desc {
+    display: none !important;
+  }
+
+  /* 手機端 Smart Popover 浮動解說氣泡極致自適應 */
+  .deity-hover-popover {
+    max-width: min(300px, calc(100vw - 24px)) !important;
+    padding: 10px 12px 10px 12px !important;
+    border-radius: 12px !important;
+    pointer-events: auto !important;
+    z-index: 999999 !important;
+  }
+
+  .popover-header {
+    margin-bottom: 4px !important;
+    padding-right: 20px !important;
+  }
+
+  .popover-culture {
+    font-size: 10.5px !important;
+  }
+
+  .popover-badge {
+    font-size: 9.5px !important;
+  }
+
+  .popover-title-zh {
+    font-size: 14px !important;
+  }
+
+  .popover-title-en {
+    font-size: 9px !important;
+  }
+
+  .popover-role {
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 3px !important;
+  }
+
+  .popover-lore {
+    font-size: 10px !important;
     line-height: 1.35 !important;
   }
 
-  .prayer-status-note {
-    font-size: 10.5px !important;
-    margin-top: 3px !important;
+  /* 已選神明預覽展示條 (高度縮至 42px) */
+  .culture-preview-banner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 4px 8px !important;
+    margin: 3px 0 !important;
+    border-radius: 8px !important;
+    background: rgba(18, 14, 10, 0.85) !important;
+    border: 1px solid rgba(245, 158, 11, 0.25) !important;
   }
 
-  /* 神明顯聖舞台：精確限高，防止 460px 法盤與神尊撐出螢幕 */
+  #selectedDeityBannerImg {
+    width: 38px !important;
+    height: 30px !important;
+    border-radius: 6px !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+  }
+
+  .selected-deity-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  #selectedDeityBannerTitle {
+    font-size: 12px !important;
+    margin: 0 0 1px 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  #selectedDeityBannerDesc {
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    color: #9ca3af !important;
+  }
+
+  /* 操作按鈕列：雙排精巧緊湊排列，100% 釘在螢幕視線底端 */
+  .slice-actions-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    margin-top: 4px !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    bottom: auto !important;
+    z-index: 25 !important;
+    background: rgba(18, 14, 11, 0.95) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    padding: 5px 8px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-gold-bright) !important;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  .slice2-secondary-actions-row {
+    display: flex !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  #slice2BackBtn {
+    flex: 0 0 auto !important;
+    min-width: 80px !important;
+    padding: 7px 10px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    width: auto !important;
+  }
+
+  #randomDeityBtn {
+    flex: 1 1 auto !important;
+    padding: 7px 8px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    width: auto !important;
+  }
+
+  #slice2NextBtn {
+    width: 100% !important;
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+
+  /* 跨文明天命盲選手機端卡片 */
+  .slice2-random-hero-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 14px 10px !important;
+    background: rgba(18, 14, 10, 0.85) !important;
+    border: 1px solid var(--border-gold-bright) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--shadow-gold) !important;
+    margin: 6px auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .random-hero-crest {
+    font-size: 30px !important;
+    margin-bottom: 4px !important;
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.6)) !important;
+  }
+
+  .random-hero-badge {
+    font-size: 10px !important;
+    padding: 2px 7px !important;
+    border-radius: 10px !important;
+    background: rgba(245, 158, 11, 0.15) !important;
+    color: var(--gold-300) !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    margin-bottom: 6px !important;
+  }
+
+  .random-hero-title {
+    font-size: 16px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .random-hero-desc {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    color: #d1d5db !important;
+    margin-bottom: 12px !important;
+    max-width: 95% !important;
+  }
+
+  .hero-pulse-btn {
+    width: 100% !important;
+    max-width: 300px !important;
+    padding: 11px 16px !important;
+    font-size: 13.5px !important;
+    justify-content: center !important;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5) !important;
+  }
+
+  .random-hero-subnote {
+    font-size: 10px !important;
+    color: #9ca3af !important;
+    margin-top: 8px !important;
+  }
+
+  .slice2-random-bottom-bar {
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 6px !important;
+    width: 100% !important;
+  }
+
+  .slice2-random-bottom-bar .btn-secondary {
+    width: 100% !important;
+    max-width: 300px !important;
+    padding: 7px 12px !important;
+    font-size: 11.5px !important;
+    justify-content: center !important;
+  }
+
+  /* =========================================================
+     Slice 3: 祈請合十與神明顯聖 (消除巨大空白、圖形放大、文字靠近放大)
+     ========================================================= */
+  .summon-stage-container {
+    padding: 8px 10px 16px !important;
+    min-height: auto !important;
+    border-radius: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  .deity-prayer-state {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .prayer-sanctuary-artwork-wrap {
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 4px auto 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .prayer-artwork-shrine {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  /* 祈禱羽化畫卷高度自適應，緊密包覆油畫，徹底清除 200px 巨大死白空白 */
+  .prayer-artwork-feathered-wrap {
+    width: 100% !important;
+    max-width: clamp(290px, 88vw, 360px) !important;
+    height: clamp(190px, 28vh, 240px) !important;
+    border-radius: 16px !important;
+    -webkit-mask-image: radial-gradient(ellipse 82% 82% at 50% 50%, #000 55%, rgba(0, 0, 0, 0.88) 78%, transparent 98%) !important;
+    mask-image: radial-gradient(ellipse 82% 82% at 50% 50%, #000 55%, rgba(0, 0, 0, 0.88) 78%, transparent 98%) !important;
+  }
+
+  /* 朝聖祈禱圖形放大，填滿展示區，莊嚴宏偉 */
+  .prayer-artwork-img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center 32% !important;
+    transform: scale(1.04) !important;
+  }
+
+  .prayer-artwork-top-tag.pure-glow {
+    top: 8px !important;
+    padding: 3px 14px !important;
+    font-size: 11px !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  /* 祈禱銘台緊貼在畫卷下方（靠近），文字與進度條放大顯目 */
+  .prayer-chant-standalone-plinth {
+    width: 100% !important;
+    max-width: 380px !important;
+    margin-top: 10px !important;
+    padding: 10px 14px 6px !important;
+    border-radius: 14px !important;
+    background: rgba(18, 14, 10, 0.75) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  .prayer-chant-title {
+    font-size: clamp(15px, 4.2vw, 17px) !important;
+    font-weight: 800 !important;
+    margin-bottom: 6px !important;
+    color: #fde047 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 16px rgba(245, 158, 11, 0.7) !important;
+    letter-spacing: 2px !important;
+  }
+
+  .prayer-chant-text {
+    font-size: clamp(12px, 3.4vw, 13.5px) !important;
+    line-height: 1.55 !important;
+    color: #fed7aa !important;
+    font-weight: 500 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+    margin-bottom: 8px !important;
+  }
+
+  .prayer-timer-track {
+    width: 100% !important;
+    height: 5px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 4px !important;
+    margin: 8px 0 6px !important;
+  }
+
+  .prayer-timer-bar {
+    height: 100% !important;
+    border-radius: 4px !important;
+  }
+
+  .prayer-status-note {
+    font-size: 11px !important;
+    color: #fde047 !important;
+    font-weight: 600 !important;
+    margin-top: 4px !important;
+  }
+
+  /* 神明顯聖舞台：精確限高，防止法盤撐出螢幕，同時神像大幅放大 */
+  .summon-stage-container {
+    padding: 6px 6px 10px !important;
+    border-radius: 16px !important;
+  }
+
   .summon-deity-stage {
-    height: clamp(150px, 25dvh, 210px) !important;
-    max-width: clamp(210px, 60vw, 270px) !important;
-    margin: 2px auto 6px !important;
+    height: clamp(165px, 22vh, 195px) !important;
+    max-width: clamp(220px, 64vw, 275px) !important;
+    margin: 0 auto !important;
     overflow: visible !important;
   }
 
   .cultural-mandala-disc {
-    width: clamp(160px, 45vw, 220px) !important;
-    height: clamp(160px, 45vw, 220px) !important;
+    width: clamp(170px, 46vw, 215px) !important;
+    height: clamp(170px, 46vw, 215px) !important;
   }
 
   .summoned-god-ray-beam {
-    width: 220px !important;
-    height: 260px !important;
+    width: 200px !important;
+    height: 240px !important;
     top: -30px !important;
   }
 
@@ -7247,183 +8165,887 @@ html, body {
     height: 100% !important;
   }
 
+  /* 神像本體大幅放大，消除過去僅 75px 的渺小感，呈現莊嚴神聖威儀 */
   .summoned-deity-card-wrap.borderless-spirit-apparition .summoned-deity-img,
   .deity-composite-wrap .summoned-deity-img,
   .has-living-motion .deity-composite-wrap .summoned-deity-img {
-    max-width: clamp(130px, 38vw, 190px) !important;
-    max-height: clamp(130px, 22dvh, 190px) !important;
+    max-width: clamp(190px, 58vw, 250px) !important;
+    max-height: clamp(165px, 23vh, 205px) !important;
     width: auto !important;
     height: auto !important;
     object-fit: contain !important;
   }
 
   #summonedDeityTitle {
-    font-size: clamp(16px, 4.6vw, 20px) !important;
-    margin-bottom: 2px !important;
+    font-size: clamp(15px, 4.2vw, 18px) !important;
+    margin-bottom: 1px !important;
   }
 
   #summonedDeityCulture {
-    font-size: 10.5px !important;
-    margin-bottom: 4px !important;
-    letter-spacing: 1px !important;
+    font-size: 10px !important;
+    margin-bottom: 2px !important;
+    letter-spacing: 0.5px !important;
   }
 
   #summonedDeitySpeech {
-    font-size: 11.5px !important;
-    padding: 5px 12px !important;
-    margin: 3px auto 6px !important;
-    max-width: 92% !important;
-    line-height: 1.35 !important;
+    font-size: 11px !important;
+    padding: 5px 10px !important;
+    margin: 2px auto 4px !important;
+    max-width: 94% !important;
+    line-height: 1.3 !important;
   }
 
   .slice3-next-btn-wrap {
     margin-top: 4px !important;
+    margin-bottom: 2px !important;
   }
 
   #slice3NextBtn {
-    padding: 9px 28px !important;
-    font-size: 13.5px !important;
+    padding: 8px 26px !important;
+    font-size: 13px !important;
   }
 
   /* =========================================================
-     Slice 4: 第四幕神聖法壇 (100% 免滑動單屏視窗極致適配)
+     神明確認彈窗 (Deity Confirm Modal)：手機端防切頂切底極致自適應
      ========================================================= */
-  .ritual-arena-container {
+  .deity-confirm-modal {
     padding: 10px 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .deity-confirm-card {
+    max-height: 90dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 14px 12px 16px !important;
     border-radius: 18px !important;
-    min-height: auto !important;
-    gap: 4px !important;
+    width: 95vw !important;
+    box-sizing: border-box !important;
   }
 
-  #ritualHeadingTitle {
-    font-size: clamp(15px, 4.2vw, 18px) !important;
+  .confirm-sacred-badge {
+    font-size: 10.5px !important;
+    padding: 2px 10px !important;
     margin-bottom: 4px !important;
+    letter-spacing: 1px !important;
   }
 
-  .ritual-presiding-grand-shrine {
-    margin-bottom: 4px !important;
-    max-width: 100% !important;
+  .deity-confirm-question {
+    font-size: 14px !important;
+    margin-bottom: 6px !important;
+    line-height: 1.3 !important;
   }
 
-  /* 神明法相卡片自適應比例 (不擠占螢幕) */
-  .grand-deity-card-wrap {
-    width: clamp(130px, 34vw, 175px) !important;
-    height: clamp(95px, 25vw, 128px) !important;
+  .deity-confirm-body {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .deity-confirm-image-wrap {
+    width: 110px !important;
+    height: 145px !important;
     margin: 0 auto 4px !important;
     border-radius: 12px !important;
   }
 
+  .deity-confirm-culture {
+    font-size: 10px !important;
+    margin-bottom: 1px !important;
+  }
+
+  .deity-confirm-title {
+    font-size: 17px !important;
+    margin-bottom: 1px !important;
+  }
+
+  .deity-confirm-en {
+    font-size: 9.5px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .deity-confirm-role {
+    font-size: 10.5px !important;
+    padding: 4px 6px !important;
+    margin-bottom: 5px !important;
+    line-height: 1.3 !important;
+  }
+
+  .deity-confirm-oracle-box {
+    padding: 5px 8px 5px 20px !important;
+    border-radius: 8px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .oracle-quote-mark {
+    font-size: 15px !important;
+    top: 2px !important;
+    left: 4px !important;
+  }
+
+  .deity-confirm-oracle-text {
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  .deity-confirm-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 6px !important;
+  }
+
+  .deity-confirm-actions .btn-secondary,
+  #deityConfirmCancelBtn {
+    flex: 0 0 34% !important;
+    padding: 8px 6px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    width: auto !important;
+  }
+
+  .deity-confirm-actions .btn-sacred,
+  #deityConfirmProceedBtn {
+    flex: 1 1 66% !important;
+    padding: 9px 8px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    width: auto !important;
+  }
+
+  /* =========================================================
+     Slice 4: 第四幕神聖法壇 (全裝置尺寸極致自適應：手機免滑動、小屏可捲動、無截斷、神面無遮蔽)
+     ========================================================= */
+  #oracleSlice4.active {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .ritual-arena-container {
+    padding: 6px 8px 4px !important;
+    border-radius: 16px !important;
+    min-height: auto !important;
+    gap: 3px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* 儀式標題：置於神祇卡之上，清楚顯現不被任何神環或光暈遮擋 */
+  #ritualHeadingTitle {
+    font-size: clamp(13.5px, 3.8vw, 16.5px) !important;
+    margin: 1px 0 6px 0 !important;
+    text-align: center !important;
+    position: relative !important;
+    z-index: 25 !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(245, 158, 11, 0.4) !important;
+  }
+
+  .ritual-presiding-grand-shrine {
+    margin-bottom: 2px !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    position: relative !important;
+    z-index: 6 !important;
+  }
+
+  /* 神明法相卡片自適應比例：緊湊精緻，底部預留充足緩衝間隔防止遮擋神名 */
+  .grand-deity-card-wrap {
+    width: clamp(116px, 29vw, 145px) !important;
+    height: clamp(80px, 20vw, 100px) !important;
+    margin: 0 auto 9px !important;
+    border-radius: 12px !important;
+  }
+
+  .grand-deity-halo-back {
+    inset: -4px -6px 0px -6px !important;
+    border-radius: 16px !important;
+  }
+
+  /* 神威顯聖動態：手機端適度放大 (1.03x) 並以頂部中心為基準，絕對不向上覆蓋標題 */
+  .grand-deity-card-wrap.deity-empowered {
+    transform: scale(1.03) !important;
+    transform-origin: center top !important;
+    animation: deityCoronaBreathingMobile 3.2s ease-in-out infinite alternate !important;
+    z-index: 10 !important;
+  }
+
+  @keyframes deityCoronaBreathingMobile {
+    0% {
+      transform: scale(1.02);
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.75));
+    }
+    100% {
+      transform: scale(1.045);
+      filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 10px rgba(234, 88, 12, 0.5));
+    }
+  }
+
+  /* 神尊左上角角標：極致精簡單行晶片，絕對不擋住神明臉部與冠冕 */
+  .grand-deity-badge-tag {
+    top: 3px !important;
+    left: 4px !important;
+    padding: 1.5px 6px !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+    max-width: 68px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.2px !important;
+    backdrop-filter: blur(4px) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  /* 神明尊號與司職：採用白金超高對比，顯目立體，浮於光暈上方絕不被遮擋 */
+  .grand-deity-caption-box {
+    position: relative !important;
+    z-index: 20 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .grand-deity-name-row {
+    position: relative !important;
+    z-index: 21 !important;
+    gap: 8px !important;
+    margin-bottom: 2px !important;
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: center !important;
+  }
+
   .grand-name-zh {
-    font-size: 16px !important;
+    font-size: clamp(17px, 4.8vw, 21px) !important;
+    font-weight: 900 !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 16px rgba(245, 158, 11, 0.9) !important;
+    letter-spacing: 1px !important;
   }
 
   .grand-name-en {
-    font-size: 9.5px !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    color: #fde047 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95) !important;
+    letter-spacing: 1.5px !important;
   }
 
-  .grand-culture-pill, 
+  .grand-deity-meta-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .grand-culture-pill {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #f1f5f9 !important;
+    background: rgba(18, 14, 10, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    padding: 2.5px 10px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7) !important;
+    letter-spacing: 0.3px !important;
+  }
+
   .grand-role-pill {
-    font-size: 9px !important;
-    padding: 2px 6px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #fef08a !important;
+    background: rgba(28, 20, 10, 0.92) !important;
+    border: 1px solid rgba(245, 158, 11, 0.65) !important;
+    padding: 2.5px 10px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), inset 0 0 8px rgba(245, 158, 11, 0.2) !important;
+    letter-spacing: 0.3px !important;
   }
 
+  /* 神尊語錄框：文字清晰、對比加強、易讀性大幅提升 */
   .ritual-deity-response-box {
     padding: 6px 10px !important;
-    margin-top: 2px !important;
-    border-radius: 10px !important;
+    margin-top: 3px !important;
+    border-radius: 12px !important;
+    background: rgba(18, 14, 10, 0.88) !important;
+    border: 1px solid rgba(245, 158, 11, 0.45) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7) !important;
+  }
+
+  .response-guidance-line {
+    gap: 8px !important;
+  }
+
+  .response-icon {
+    font-size: 17px !important;
   }
 
   .response-text {
-    font-size: 11px !important;
-    line-height: 1.35 !important;
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+    color: #fff7ed !important;
+    font-weight: 500 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
   }
 
   .ritual-prayer-status-subtext {
     font-size: 10px !important;
+    color: #e2e8f0 !important;
     margin-top: 3px !important;
   }
 
   /* 案前神聖法器桌台 */
   .sacred-altar-table {
     margin-top: 2px !important;
-    padding: 6px 8px 4px !important;
+    padding: 4px 6px 3px !important;
     border-radius: 12px !important;
     max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .altar-table-edge {
-    margin-bottom: 3px !important;
-    font-size: 10.5px !important;
-    gap: 6px !important;
+    margin-bottom: 2px !important;
+    font-size: 9.5px !important;
+    gap: 5px !important;
+  }
+
+  /* 門檻按鈕選擇列手機極致緊湊 */
+  .ritual-threshold-selector {
+    padding: 3px 6px !important;
+    margin: 1px auto 3px !important;
+    border-radius: 9px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .threshold-header-row {
+    margin-bottom: 2px !important;
+    font-size: 9.5px !important;
+  }
+
+  .threshold-title {
+    font-size: 9.5px !important;
+  }
+
+  .threshold-hint {
+    font-size: 8.5px !important;
+  }
+
+  .threshold-buttons-row {
+    gap: 3px !important;
+  }
+
+  .threshold-pill-btn {
+    padding: 3px 2px !important;
+    border-radius: 7px !important;
+  }
+
+  .threshold-pill-btn .pill-dot {
+    font-size: 11px !important;
+  }
+
+  .threshold-pill-btn .pill-label {
+    font-size: 8px !important;
+  }
+
+  /* 候選籤 HUD 與印記插槽 */
+  .ritual-candidate-hud {
+    gap: 3px !important;
+    margin: 2px auto 3px !important;
   }
 
   .candidate-card-pill {
-    padding: 3px 6px !important;
-    font-size: 10.5px !important;
+    padding: 2.5px 6px !important;
+    font-size: 9.5px !important;
   }
 
   .three-seals-wrap {
-    font-size: 10px !important;
+    font-size: 9px !important;
+    padding: 2px 8px !important;
+    gap: 5px !important;
+  }
+
+  .three-seals-label {
+    font-size: 9px !important;
+  }
+
+  .three-seals-container {
+    gap: 6px !important;
   }
 
   .seal-slot {
-    font-size: 13px !important;
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 11px !important;
+  }
+
+  .direct-pass-horizontal-badge {
+    padding: 2px 8px !important;
+    font-size: 9.5px !important;
+    gap: 4px !important;
   }
 
   /* 法器圖形自動按螢幕縮放 */
   .artifact-display-frame {
-    max-width: clamp(170px, 54vw, 260px) !important;
+    max-width: clamp(120px, 34vw, 155px) !important;
     aspect-ratio: 16 / 9 !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
+    margin: 2px auto !important;
+  }
+
+  /* 儀式主要操作按鈕群組 (方案 A：雙行精緻主副標神聖膠囊，杜絕文字截斷) */
+  .ritual-action-wrap {
+    margin-top: 5px !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
   }
 
   #ritualTriggerBtn {
-    padding: 10px 32px !important;
-    font-size: 14px !important;
-    margin-top: 6px !important;
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.45) !important;
+    padding: 7px 18px !important;
+    font-size: 13px !important;
+    margin-top: 0 !important;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.45) !important;
+    width: auto !important;
+    max-width: 95% !important;
+    white-space: normal !important;
+    min-height: 46px !important;
+    border-radius: 9999px !important;
+  }
+
+  .ritual-btn-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    line-height: 1.25 !important;
+    width: 100% !important;
+  }
+
+  .ritual-btn-main {
+    font-size: clamp(12px, 3.5vw, 14px) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  .ritual-btn-sub {
+    font-size: clamp(9.5px, 2.7vw, 10.5px) !important;
+    font-weight: 600 !important;
+    color: #fde047 !important;
+    letter-spacing: 0.8px !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    padding: 1.5px 8px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+    white-space: nowrap !important;
+  }
+
+  .ritual-back-wrap {
+    margin-top: 3px !important;
+    margin-bottom: 2px !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
   }
 
   #slice4BackBtn {
-    padding: 4px 12px !important;
-    font-size: 11px !important;
-    margin-top: 2px !important;
+    padding: 3px 10px !important;
+    font-size: 10px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* 針對極小螢幕或矮高度裝置 (如 iPhone SE 或高度 <= 720px) 進一步優化 */
+  @media (max-height: 720px) {
+    .grand-deity-card-wrap {
+      width: clamp(95px, 24vw, 115px) !important;
+      height: clamp(65px, 16vw, 78px) !important;
+    }
+    .artifact-display-frame {
+      max-width: clamp(100px, 28vw, 125px) !important;
+    }
+    .ritual-deity-response-box {
+      padding: 3px 6px !important;
+    }
+    .response-text {
+      font-size: 9.5px !important;
+      line-height: 1.25 !important;
+    }
   }
 
   /* =========================================================
-     Slice 5: 第五幕聖器映照與典藏籤詩
+     Slice 5: 第五幕聖器映照與典藏籤詩 (手機一頁式分頁切換模式：3D神殿與傳世籤詩)
      ========================================================= */
+  #oracleSlice5.active {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 8px 10px 6px 10px !important;
+    overflow: hidden !important;
+    height: 100% !important;
+    max-height: 100dvh !important;
+    box-sizing: border-box !important;
+  }
+
+  #artifactVesselContainer {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 8px 10px 6px 10px !important;
+  }
+
+  .vessel-seal-header {
+    flex-shrink: 0 !important;
+    margin-bottom: 6px !important;
+    padding-bottom: 2px !important;
+  }
+
+  /* 行動端分頁導航列 (Segmented Pill Bar) */
+  .slice5-segmented-nav {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+    flex-shrink: 0 !important;
+    background: rgba(18, 14, 10, 0.92) !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .slice5-seg-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 8px 6px !important;
+    border-radius: 9px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #a8a29e !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    white-space: nowrap !important;
+  }
+
+  .slice5-seg-btn:hover {
+    color: #fef3c7 !important;
+    background: rgba(245, 158, 11, 0.08) !important;
+  }
+
+  .slice5-seg-btn.active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(217, 119, 6, 0.22)) !important;
+    border-color: rgba(245, 158, 11, 0.65) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8) !important;
+  }
+
   .vessel-stage-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    gap: 0 !important;
+  }
+
+  /* ---------------- 分頁 1 啟用：聖器神殿 (3D卡牌) ---------------- */
+  #artifactVesselContainer[data-active-tab="shrine"] .shrine-relic-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 2px 0 6px 0 !important;
+  }
+
+  #artifactVesselContainer[data-active-tab="shrine"] .sacred-scroll-column {
+    display: none !important;
+  }
+
+  /* 完整無裁切立體神殿建築骨架 */
+  .shrine-architecture-frame {
+    transform: none !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.9)) !important;
+  }
+
+  .shrine-inner-cella {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    width: 100% !important;
   }
 
   .card-3d-scene {
-    height: clamp(260px, 42dvh, 340px) !important;
-    max-width: 250px;
-    margin: 0 auto;
+    height: clamp(230px, 36vh, 285px) !important;
+    aspect-ratio: 9 / 15.5 !important;
+    max-width: 175px !important;
+    margin: 0 -3px !important;
+    cursor: pointer !important;
+    flex: 0 0 auto !important;
+  }
+
+  .card-3d-box {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .shrine-bottom-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 300px !important;
+    margin: 8px auto 0 auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  .card-zoom-hint-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(245, 158, 11, 0.15) !important;
+    border: 1px dashed rgba(245, 158, 11, 0.45) !important;
+    color: var(--gold-300) !important;
+    font-size: 11.5px !important;
+    padding: 4px 14px !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+    margin-top: 0 !important;
+  }
+
+  .shrine-to-scroll-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 11px 18px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+    border: 1px solid #fde68a !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4) !important;
+    cursor: pointer !important;
+    animation: sacredPulseBtn 2.2s infinite ease-in-out !important;
+  }
+
+  @keyframes sacredPulseBtn {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    }
+    50% {
+      transform: scale(1.02);
+      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.65);
+    }
+  }
+
+  /* ---------------- 分頁 2 啟用：傳世籤詩 (解密釋義) ---------------- */
+  #artifactVesselContainer[data-active-tab="scroll"] .shrine-relic-column {
+    display: none !important;
+  }
+
+  #artifactVesselContainer[data-active-tab="scroll"] .sacred-scroll-column {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
   }
 
   .ancient-parchment-sheet {
-    padding: 16px 12px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 140px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 12px 14px 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
     border-radius: 14px !important;
+    background: radial-gradient(circle at 50% 15%, rgba(32, 25, 18, 0.98), rgba(16, 12, 9, 0.99)) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
   }
 
   .parchment-title {
-    font-size: 19px !important;
+    font-size: clamp(16px, 4.2vw, 19px) !important;
+    margin-bottom: 4px !important;
   }
 
   .parchment-poem-lines {
-    font-size: 15px !important;
-    line-height: 1.7 !important;
+    font-size: clamp(14px, 3.6vw, 16px) !important;
+    line-height: 1.65 !important;
+    margin: 6px 0 !important;
   }
 
   .parchment-translation,
   .parchment-explanation-text,
   .parchment-text {
-    font-size: 12.5px !important;
-    line-height: 1.6 !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    margin: 3px 0 !important;
+  }
+
+  /* 籤詩操作按鈕吸附在籤詩底端，確保永遠出現在螢幕內！ */
+  .parchment-actions {
+    position: sticky !important;
+    bottom: 0 !important;
+    background: rgba(18, 14, 10, 0.98) !important;
+    backdrop-filter: blur(12px) !important;
+    padding: 8px 0 4px !important;
+    margin-top: 10px !important;
+    border-top: 1px dashed rgba(245, 158, 11, 0.35) !important;
+    display: flex !important;
+    gap: 8px !important;
+    z-index: 10 !important;
+  }
+
+  .slice5-back-to-shrine-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    padding: 9px 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    color: var(--gold-200) !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  .parchment-actions button:not(.slice5-back-to-shrine-btn) {
+    flex: 1 1 0% !important;
+    padding: 9px 6px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  /* =========================================================
+     萬神圖鑑手機端優化 (Mythology Codex Mobile)
+     ========================================================= */
+  .codex-filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+
+  .codex-culture-select-wrap {
+    width: 100% !important;
+  }
+
+  .codex-culture-select {
+    width: 100% !important;
+    font-size: 13px !important;
+  }
+
+  .codex-toggle-group {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4px !important;
+  }
+
+  .codex-gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    padding: 6px 0 !important;
+  }
+
+  .gallery-card-item {
+    border-radius: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .gallery-card-thumb {
+    width: 100% !important;
+    min-height: 100px !important;
+    display: block !important;
+  }
+
+  .gallery-card-item.is-deity .gallery-card-thumb {
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover !important;
+  }
+
+  .gallery-card-item.is-oracle .gallery-card-thumb {
+    aspect-ratio: 9 / 15.5 !important;
+    object-fit: contain !important;
+    padding: 4px !important;
+  }
+
+  .gallery-card-info {
+    padding: 8px 6px !important;
+  }
+
+  .gallery-card-title {
+    font-size: 13px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .gallery-card-sub {
+    font-size: 10.5px !important;
+  }
+
+  /* =========================================================
+     今日御守手機端優化 (Daily Amulet Mobile)
+     ========================================================= */
+  .daily-layout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .amulet-preview-frame {
+    max-height: 380px !important;
   }
 }
 
@@ -7456,7 +9078,7 @@ html, body {
   }
 
   .deity-select-grid {
-    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(105px, 22vw, 130px), 1fr)) !important;
   }
 
   .grand-deity-card-wrap {
@@ -7582,10 +9204,38 @@ html, body {
     max-width: 280px !important;
   }
 
+  .ritual-action-wrap,
+  .ritual-back-wrap,
   .ritual-arena-container > div:last-child,
   .ritual-arena-container > div:nth-last-child(2) {
     grid-area: action;
     margin-top: 4px !important;
+  }
+
+  /* 第五幕聖器映照：橫屏矮螢幕 (Nest Hub 1280x800 / 筆電) 左右對稱雙欄，零外滾 */
+  .vessel-stage-wrapper {
+    display: grid !important;
+    grid-template-columns: minmax(280px, 340px) 1fr !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+    max-height: calc(100vh - 120px) !important;
+  }
+
+  .shrine-relic-column {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .card-3d-scene {
+    height: clamp(200px, 38vh, 270px) !important;
+    max-width: 210px !important;
+  }
+
+  .ancient-parchment-sheet {
+    max-height: calc(100vh - 140px) !important;
+    overflow-y: auto !important;
+    padding: 12px 18px !important;
   }
 }
 

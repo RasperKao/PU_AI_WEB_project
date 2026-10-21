@@ -320,11 +320,13 @@ window.sliceController = {
       }
     }
 
-    // 平滑滾動至甲板頂部
-    const deck = document.getElementById('oracleSliceDeck');
-    if (deck) {
-      deck.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const modeOracle = document.getElementById('mode-oracle');
+    if (modeOracle) {
+      modeOracle.dataset.activeSlice = sliceIndex;
     }
+
+    // 切換幕次時立即重置視窗至頂部，確保完整滿版不偏移
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     // 觸發該切片專屬渲染
     try {
@@ -337,6 +339,10 @@ window.sliceController = {
 
 // 進入切片時的渲染邏輯
 function onEnterSlice(sliceIndex) {
+  const modeOracle = document.getElementById('mode-oracle');
+  if (modeOracle) {
+    modeOracle.dataset.activeSlice = sliceIndex;
+  }
   switch (sliceIndex) {
     case 0:
       renderZenQuote();
@@ -464,9 +470,9 @@ function renderDomainsAndScenarios() {
       renderScenarioChipsForDomain(key);
       updateSelectedInquiryBadge();
 
-      // 微幅平滑捲動，讓展開的微情境自然進入問事者視線中央
+      // 僅在桌面寬螢幕下微幅平滑捲動，手機端維持滿版視窗零跳動
       setTimeout(() => {
-        if (scenariosSection) {
+        if (scenariosSection && window.innerWidth > 768) {
           scenariosSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }, 150);
@@ -592,9 +598,9 @@ function renderDeitySelector() {
 
       renderDeityCardsForCulture(lang.id);
 
-      // 微幅平滑捲動，讓神明卡片滑入問事者視線中央
+      // 僅在桌面寬螢幕下微幅平滑捲動，手機端維持滿版視窗零跳動
       setTimeout(() => {
-        if (deitiesSection) {
+        if (deitiesSection && window.innerWidth > 768) {
           deitiesSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }, 150);
@@ -634,7 +640,7 @@ function renderDeityCardsForCulture(cultureId) {
   const mainName = langObj ? (langObj.name_zh.split('·')[0] || langObj.name_zh) : '此殿堂';
   const randomCultureBtnText = document.getElementById('randomCultureDeityBtnText');
   if (randomCultureBtnText) {
-    randomCultureBtnText.textContent = `🎲 殿堂緣分 · 在【${mainName}】24 尊神祇隨機感召`;
+    randomCultureBtnText.textContent = `🎲 【${mainName}】24神隨選`;
   }
 
   // 預設選中第一位神明 (若尚未選中該文明的神祇)
@@ -652,23 +658,28 @@ function renderDeityCardsForCulture(cultureId) {
       <div class="deity-title-en">${deity.en || ''}</div>
       <div class="deity-role-desc" title="${deity.role || ''}">${deity.role || ''}</div>
     `;
-    // 滑鼠移入：彈出「PDF 箋注小視窗」並同步更新下方展示條
+    // 滑鼠移入 (電腦版)：彈出「PDF 箋注小視窗」並同步更新下方展示條
     card.addEventListener('mouseenter', () => {
-      showDeityHoverPopover(deity, cultureId, card);
-      updateSelectedDeityBanner(deity, cultureId);
+      if (window.innerWidth > 768) {
+        showDeityHoverPopover(deity, cultureId, card);
+        updateSelectedDeityBanner(deity, cultureId);
+      }
     });
-    // 滑鼠移出：隱藏「PDF 箋注小視窗」
+    // 滑鼠移出 (電腦版)：隱藏「PDF 箋注小視窗」
     card.addEventListener('mouseleave', () => {
-      hideDeityHoverPopover();
+      if (window.innerWidth > 768) {
+        hideDeityHoverPopover();
+      }
     });
-    // 滑鼠點選鎖定
-    card.addEventListener('click', () => {
-      hideDeityHoverPopover();
-      window.soundEngine.playCardFlip();
+    // 點選神明 (手機觸控/電腦點擊)：鎖定神尊、更新下方橫條，並在當前卡片旁精準彈出神聖解說氣泡！
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.soundEngine?.playCardFlip();
       selectedDeity = { ...deity, culture_key: cultureId };
       document.querySelectorAll('.deity-select-card').forEach(c => c.classList.remove('selected'));
       card.classList.add('selected');
       updateSelectedDeityBanner(deity, cultureId);
+      showDeityHoverPopover(deity, cultureId, card);
     });
     // 雙擊直接開啟中央神祇法相確認光幕
     card.addEventListener('dblclick', () => {
@@ -679,15 +690,37 @@ function renderDeityCardsForCulture(cultureId) {
     deitiesGrid.appendChild(card);
   });
 
+  // 神明網格滑動時自動收起氣泡
+  if (!deitiesGrid._hasScrollListen) {
+    deitiesGrid._hasScrollListen = true;
+    deitiesGrid.addEventListener('scroll', () => {
+      hideDeityHoverPopover();
+    }, { passive: true });
+  }
+
   deitiesGrid.onmouseleave = () => {
-    hideDeityHoverPopover();
-    updateSelectedDeityBanner(selectedDeity, selectedCulture);
+    if (window.innerWidth > 768) {
+      hideDeityHoverPopover();
+      updateSelectedDeityBanner(selectedDeity, selectedCulture);
+    }
   };
 
   updateSelectedDeityBanner();
 }
 
-// 懸浮 PDF 箋注智慧定位與展示 (Hover Popover Annotation)
+// 全域點擊外部空白處自動隱藏解說氣泡
+if (!window._deityPopoverClickInit) {
+  window._deityPopoverClickInit = true;
+  document.addEventListener('click', (e) => {
+    const popover = document.getElementById('deityHoverPopover');
+    if (!popover || !popover.classList.contains('visible')) return;
+    if (!popover.contains(e.target) && !e.target.closest('.deity-select-card')) {
+      hideDeityHoverPopover();
+    }
+  });
+}
+
+// 懸浮 PDF 箋注智慧定位與展示 (Hover / Tap Popover Annotation)
 function showDeityHoverPopover(deity, cultureId, cardEl) {
   const popover = document.getElementById('deityHoverPopover');
   const arrow = document.getElementById('popoverArrow');
@@ -721,10 +754,10 @@ function showDeityHoverPopover(deity, cultureId, cardEl) {
     loreEl.textContent = `「${deity.zh}箋注：護佑您於【${dStr}】中破除迷障，吉慶自現。」`;
   }
 
-  // 智慧空間定位 (Smart Positioning: 居中、防出界、上下自動翻轉)
+  // 智慧空間定位 (Smart Positioning: 手機/電腦自適應防出界、上下自動翻轉)
   const rect = cardEl.getBoundingClientRect();
-  const popoverWidth = 290;
-  const popoverHeight = 165;
+  const popoverWidth = Math.min(300, window.innerWidth - 24);
+  const popoverHeight = 160;
 
   let left = rect.left + (rect.width / 2) - (popoverWidth / 2);
   left = Math.max(12, Math.min(window.innerWidth - popoverWidth - 12, left));
@@ -733,11 +766,17 @@ function showDeityHoverPopover(deity, cultureId, cardEl) {
   let top = rect.top - popoverHeight - 12;
   let isAbove = true;
 
-  if (top < 12) {
-    top = rect.bottom + 12;
+  if (top < 70) {
+    top = rect.bottom + 10;
     isAbove = false;
   }
 
+  // 防止超出視窗底端
+  if (top + popoverHeight > window.innerHeight - 80) {
+    top = Math.max(70, window.innerHeight - popoverHeight - 85);
+  }
+
+  popover.style.width = `${popoverWidth}px`;
   popover.style.left = `${left}px`;
   popover.style.top = `${top}px`;
 
@@ -756,16 +795,23 @@ function showDeityHoverPopover(deity, cultureId, cardEl) {
   popover.setAttribute('aria-hidden', 'false');
 }
 
-function hideDeityHoverPopover() {
+function hideDeityHoverPopover(e) {
+  if (e) {
+    try {
+      e.stopPropagation();
+      e.preventDefault();
+    } catch (err) {}
+  }
   const popover = document.getElementById('deityHoverPopover');
   if (popover) {
     popover.classList.remove('visible');
     popover.setAttribute('aria-hidden', 'true');
   }
 }
+window.hideDeityHoverPopover = hideDeityHoverPopover;
 
 // 捲動時自動隱藏浮窗，避免漂移
-window.addEventListener('scroll', hideDeityHoverPopover, { passive: true });
+window.addEventListener('scroll', () => hideDeityHoverPopover(), { passive: true });
 
 function updateSelectedDeityBanner(customDeity, customCultureKey) {
   const d = customDeity || selectedDeity;
@@ -2135,8 +2181,40 @@ function setupCulturalRitualArena() {
   if (presidingNameEl) presidingNameEl.textContent = deityName;
   if (presidingEnEl) presidingEnEl.textContent = (selectedDeity?.en || '').toUpperCase();
   if (cultureBadgeEl) {
-    const langObj = window.oracleData && window.oracleData.getLanguage(cultKey);
-    cultureBadgeEl.textContent = langObj ? langObj.name : (cultKey === 'chinese' ? '🏛️ 東方華夏' : cultKey.toUpperCase());
+    let cultDisplayName = '';
+    if (selectedDeity && selectedDeity.culture_name) {
+      cultDisplayName = selectedDeity.culture_name.split('(')[0].trim();
+    }
+    if (!cultDisplayName && window.oracleData) {
+      const langObj = window.oracleData.getLanguage(cultKey);
+      if (langObj) cultDisplayName = langObj.name_zh || langObj.name || '';
+    }
+    if (!cultDisplayName) {
+      const map = {
+        chinese: '東方華夏神道',
+        english: '凱爾特阿瓦隆',
+        japanese: '東瀛大和神道',
+        greek: '奧林帕斯神話',
+        norse_german: '北歐瓦爾哈拉',
+        german: '日耳曼北歐',
+        egyptian: '古埃及九柱神',
+        sanskrit: '印度吠陀真言',
+        arabic: '阿拉伯伊斯蘭',
+        persian: '波斯光明瑣羅亞斯德',
+        french: '法蘭西聖女聖光',
+        italian: '古羅馬萬神天門',
+        spanish: '西班牙聖靈光輝',
+        russian: '斯拉夫多神傳奇',
+        indigenous_taiwan: '台灣原住民祖靈',
+        mesoamerica: '中美洲阿茲特克',
+        inca_quechua: '印加太陽神帕查瑪瑪'
+      };
+      cultDisplayName = map[cultKey] || cultKey.toUpperCase();
+    }
+    if (!cultDisplayName.startsWith('🏛️') && !cultDisplayName.startsWith('⛩️')) {
+      cultDisplayName = `🏛️ ${cultDisplayName}`;
+    }
+    cultureBadgeEl.textContent = cultDisplayName;
   }
   if (presidingRoleEl) {
     presidingRoleEl.textContent = `司職：${selectedDeity?.role || '光明神聖 · 智慧啟蒙'}`;
@@ -2179,6 +2257,12 @@ function setupCulturalRitualArena() {
       if (!isRitualAnimating && triggerBtn) triggerBtn.click();
     };
   }
+}
+
+/* 輔助函式：神意印證按鈕雙行神聖膠囊結構 (方案 A：主副標分行，杜絕超長文字裁切) */
+function formatRitualAffirmationBtn(confirmBase, actionText) {
+  const cleanAction = String(actionText || '').replace(/^[（(]\s*/, '').replace(/\s*[）)]$/, '').trim();
+  return `<div class="ritual-btn-stack"><span class="ritual-btn-main">${confirmBase}</span><span class="ritual-btn-sub">❖ ${cleanAction} ❖</span></div>`;
 }
 
 /* --------------------------------------------------------------------------
@@ -2315,7 +2399,7 @@ async function handleDrawCandidatePoem() {
             const confirmBase = lore.btnConfirmBase || lore.btnConfirm;
             if (triggerBtn) {
               triggerBtn.disabled = false;
-              triggerBtn.innerHTML = `<span>${confirmBase} ${actionText}</span>`;
+              triggerBtn.innerHTML = formatRitualAffirmationBtn(confirmBase, actionText);
               triggerBtn.onclick = () => handleAffirmationToss();
             }
             isRitualAnimating = false;
@@ -2465,7 +2549,7 @@ function handleAffirmationToss() {
         }
         if (triggerBtn) {
           triggerBtn.disabled = false;
-          triggerBtn.innerHTML = `<span>${confirmBase} ${nextActionText}</span>`;
+          triggerBtn.innerHTML = formatRitualAffirmationBtn(confirmBase, nextActionText);
           triggerBtn.onclick = () => handleAffirmationToss();
         }
         isRitualAnimating = false;
@@ -2594,6 +2678,10 @@ function renderArtifactVesselReveal(poem) {
 
   if (vesselContainer) {
     vesselContainer.className = `artifact-vessel-container ${vesselClass}`;
+    vesselContainer.setAttribute('data-active-tab', 'shrine');
+  }
+  if (typeof window.switchSlice5Tab === 'function') {
+    window.switchSlice5Tab('shrine');
   }
 
   const deityName = selectedDeity ? selectedDeity.zh : '';
@@ -2846,6 +2934,9 @@ function renderArtifactVesselReveal(poem) {
   const indNoble = document.getElementById('indNoble');
 
   const imgPath = window.oracleData.getCardImagePath(poem.languageId, poem.id);
+  window.currentActiveResultPoem = poem;
+  window.currentActiveCardImgPath = imgPath;
+
   if (cardImg) {
     cardImg.src = imgPath;
     cardImg.alt = poem.title;
@@ -2860,7 +2951,8 @@ function renderArtifactVesselReveal(poem) {
 
     if (!cardBox._hasClick) {
       cardBox._hasClick = true;
-      cardBox.addEventListener('click', () => {
+      cardBox.addEventListener('click', (e) => {
+        // 在手機端如果點擊卡牌，支援彈窗查看大圖或翻轉
         window.soundEngine.playCardFlip();
         cardBox.classList.toggle('flipped');
       });
@@ -4213,9 +4305,104 @@ async function initSacredAiResonanceBox() {
   }
 }
 
+// 支援 Gemini 自備金鑰區智慧展開/收合
+window.toggleGeminiCollapse = function() {
+  const sec = document.getElementById('geminiByokSection');
+  if (sec) {
+    sec.classList.toggle('collapsed');
+    const btn = document.getElementById('geminiCollapseToggleBtn');
+    if (btn) {
+      btn.textContent = sec.classList.contains('collapsed') ? '⚙️ 展開設定' : '▲ 收合設定';
+    }
+  }
+};
+
+// 支援點擊卡牌彈出全螢幕大圖欣賞
+window.previewActiveOracleCard = function() {
+  if (window.currentActiveResultPoem && typeof openOracleModal === 'function') {
+    openOracleModal(window.currentActiveResultPoem, window.currentActiveResultPoem.languageId, window.currentActiveCardImgPath);
+  }
+};
+
+// 支援第五幕（聖器映照）：3D 卡牌神殿與傳世籤詩雙向 Segmented 切換 (專門優化行動端/窄螢幕一頁式呈現)
+window.currentSlice5Tab = 'shrine';
+
+window.switchSlice5Tab = function(tabName) {
+  if (tabName !== 'shrine' && tabName !== 'scroll') {
+    tabName = 'shrine';
+  }
+  window.currentSlice5Tab = tabName;
+
+  try {
+    if (window.soundEngine && typeof window.soundEngine.playCardFlip === 'function') {
+      window.soundEngine.playCardFlip();
+    }
+  } catch (e) {}
+
+  const container = document.getElementById('artifactVesselContainer');
+  const shrineBtn = document.getElementById('slice5TabShrineBtn');
+  const scrollBtn = document.getElementById('slice5TabScrollBtn');
+
+  if (container) {
+    container.setAttribute('data-active-tab', tabName);
+  }
+  if (shrineBtn) {
+    shrineBtn.classList.toggle('active', tabName === 'shrine');
+    shrineBtn.setAttribute('aria-selected', tabName === 'shrine' ? 'true' : 'false');
+  }
+  if (scrollBtn) {
+    scrollBtn.classList.toggle('active', tabName === 'scroll');
+    scrollBtn.setAttribute('aria-selected', tabName === 'scroll' ? 'true' : 'false');
+  }
+
+  // 確保切換至任一分頁時滾動容器重置到最頂，避免位移
+  if (tabName === 'scroll') {
+    const sheet = document.querySelector('.ancient-parchment-sheet');
+    if (sheet) sheet.scrollTop = 0;
+  }
+};
+
+// 支援第二幕（萬神殿堂）：17 文明殿堂與跨文明天命盲選雙向 Segmented 切換
+window.switchSlice2SubMode = function(mode) {
+  try {
+    window.soundEngine?.playChime();
+  } catch (e) {}
+
+  const btnCulture = document.getElementById('btnSlice2ModeCulture');
+  const btnRandom = document.getElementById('btnSlice2ModeRandom');
+  const cultureContainer = document.getElementById('slice2CultureContainer');
+  const randomContainer = document.getElementById('slice2RandomContainer');
+
+  if (mode === 'culture') {
+    if (btnCulture) btnCulture.classList.add('active');
+    if (btnRandom) btnRandom.classList.remove('active');
+    if (cultureContainer) {
+      cultureContainer.classList.remove('hidden');
+      cultureContainer.classList.add('active');
+    }
+    if (randomContainer) {
+      randomContainer.classList.add('hidden');
+      randomContainer.classList.remove('active');
+    }
+  } else {
+    if (btnRandom) btnRandom.classList.add('active');
+    if (btnCulture) btnCulture.classList.remove('active');
+    if (randomContainer) {
+      randomContainer.classList.remove('hidden');
+      randomContainer.classList.add('active');
+    }
+    if (cultureContainer) {
+      cultureContainer.classList.add('hidden');
+      cultureContainer.classList.remove('active');
+    }
+  }
+};
+
 // 保證 DOM 載入時立即執行
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initSacredAiResonanceBox);
 } else {
   initSacredAiResonanceBox();
 }
+
+
