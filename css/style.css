@@ -3084,7 +3084,8 @@ body {
   box-shadow: 
     0 16px 36px rgba(0, 0, 0, 0.95),
     0 0 24px rgba(245, 158, 11, 0.35);
-  pointer-events: auto;
+  pointer-events: none;
+  visibility: hidden;
   z-index: 99998;
   opacity: 0;
   transform: scale(0.92) translateY(6px);
@@ -3121,6 +3122,8 @@ body {
 
 .deity-hover-popover.visible {
   opacity: 1;
+  pointer-events: auto !important;
+  visibility: visible !important;
   transform: scale(1) translateY(0);
 }
 
@@ -7181,7 +7184,7 @@ html, body {
   html, body {
     min-height: 100%;
     min-height: 100dvh;
-    overflow-x: hidden;
+    overflow-x: clip;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -7195,12 +7198,15 @@ html, body {
     display: flex !important;
     flex-direction: column !important;
     box-sizing: border-box !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
-  /* 頂部導覽列：採用 Grid 雙層緊湊佈局 (高度約 58px，完全不佔大空間) */
+  /* 頂部導覽列：採用 Grid 雙層緊湊佈局，吸附頂端，便於隨時切換三大模式 */
   .top-nav {
     flex-shrink: 0 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
     display: grid !important;
     grid-template-columns: 1fr auto;
     grid-template-areas: 
@@ -7211,9 +7217,10 @@ html, body {
     padding: 6px 10px;
     margin-bottom: 8px;
     border-radius: 14px;
-    background: rgba(18, 14, 10, 0.92);
+    background: rgba(18, 14, 10, 0.95);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
   }
 
   .brand-logo {
@@ -7265,12 +7272,16 @@ html, body {
   }
 
   .nav-btn {
-    padding: 5px 2px;
-    font-size: clamp(11px, 3.2vw, 12.5px);
+    padding: 7px 4px;
+    min-height: 36px;
+    font-size: clamp(11.5px, 3.2vw, 13px);
     justify-content: center;
     gap: 4px;
     white-space: nowrap;
-    border-radius: 7px;
+    border-radius: 8px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
   }
 
   /* 進入問事步驟時 (Slice 1 ~ 6)，隱藏外部大標題，各幕已有專屬標籤；Slice 0 保留標題 */
@@ -7812,8 +7823,14 @@ html, body {
     max-width: min(300px, calc(100vw - 24px)) !important;
     padding: 10px 12px 10px 12px !important;
     border-radius: 12px !important;
-    pointer-events: auto !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
     z-index: 999999 !important;
+  }
+
+  .deity-hover-popover.visible {
+    pointer-events: auto !important;
+    visibility: visible !important;
   }
 
   .popover-header {
