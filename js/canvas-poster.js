@@ -221,29 +221,61 @@ class AmuletPosterGenerator {
       ctx.restore();
     }
 
-    // 6. 靈籤聖詩或神祇祈福語 (書法金句)
+    // 6. 靈籤聖詩或神祇祈福語 (書法金句，對稱排版避免孤字)
     ctx.save();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 40px "Noto Serif TC", serif';
-    const mainPoemText = poem ? (poem.original_poem_text || (poem.original_poem || []).join('，')) : (deity ? deity.symbols : '天道酬勤，心誠則靈。');
-    this.wrapText(mainPoemText, w / 2, currentY + 30, 860, 60, 'center');
-    currentY += 120;
+    ctx.font = '700 38px "Noto Serif TC", serif';
+    ctx.textAlign = 'center';
+
+    let poemLines = [];
+    if (Array.isArray(poem?.original_poem) && poem.original_poem.length >= 2) {
+      if (poem.original_poem.length === 4) {
+        poemLines = [
+          `${poem.original_poem[0]}，${poem.original_poem[1]}`,
+          `${poem.original_poem[2]}，${poem.original_poem[3]}`
+        ];
+      } else {
+        poemLines = poem.original_poem;
+      }
+    } else {
+      const raw = poem ? (poem.original_poem_text || '') : (deity ? deity.symbols : '天道酬勤，心誠則靈。');
+      const parts = raw.split(/[，,。]/).filter(Boolean);
+      if (parts.length === 4) {
+        poemLines = [`${parts[0]}，${parts[1]}`, `${parts[2]}，${parts[3]}`];
+      } else if (parts.length === 2) {
+        poemLines = [`${parts[0]}，${parts[1]}`];
+      } else {
+        poemLines = [raw];
+      }
+    }
+
+    const poemLineHeight = 58;
+    const poemStartY = currentY + 30;
+    poemLines.forEach((pLine, pIdx) => {
+      ctx.fillText(pLine, w / 2, poemStartY + pIdx * poemLineHeight);
+    });
+    currentY += 30 + poemLines.length * poemLineHeight + 25;
     ctx.restore();
 
-    // 7. 核心哲學 / 啟示短語 (金色底板，高度動態自適應)
+    // 7. 核心哲學 / 啟示短語 (金色底板，字距留白寬敞通透，告別擁擠)
     const affirmText = poem ? (poem.core_philosophy || poem.vernacular_explanation || '') : (deity ? `守護職掌：${deity.role}。今日心定，萬事吉祥。` : '');
     if (affirmText) {
       ctx.save();
       const panelX = 90;
       const panelW = w - 180;
-      const innerW = panelW - 60;
-      const textLineHeight = 44;
+      const innerW = panelW - 100; // 左右各 50px 充裕內邊距
+      const textLineHeight = 50;   // 寬裕舒適行距 (字體 26px 配 50px 行距)
 
-      ctx.font = '500 28px "Noto Sans TC", sans-serif';
+      ctx.font = '500 26px "Noto Sans TC", sans-serif';
       const lines = this.getWrappedLines(affirmText, innerW);
       const textBlockHeight = lines.length * textLineHeight;
-      const panelH = Math.max(200, 75 + textBlockHeight + 25);
+      const badgeH = 44;
+      const panelTopPadding = 26;
+      const spaceBetweenBadgeAndText = 36;
+      const panelBottomPadding = 30;
+      const panelH = panelTopPadding + badgeH + spaceBetweenBadgeAndText + textBlockHeight + panelBottomPadding;
 
+      // 底板陰影與背景
       ctx.fillStyle = 'rgba(217, 119, 6, 0.12)';
       this.drawRoundRect(panelX, currentY, panelW, panelH, 16);
       ctx.fill();
@@ -251,31 +283,45 @@ class AmuletPosterGenerator {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // 標題 (固定在頂部)
-      ctx.fillStyle = '#fde68a';
-      ctx.font = '700 28px "Noto Sans TC", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('❖ 神 諭 啟 示 ❖', w / 2, currentY + 45);
+      // 標題膠囊徽章 (精緻古典膠囊)
+      const badgeW = 240;
+      const badgeX = (w - badgeW) / 2;
+      const badgeY = currentY + panelTopPadding;
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+      this.drawRoundRect(badgeX, badgeY, badgeW, badgeH, 22);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
 
-      // 解釋內文 (從標題下方開始向下排列，絕不遮擋重疊)
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '700 23px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('❖ 神 諭 啟 示 ❖', w / 2, badgeY + 30);
+
+      // 解釋內文 (從徽章下方充裕距離展開，行距舒適通透，絕對不重疊)
       ctx.fillStyle = '#f3f4f6';
-      ctx.font = '500 28px "Noto Sans TC", sans-serif';
-      this.wrapText(affirmText, w / 2, currentY + 95, innerW, textLineHeight, 'center', true);
+      ctx.font = '500 26px "Noto Sans TC", sans-serif';
+      const textStartY = badgeY + badgeH + spaceBetweenBadgeAndText;
+      this.wrapText(affirmText, w / 2, textStartY, innerW, textLineHeight, 'center', true);
 
       currentY += panelH + 35;
       ctx.restore();
     }
 
-    // 8. 幸運指標 (時令 / 方位 / 幸運色 / 貴人)
+    // 8. 幸運指標 (時令 / 方位 / 幸運色 / 貴人，簡潔大方不擁擠)
     if (poem && poem.fortune_indicators) {
       const fi = poem.fortune_indicators;
       ctx.save();
       ctx.fillStyle = '#e5e7eb';
       ctx.font = '600 22px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
-      const indicatorText = `幸運方位：${fi.lucky_direction || '南方'}   |   幸運色：${fi.lucky_colors || '赤紅金橙'}   |   綜合吉數：${fi.overall_score || 92}分`;
-      ctx.fillText(indicatorText, w / 2, currentY);
-      currentY += 40;
+
+      const cleanDir = (fi.lucky_direction || '南方').replace(/（.*?）/g, '');
+      const cleanCol = (fi.lucky_colors || '赤紅金橙').replace(/（.*?）/g, '');
+      const indicatorText = `【方位】${cleanDir}    ·    【幸運色】${cleanCol}    ·    【吉數】${fi.overall_score || 92}分`;
+      ctx.fillText(indicatorText, w / 2, currentY + 5);
+      currentY += 45;
       ctx.restore();
     }
 

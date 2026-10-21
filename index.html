@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=54.0">
+  <link rel="stylesheet" href="css/style.css?v=58.0">
 </head>
 <body>
 
@@ -953,20 +953,22 @@
         <div class="flow-step-card">
           <div class="step-badge">IG 限動 / 手機桌布規格</div>
           <h3 class="step-heading serif">神聖金箔御守生成器</h3>
-          <p style="color: #9ca3af; font-size: 14px; margin-bottom: 24px; line-height: 1.7;">
+          <p class="step-desc" style="color: #9ca3af; font-size: 14px; margin-bottom: 24px; line-height: 1.7;">
             本御守由純前端 HTML5 Canvas 即時動態渲染，完美融入您的今日神祇、吉凶印記、開運方位與古典詩文，適合設為鎖定螢幕桌布或分享至社群平台。
           </p>
 
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="daily-action-buttons">
             <button id="downloadAmuletBtn" class="btn-sacred">
-              <span>📥 一鍵下載高解析御守圖 (PNG)</span>
+              <span class="desktop-text">📥 一鍵下載高解析御守圖 (PNG)</span>
+              <span class="mobile-text">📥 下載超清桌布</span>
             </button>
             <button id="drawDailyAmuletBtn" class="btn-secondary">
-              🎲 重抽今日專屬守護神靈卡
+              <span class="desktop-text">🎲 重抽今日專屬守護神靈卡</span>
+              <span class="mobile-text">🎲 重抽神靈卡</span>
             </button>
           </div>
 
-          <div style="margin-top: 28px; padding-top: 20px; border-top: 1px dashed rgba(245, 158, 11, 0.2); font-size: 12px; color: #9ca3af;">
+          <div class="daily-action-tip">
             💡 小技巧：長按圖片即可直接儲存至手機相簿，分享至 Instagram Story 或 Threads 祈願好運。
           </div>
         </div>
@@ -1089,8 +1091,8 @@
   <!-- 載入模組化腳本 -->
   <script src="js/sound.js?v=22.0"></script>
   <script src="js/data.js?v=33.0"></script>
-  <script src="js/canvas-poster.js?v=22.0"></script>
-  <script src="js/app.js?v=37.0"></script>
+  <script src="js/canvas-poster.js?v=55.0"></script>
+  <script src="js/app.js?v=55.0"></script>
 
 </body>
 </html>

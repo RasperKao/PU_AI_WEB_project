@@ -2120,6 +2120,28 @@ body {
   display: block;
 }
 
+.daily-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.daily-action-tip {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(245, 158, 11, 0.2);
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.desktop-text {
+  display: inline;
+}
+
+.mobile-text {
+  display: none;
+}
+
 /* Mode 4: Codex / Mythology Encyclopedia (萬神圖鑑) */
 .codex-filter-bar {
   display: flex;
@@ -9254,28 +9276,154 @@ html, body {
   }
 
   /* =========================================================
-     今日御守手機端優化 (Daily Amulet Mobile)
+     今日御守手機端一頁式顯示 (Daily Amulet Mobile Single-Screen)
+     完全免滾動、一頁式沉浸體驗：頂部標題 -> 超清御守 -> 下載與重抽動作列
      ========================================================= */
-  .daily-layout {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
+  #mode-daily {
+    box-sizing: border-box !important;
   }
 
-  .amulet-preview-frame {
+  #mode-daily.active {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+    max-height: calc(100dvh - 88px) !important;
+    padding: 4px 10px 6px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  #mode-daily .section-header {
+    margin-bottom: 4px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  #mode-daily .section-tag {
+    display: none !important;
+  }
+
+  #mode-daily .section-title {
+    font-size: 15px !important;
+    margin-bottom: 2px !important;
+    line-height: 1.3 !important;
+  }
+
+  #mode-daily .section-desc {
+    display: none !important;
+  }
+
+  #mode-daily .daily-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
     width: 100% !important;
-    max-width: 320px !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+
+  #mode-daily .amulet-preview-frame {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: calc(100dvh - 215px) !important;
     aspect-ratio: 9/16 !important;
-    max-height: min(540px, 66vh) !important;
-    margin: 0 auto !important;
-    border-radius: 20px !important;
+    width: auto !important;
+    max-width: 82vw !important;
+    margin: 0 auto 4px !important;
+    border-radius: 16px !important;
+    border: 2px solid var(--gold-400) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9), 0 0 16px rgba(245, 158, 11, 0.25) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
   }
 
-  .amulet-preview-frame canvas {
-    width: 100% !important;
+  #mode-daily .amulet-preview-frame canvas {
     height: 100% !important;
+    width: auto !important;
+    max-width: 100% !important;
+    aspect-ratio: 9/16 !important;
+    object-fit: contain !important;
     display: block !important;
+    border-radius: 14px !important;
     image-rendering: -webkit-optimize-contrast !important;
     image-rendering: auto !important;
+  }
+
+  #mode-daily .flow-step-card {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  #mode-daily .flow-step-card .step-badge,
+  #mode-daily .flow-step-card .step-heading,
+  #mode-daily .flow-step-card .step-desc,
+  #mode-daily .flow-step-card > p {
+    display: none !important;
+  }
+
+  #mode-daily .desktop-text {
+    display: none !important;
+  }
+
+  #mode-daily .mobile-text {
+    display: inline !important;
+  }
+
+  #mode-daily .daily-action-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  #mode-daily #downloadAmuletBtn {
+    flex: 1.4 !important;
+    padding: 9px 6px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  #mode-daily #drawDailyAmuletBtn {
+    flex: 1 !important;
+    padding: 9px 4px !important;
+    font-size: 12px !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  #mode-daily .daily-action-tip {
+    margin-top: 3px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+    text-align: center !important;
+    font-size: 10.5px !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    line-height: 1.15 !important;
   }
 }
 

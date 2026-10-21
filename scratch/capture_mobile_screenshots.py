@@ -33,12 +33,15 @@ async def capture():
                         return resp
 
             await call('Page.enable')
+            await call('Network.enable')
+            await call('Network.setCacheDisabled', {'cacheDisabled': True})
             await call('Runtime.enable')
+            await call('Page.reload', {'ignoreCache': True})
+            await asyncio.sleep(2)
             await call('Emulation.setDeviceMetricsOverride', {
                 'width': 393, 'height': 852, 'deviceScaleFactor': 2, 'mobile': True
             })
-
-            await asyncio.sleep(2)
+            await asyncio.sleep(1)
 
             # 1. Switch to Daily Amulet and take screenshot
             await call('Runtime.evaluate', {'expression': 'document.querySelector(\'.nav-btn[data-tab="mode-daily"]\').click()'})
