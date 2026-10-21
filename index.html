@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=58.0">
+  <link rel="stylesheet" href="css/style.css?v=59.0">
 </head>
 <body>
 
@@ -949,17 +949,44 @@
           <!-- HTML5 Canvas will be mounted here -->
         </div>
 
-        <!-- 右側：說明與下載操作 -->
-        <div class="flow-step-card">
-          <div class="step-badge">IG 限動 / 手機桌布規格</div>
-          <h3 class="step-heading serif">神聖金箔御守生成器</h3>
-          <p class="step-desc" style="color: #9ca3af; font-size: 14px; margin-bottom: 24px; line-height: 1.7;">
-            本御守由純前端 HTML5 Canvas 即時動態渲染，完美融入您的今日神祇、吉凶印記、開運方位與古典詩文，適合設為鎖定螢幕桌布或分享至社群平台。
-          </p>
+        <!-- 右側：說明與下載操作 (桌面端黃金比例控制面板) -->
+        <div class="flow-step-card daily-control-panel">
+          <div class="daily-panel-header">
+            <div class="step-badge">✦ 1080 × 1920 超高解析度桌布規格 ✦</div>
+            <h3 class="step-heading serif">神聖金箔御守生成器</h3>
+            <p class="step-desc" style="color: #9ca3af; font-size: 14px; margin-bottom: 20px; line-height: 1.7;">
+              本御守由純前端 HTML5 Canvas 即時動態渲染，完美融入您的今日神祇、吉凶印記、開運方位與古典詩文，適合設為鎖定螢幕桌布或分享至社群平台祈願納福。
+            </p>
+          </div>
+
+          <!-- 桌面端專屬：三項工藝與規格說明小卡 -->
+          <div class="daily-features-grid">
+            <div class="daily-feature-item">
+              <div class="feature-icon">📱</div>
+              <div class="feature-info">
+                <div class="feature-title">全螢幕滿版規格 (9:16)</div>
+                <div class="feature-desc">1080 × 1920 超高清晰度，完美適配 iOS 與 Android 鎖定螢幕。</div>
+              </div>
+            </div>
+            <div class="daily-feature-item">
+              <div class="feature-icon">✨</div>
+              <div class="feature-info">
+                <div class="feature-title">金箔書法與朱砂官印</div>
+                <div class="feature-desc">四角神聖金鉚釘、古典傳世詩文書法與萬神殿堂朱砂官印加持。</div>
+              </div>
+            </div>
+            <div class="daily-feature-item">
+              <div class="feature-icon">🧭</div>
+              <div class="feature-info">
+                <div class="feature-title">每日晨曦專屬開運指引</div>
+                <div class="feature-desc">每日晨曦首抽，精準推算開運方位、五行幸運色與宇宙綜合吉運指數。</div>
+              </div>
+            </div>
+          </div>
 
           <div class="daily-action-buttons">
             <button id="downloadAmuletBtn" class="btn-sacred">
-              <span class="desktop-text">📥 一鍵下載高解析御守圖 (PNG)</span>
+              <span class="desktop-text">📥 一鍵下載高解析御守桌布 (PNG)</span>
               <span class="mobile-text">📥 下載超清桌布</span>
             </button>
             <button id="drawDailyAmuletBtn" class="btn-secondary">
@@ -969,7 +996,7 @@
           </div>
 
           <div class="daily-action-tip">
-            💡 小技巧：長按圖片即可直接儲存至手機相簿，分享至 Instagram Story 或 Threads 祈願好運。
+            💡 小技巧：點擊下載即可儲存無損超清 PNG 圖檔；長按御守亦可直接存入裝置相簿。
           </div>
         </div>
       </div>
