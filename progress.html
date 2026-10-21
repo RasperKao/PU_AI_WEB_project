@@ -201,7 +201,7 @@
     <div class="hero-stat">
       <div class="progress-header">
         <div>
-          <div class="stat-text">總計已完成：<strong id="statCompleted">0</strong> / <span id="statTotal">409</span> 尊</div>
+          <div class="stat-text">總計已完成：<strong id="statCompleted">0</strong> / <span id="statTotal">408</span> 尊</div>
           <div class="stat-text" style="font-size: 13px; margin-top: 4px;">預計剩餘時間：<strong id="statEta">計算中...</strong></div>
         </div>
         <div class="big-percent" id="statPercent">0%</div>
@@ -242,50 +242,69 @@
       africa: '🦁 泛非約魯巴神祇'
     };
 
-    async function loadProgress() {
-      try {
-        const res = await fetch('progress.json?t=' + Date.now());
-        if (!res.ok) return;
-        const data = await res.json();
+    function renderData(data) {
+      if (!data) return;
+      document.getElementById('statCompleted').textContent = data.completed || 0;
+      document.getElementById('statTotal').textContent = data.total || 408;
+      document.getElementById('statPercent').textContent = (data.percent || 0) + '%';
+      document.getElementById('mainBar').style.width = (data.percent || 0) + '%';
 
-        document.getElementById('statCompleted').textContent = data.completed;
-        document.getElementById('statTotal').textContent = data.total;
-        document.getElementById('statPercent').textContent = data.percent + '%';
-        document.getElementById('mainBar').style.width = data.percent + '%';
-
-        // 估算剩餘時間 (每尊約 16.5 秒)
-        const remain = data.total - data.completed;
-        const remainMin = Math.round((remain * 16.5) / 60);
+      if (data.eta_min) {
+        document.getElementById('statEta').textContent = `約 ${data.eta_min} 分鐘`;
+      } else {
+        const remain = (data.total || 408) - (data.completed || 0);
+        const remainMin = Math.round((remain * 8) / 60);
         document.getElementById('statEta').textContent = `約 ${remainMin} 分鐘`;
+      }
 
-        const grid = document.getElementById('cultGrid');
-        grid.innerHTML = '';
+      const grid = document.getElementById('cultGrid');
+      grid.innerHTML = '';
 
-        for (const [cultKey, st] of Object.entries(data.breakdown || {})) {
-          const zh = CULT_ZH[cultKey] || cultKey;
-          const isDone = st.done >= st.total && st.total > 0;
-          const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+      for (const [cultKey, st] of Object.entries(data.breakdown || {})) {
+        const zh = CULT_ZH[cultKey] || cultKey;
+        const isDone = st.done >= st.total && st.total > 0;
+        const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
 
-          const card = document.createElement('div');
-          card.className = 'cult-card' + (isDone ? ' completed' : '');
-          card.innerHTML = `
-            <div class="cult-title">
-              <span>${zh}</span>
-              <span class="cult-count">${st.done} / ${st.total}</span>
-            </div>
-            <div class="cult-progress">
-              <div class="cult-bar" style="width: ${pct}%;"></div>
-            </div>
-          `;
-          grid.appendChild(card);
-        }
-      } catch (e) {
-        console.error("載入進度失敗:", e);
+        const card = document.createElement('div');
+        card.className = 'cult-card' + (isDone ? ' completed' : '');
+        card.innerHTML = `
+          <div class="cult-title">
+            <span>${zh}</span>
+            <span class="cult-count">${st.done} / ${st.total}</span>
+          </div>
+          <div class="cult-progress">
+            <div class="cult-bar" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        grid.appendChild(card);
       }
     }
 
+    function loadProgress() {
+      // 支援 file:// 本機協定（透過動態載入 script 避免瀏覽器 CORS 阻擋）
+      const oldScript = document.getElementById('progressDataScript');
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement('script');
+      script.id = 'progressDataScript';
+      script.src = 'progress_data.js?t=' + Date.now();
+      script.onload = () => {
+        if (window.__PROGRESS_DATA__) {
+          renderData(window.__PROGRESS_DATA__);
+        }
+      };
+      script.onerror = () => {
+        // HTTP Server 環境 fallback
+        fetch('progress.json?t=' + Date.now())
+          .then(res => res.json())
+          .then(data => renderData(data))
+          .catch(() => {});
+      };
+      document.head.appendChild(script);
+    }
+
     loadProgress();
-    setInterval(loadProgress, 4000);
+    setInterval(loadProgress, 3000);
   </script>
 </body>
 </html>
