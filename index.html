@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=59.0">
+  <link rel="stylesheet" href="css/style.css?v=60.0">
 </head>
 <body>
 
@@ -949,48 +949,65 @@
           <!-- HTML5 Canvas will be mounted here -->
         </div>
 
-        <!-- 右側：說明與下載操作 (桌面端黃金比例控制面板) -->
+        <!-- 右側：今日靈籤即時深度解籤與開運神壇 -->
         <div class="flow-step-card daily-control-panel">
-          <div class="daily-panel-header">
-            <div class="step-badge">✦ 1080 × 1920 超高解析度桌布規格 ✦</div>
-            <h3 class="step-heading serif">神聖金箔御守生成器</h3>
-            <p class="step-desc" style="color: #9ca3af; font-size: 14px; margin-bottom: 20px; line-height: 1.7;">
-              本御守由純前端 HTML5 Canvas 即時動態渲染，完美融入您的今日神祇、吉凶印記、開運方位與古典詩文，適合設為鎖定螢幕桌布或分享至社群平台祈願納福。
+          <!-- 頂部神明稱號與文明徽章 -->
+          <div class="daily-oracle-header">
+            <div class="daily-oracle-top-row">
+              <span class="step-badge" id="dailyCultureBadge">✦ 東方華夏 · 今日神明靈籤 ✦</span>
+              <span class="daily-rank-pill" id="dailyRankBadge">上上 (大吉)</span>
+            </div>
+            <h3 class="daily-deity-title serif" id="dailyDeityTitle">奧貢開荒開拓土神 · OGUN</h3>
+            <div class="daily-deity-role" id="dailyDeityRole">【開拓、勞動與鋼鐵之神】</div>
+          </div>
+
+          <!-- 核心書法籤詩 (大字清晰呈現) -->
+          <div class="daily-poem-card">
+            <div class="poem-card-label">❖ 傳 世 籤 詩 ❖</div>
+            <div class="daily-poem-lines serif" id="dailyPoemBox">
+              <div class="poem-line">有魚臨旱池，跳躍入波濤</div>
+              <div class="poem-line">箱中須有寶，先且慮勞勞</div>
+            </div>
+          </div>
+
+          <!-- 白話深度解籤與神諭啟示 (大字高對比易讀) -->
+          <div class="daily-insight-card">
+            <div class="insight-card-header">
+              <span class="insight-icon">📜</span>
+              <span class="insight-title">神諭白話啟示</span>
+            </div>
+            <p class="daily-insight-desc" id="dailyInsightText">
+              此籤象徵轉機即將來臨，前期的辛勞與波折即將化為前進的動力。宜守心定念，積極把握眼前的機遇。
             </p>
           </div>
 
-          <!-- 桌面端專屬：三項工藝與規格說明小卡 -->
-          <div class="daily-features-grid">
-            <div class="daily-feature-item">
-              <div class="feature-icon">📱</div>
-              <div class="feature-info">
-                <div class="feature-title">全螢幕滿版規格 (9:16)</div>
-                <div class="feature-desc">1080 × 1920 超高清晰度，完美適配 iOS 與 Android 鎖定螢幕。</div>
-              </div>
+          <!-- 開運四象指標 (方位、幸運色、吉數) -->
+          <div class="daily-indicators-grid">
+            <div class="daily-ind-pill">
+              <span class="ind-icon">🧭</span>
+              <span class="ind-label">開運方位</span>
+              <span class="ind-val" id="dailyDirVal">北方</span>
             </div>
-            <div class="daily-feature-item">
-              <div class="feature-icon">✨</div>
-              <div class="feature-info">
-                <div class="feature-title">金箔書法與朱砂官印</div>
-                <div class="feature-desc">四角神聖金鉚釘、古典傳世詩文書法與萬神殿堂朱砂官印加持。</div>
-              </div>
+            <div class="daily-ind-pill">
+              <span class="ind-icon">🎨</span>
+              <span class="ind-label">五行幸運色</span>
+              <span class="ind-val" id="dailyColorVal">玄紅、赤霹靂</span>
             </div>
-            <div class="daily-feature-item">
-              <div class="feature-icon">🧭</div>
-              <div class="feature-info">
-                <div class="feature-title">每日晨曦專屬開運指引</div>
-                <div class="feature-desc">每日晨曦首抽，精準推算開運方位、五行幸運色與宇宙綜合吉運指數。</div>
-              </div>
+            <div class="daily-ind-pill">
+              <span class="ind-icon">🔢</span>
+              <span class="ind-label">宇宙吉數</span>
+              <span class="ind-val" id="dailyScoreVal">79 分</span>
             </div>
           </div>
 
+          <!-- 操作按鈕群組 -->
           <div class="daily-action-buttons">
             <button id="downloadAmuletBtn" class="btn-sacred">
-              <span class="desktop-text">📥 一鍵下載高解析御守桌布 (PNG)</span>
+              <span class="desktop-text">📥 一鍵下載 1080×1920 超清御守桌布</span>
               <span class="mobile-text">📥 下載超清桌布</span>
             </button>
             <button id="drawDailyAmuletBtn" class="btn-secondary">
-              <span class="desktop-text">🎲 重抽今日專屬守護神靈卡</span>
+              <span class="desktop-text">🎲 重抽今日守護神靈與籤詩</span>
               <span class="mobile-text">🎲 重抽神靈卡</span>
             </button>
           </div>
@@ -1118,8 +1135,8 @@
   <!-- 載入模組化腳本 -->
   <script src="js/sound.js?v=22.0"></script>
   <script src="js/data.js?v=33.0"></script>
-  <script src="js/canvas-poster.js?v=55.0"></script>
-  <script src="js/app.js?v=55.0"></script>
+  <script src="js/canvas-poster.js?v=60.0"></script>
+  <script src="js/app.js?v=60.0"></script>
 
 </body>
 </html>

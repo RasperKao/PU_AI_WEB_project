@@ -221,10 +221,10 @@ class AmuletPosterGenerator {
       ctx.restore();
     }
 
-    // 6. 靈籤聖詩或神祇祈福語 (書法金句，對稱排版避免孤字)
+    // 6. 靈籤聖詩或神祇祈福語 (書法金句，大幅加粗放大，對稱排版)
     ctx.save();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 38px "Noto Serif TC", serif';
+    ctx.font = '700 46px "Noto Serif TC", serif';
     ctx.textAlign = 'center';
 
     let poemLines = [];
@@ -249,7 +249,7 @@ class AmuletPosterGenerator {
       }
     }
 
-    const poemLineHeight = 58;
+    const poemLineHeight = 66;
     const poemStartY = currentY + 30;
     poemLines.forEach((pLine, pIdx) => {
       ctx.fillText(pLine, w / 2, poemStartY + pIdx * poemLineHeight);
@@ -257,19 +257,30 @@ class AmuletPosterGenerator {
     currentY += 30 + poemLines.length * poemLineHeight + 25;
     ctx.restore();
 
-    // 7. 核心哲學 / 啟示短語 (金色底板，字距留白寬敞通透，告別擁擠)
-    const affirmText = poem ? (poem.core_philosophy || poem.vernacular_explanation || '') : (deity ? `守護職掌：${deity.role}。今日心定，萬事吉祥。` : '');
+    // 7. 核心哲學 / 鎖定桌布警醒箴言 (精粹大字，不再塞入密密麻麻長篇)
+    let affirmText = poem?.core_philosophy;
+    if (!affirmText && poem?.vernacular_explanation) {
+      const sents = poem.vernacular_explanation.split(/[。！？]/).filter(Boolean);
+      affirmText = sents.slice(0, 2).join('。') + '。';
+      if (affirmText.length > 70) {
+        affirmText = sents[0] + '。';
+      }
+    }
+    if (!affirmText) {
+      affirmText = deity ? `守護職掌：${deity.role}。今日心定，萬事吉祥。` : '天道酬勤，心誠則靈。';
+    }
+
     if (affirmText) {
       ctx.save();
       const panelX = 90;
       const panelW = w - 180;
       const innerW = panelW - 100; // 左右各 50px 充裕內邊距
-      const textLineHeight = 50;   // 寬裕舒適行距 (字體 26px 配 50px 行距)
+      const textLineHeight = 56;   // 放大行距，提升至 56px
 
-      ctx.font = '500 26px "Noto Sans TC", sans-serif';
+      ctx.font = '600 32px "Noto Sans TC", sans-serif'; // 字體由 26px 大幅升級至 32px
       const lines = this.getWrappedLines(affirmText, innerW);
       const textBlockHeight = lines.length * textLineHeight;
-      const badgeH = 44;
+      const badgeH = 46;
       const panelTopPadding = 26;
       const spaceBetweenBadgeAndText = 36;
       const panelBottomPadding = 30;
@@ -295,13 +306,13 @@ class AmuletPosterGenerator {
       ctx.stroke();
 
       ctx.fillStyle = '#fde68a';
-      ctx.font = '700 23px "Noto Sans TC", sans-serif';
+      ctx.font = '700 24px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('❖ 神 諭 啟 示 ❖', w / 2, badgeY + 30);
+      ctx.fillText('❖ 神 諭 啟 示 ❖', w / 2, badgeY + 31);
 
-      // 解釋內文 (從徽章下方充裕距離展開，行距舒適通透，絕對不重疊)
+      // 解釋內文 (大字 32px 醒目易讀，清晰無比)
       ctx.fillStyle = '#f3f4f6';
-      ctx.font = '500 26px "Noto Sans TC", sans-serif';
+      ctx.font = '600 32px "Noto Sans TC", sans-serif';
       const textStartY = badgeY + badgeH + spaceBetweenBadgeAndText;
       this.wrapText(affirmText, w / 2, textStartY, innerW, textLineHeight, 'center', true);
 

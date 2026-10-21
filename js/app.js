@@ -3589,6 +3589,9 @@ async function renderAmuletFromRecord(record) {
   activeAmuletCanvas = canvas;
   container.innerHTML = '';
   container.appendChild(canvas);
+
+  // 同步即時更新右側「今日籤詩深度解讀與開運神壇」大字面板
+  updateDailyInterpretationPanel(record);
 }
 
 // 從自訂抽到的籤詩產生御守
@@ -3605,6 +3608,95 @@ async function renderCustomAmulet(poem) {
   activeAmuletCanvas = canvas;
   container.innerHTML = '';
   container.appendChild(canvas);
+
+  // 同步更新右側解讀面板
+  updateDailyInterpretationPanel({ poem, dateStr: new Date().toLocaleDateString('zh-TW') });
+}
+
+// 同步更新右側神壇大字解籤面板
+function updateDailyInterpretationPanel(record) {
+  if (!record) return;
+  const deity = record.deity;
+  const poem = record.poem;
+
+  // 1. 文明與吉凶標籤
+  const cultureBadge = document.getElementById('dailyCultureBadge');
+  const rankBadge = document.getElementById('dailyRankBadge');
+  if (cultureBadge) {
+    const cultKey = poem?.languageId || deity?.culture_key || 'chinese';
+    const langMeta = window.oracleData.getLanguage(cultKey);
+    const icon = langMeta ? langMeta.icon : '🏛️';
+    const name = langMeta ? langMeta.name_zh : '東方華夏';
+    cultureBadge.innerText = `✦ ${icon} ${name} · 今日靈籤指引 ✦`;
+  }
+  if (rankBadge) {
+    rankBadge.innerText = poem?.fortune_rank || '上上 (大吉)';
+  }
+
+  // 2. 神明名稱與稱號
+  const deityTitle = document.getElementById('dailyDeityTitle');
+  const deityRole = document.getElementById('dailyDeityRole');
+  if (deityTitle) {
+    if (deity) {
+      deityTitle.innerText = `${deity.zh} · ${deity.en}`;
+    } else if (poem) {
+      deityTitle.innerText = `${poem.title || '神諭籤詩'} · ${poem.work_title || ''}`;
+    }
+  }
+  if (deityRole) {
+    if (deity) {
+      deityRole.innerText = `【${deity.role}】`;
+    } else if (poem) {
+      deityRole.innerText = `【${poem.title || '萬神神諭殿堂'}】`;
+    }
+  }
+
+  // 3. 核心書法籤詩
+  const poemBox = document.getElementById('dailyPoemBox');
+  if (poemBox) {
+    let pLines = [];
+    if (Array.isArray(poem?.original_poem) && poem.original_poem.length >= 2) {
+      if (poem.original_poem.length === 4) {
+        pLines = [
+          `${poem.original_poem[0]}，${poem.original_poem[1]}`,
+          `${poem.original_poem[2]}，${poem.original_poem[3]}`
+        ];
+      } else {
+        pLines = poem.original_poem;
+      }
+    } else {
+      const raw = poem ? (poem.original_poem_text || '') : (deity ? deity.symbols : '天道酬勤，心誠則靈。');
+      const parts = raw.split(/[，,。]/).filter(Boolean);
+      if (parts.length === 4) {
+        pLines = [`${parts[0]}，${parts[1]}`, `${parts[2]}，${parts[3]}`];
+      } else if (parts.length === 2) {
+        pLines = [`${parts[0]}，${parts[1]}`];
+      } else {
+        pLines = [raw];
+      }
+    }
+    poemBox.innerHTML = pLines.map(l => `<div class="poem-line">${l}</div>`).join('');
+  }
+
+  // 4. 白話神諭啟示
+  const insightText = document.getElementById('dailyInsightText');
+  if (insightText) {
+    insightText.innerText = poem?.vernacular_explanation || poem?.core_philosophy || (deity ? deity.lore || `守護職掌：${deity.role}。今日心定，萬事吉祥。` : '今日心定，萬事皆吉祥如意。');
+  }
+
+  // 5. 開運指標
+  const dirVal = document.getElementById('dailyDirVal');
+  const colVal = document.getElementById('dailyColorVal');
+  const scoreVal = document.getElementById('dailyScoreVal');
+  if (dirVal) {
+    dirVal.innerText = (poem?.fortune_indicators?.lucky_direction || '南方').replace(/（.*?）/g, '');
+  }
+  if (colVal) {
+    colVal.innerText = (poem?.fortune_indicators?.lucky_colors || '赤紅金橙').replace(/（.*?）/g, '');
+  }
+  if (scoreVal) {
+    scoreVal.innerText = (poem?.fortune_indicators?.overall_score || 92) + ' 分';
+  }
 }
 
 /* ==========================================================================

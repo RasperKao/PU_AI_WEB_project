@@ -2133,16 +2133,29 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 34px 30px !important;
-  background: linear-gradient(145deg, rgba(28, 22, 16, 0.88) 0%, rgba(14, 11, 8, 0.94) 100%) !important;
+  padding: 30px 28px !important;
+  background: linear-gradient(145deg, rgba(28, 22, 16, 0.92) 0%, rgba(14, 11, 8, 0.96) 100%) !important;
   border: 1px solid rgba(245, 158, 11, 0.35) !important;
   border-radius: 24px !important;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(254, 240, 138, 0.2) !important;
   box-sizing: border-box;
+  gap: 16px;
 }
 
-.daily-panel-header .step-badge {
-  display: inline-block;
+/* 頂部神明資訊 */
+.daily-oracle-header {
+  border-bottom: 1px dashed rgba(245, 158, 11, 0.25);
+  padding-bottom: 12px;
+}
+
+.daily-oracle-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.daily-oracle-top-row .step-badge {
   background: rgba(245, 158, 11, 0.15);
   color: var(--gold-300);
   border: 1px solid rgba(245, 158, 11, 0.4);
@@ -2150,64 +2163,131 @@ body {
   border-radius: 20px;
   font-size: 11.5px;
   font-weight: 700;
-  margin-bottom: 12px;
   letter-spacing: 0.5px;
 }
 
-.daily-panel-header .step-heading {
-  font-size: 24px;
+.daily-rank-pill {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
   color: #fff;
-  margin-bottom: 10px;
+  border: 1px solid #fcd34d;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.4);
 }
 
-.daily-panel-header .step-desc {
-  color: #9ca3af;
+.daily-deity-title {
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.daily-deity-role {
+  font-size: 13px;
+  color: var(--gold-300);
+  font-weight: 500;
+}
+
+/* 核心書法籤詩大卡片 (大字清晰氣派) */
+.daily-poem-card {
+  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.12) 0%, rgba(20, 16, 12, 0.6) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.08);
+}
+
+.poem-card-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold-400);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.daily-poem-lines {
+  font-size: 22px;
+  line-height: 1.6;
+  color: #fef08a;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+}
+
+.daily-poem-lines .poem-line {
+  margin: 3px 0;
+}
+
+/* 白話解讀啟示卡片 (15.5px 清晰舒適易讀大字) */
+.daily-insight-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+
+.insight-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.insight-card-header .insight-icon {
+  font-size: 16px;
+}
+
+.insight-card-header .insight-title {
   font-size: 13.5px;
-  line-height: 1.7;
+  font-weight: 700;
+  color: var(--gold-300);
+  letter-spacing: 0.5px;
 }
 
-/* 規格特色三欄小卡 */
-.daily-features-grid {
+.daily-insight-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #e5e7eb;
+  margin: 0;
+  text-align: justify;
+}
+
+/* 開運四象指標膠囊 */
+.daily-indicators-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.daily-ind-pill {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 18px 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+  gap: 2px;
 }
 
-.daily-feature-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(245, 158, 11, 0.15);
-  border-radius: 12px;
-  transition: all 0.3s ease;
+.daily-ind-pill .ind-icon {
+  font-size: 15px;
 }
 
-.daily-feature-item:hover {
-  background: rgba(245, 158, 11, 0.08);
-  border-color: rgba(245, 158, 11, 0.4);
-  transform: translateX(4px);
-}
-
-.daily-feature-item .feature-icon {
-  font-size: 20px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.daily-feature-item .feature-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--gold-200);
-  margin-bottom: 2px;
-}
-
-.daily-feature-item .feature-desc {
-  font-size: 11.5px;
+.daily-ind-pill .ind-label {
+  font-size: 11px;
   color: #9ca3af;
-  line-height: 1.45;
+}
+
+.daily-ind-pill .ind-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fde68a;
+  white-space: nowrap;
 }
 
 .daily-action-buttons {
@@ -9478,8 +9558,10 @@ html, body {
   #mode-daily .flow-step-card .step-heading,
   #mode-daily .flow-step-card .step-desc,
   #mode-daily .flow-step-card > p,
-  #mode-daily .daily-panel-header,
-  #mode-daily .daily-features-grid {
+  #mode-daily .daily-oracle-header,
+  #mode-daily .daily-poem-card,
+  #mode-daily .daily-insight-card,
+  #mode-daily .daily-indicators-grid {
     display: none !important;
   }
 
