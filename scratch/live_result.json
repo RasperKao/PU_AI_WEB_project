@@ -1,0 +1,32 @@
+{
+  "btns": [
+    {
+      "tab": "mode-oracle",
+      "x": 24,
+      "y": 53,
+      "w": 112,
+      "h": 36,
+      "elAtPoint": "BUTTON.nav-btn active"
+    },
+    {
+      "tab": "mode-daily",
+      "x": 140,
+      "y": 53,
+      "w": 112,
+      "h": 36,
+      "elAtPoint": "BUTTON.nav-btn"
+    },
+    {
+      "tab": "mode-codex",
+      "x": 257,
+      "y": 53,
+      "w": 112,
+      "h": 36,
+      "elAtPoint": "BUTTON.nav-btn"
+    }
+  ],
+  "switch_to_codex": "mode-codex",
+  "switch_to_oracle": "mode-oracle",
+  "switch_to_daily": "mode-daily",
+  "navTopAfterScroll": 0
+}
