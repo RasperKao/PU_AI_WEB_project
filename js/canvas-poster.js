@@ -141,25 +141,25 @@ class AmuletPosterGenerator {
     }
 
     if (poem && img) {
-      // 豎版神諭卡保持 1:1.7 比例
-      cardH = 680;
+      // 豎版神諭卡保持大氣比例，高度放大至 880px
+      cardH = 880;
       const ratio = img.width / img.height;
-      cardW = Math.round(cardH * ratio);
+      cardW = Math.min(840, Math.round(cardH * ratio));
       cardX = Math.round((w - cardW) / 2);
-      cardY = 220;
+      cardY = 210;
     } else if (deity && img) {
-      // 橫版神祇卡 4:3
-      cardW = 800;
-      cardH = 600;
-      cardX = 140;
-      cardY = 230;
+      // 橫版神祇卡 4:3 放大至 840x720，成為絕對視覺主體
+      cardW = 840;
+      cardH = 720;
+      cardX = Math.round((w - cardW) / 2);
+      cardY = 210;
     }
 
-    // 卡牌外光暈
+    // 卡牌外光暈與立體金邊
     ctx.save();
-    ctx.shadowColor = 'rgba(245, 158, 11, 0.45)';
-    ctx.shadowBlur = 40;
-    this.drawRoundRect(cardX, cardY, cardW, cardH, 16);
+    ctx.shadowColor = 'rgba(245, 158, 11, 0.5)';
+    ctx.shadowBlur = 50;
+    this.drawRoundRect(cardX, cardY, cardW, cardH, 20);
     ctx.fillStyle = '#181410';
     ctx.fill();
     ctx.restore();
@@ -167,7 +167,7 @@ class AmuletPosterGenerator {
     // 繪製卡牌圖片
     if (img) {
       ctx.save();
-      this.drawRoundRect(cardX + 4, cardY + 4, cardW - 8, cardH - 8, 12);
+      this.drawRoundRect(cardX + 4, cardY + 4, cardW - 8, cardH - 8, 16);
       ctx.clip();
       ctx.drawImage(img, cardX + 4, cardY + 4, cardW - 8, cardH - 8);
       ctx.restore();
@@ -176,56 +176,60 @@ class AmuletPosterGenerator {
     // 卡牌金屬邊框
     ctx.save();
     ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 3;
-    this.drawRoundRect(cardX, cardY, cardW, cardH, 16);
+    ctx.lineWidth = 4;
+    this.drawRoundRect(cardX, cardY, cardW, cardH, 20);
     ctx.stroke();
     ctx.restore();
 
     // 5. 神祇稱號 / 籤號與吉凶印章
-    let currentY = cardY + cardH + 65;
+    let currentY = cardY + cardH + 75;
 
     if (deity) {
       ctx.save();
       ctx.fillStyle = '#fef08a';
-      ctx.font = '900 48px "Noto Serif TC", serif';
+      ctx.font = '900 52px "Noto Serif TC", serif';
       ctx.textAlign = 'center';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+      ctx.shadowBlur = 10;
       ctx.fillText(`${deity.zh} · ${deity.en}`, w / 2, currentY);
 
-      currentY += 45;
+      currentY += 48;
       ctx.fillStyle = '#f59e0b';
       ctx.font = '500 28px "Noto Sans TC", sans-serif';
       ctx.fillText(`【${deity.role}】`, w / 2, currentY);
-      currentY += 60;
+      currentY += 65;
       ctx.restore();
     } else if (poem) {
       ctx.save();
       // 吉凶印章徽記
-      const rank = poem.fortune_rank || '上上(最好)';
+      const rank = poem.fortune_rank || '上上 (大吉)';
       ctx.fillStyle = '#b91c1c';
-      this.drawRoundRect(w / 2 - 140, currentY - 45, 280, 60, 12);
+      this.drawRoundRect(w / 2 - 140, currentY - 45, 280, 58, 14);
       ctx.fill();
       ctx.strokeStyle = '#fcd34d';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 32px "Noto Serif TC", serif';
       ctx.textAlign = 'center';
-      ctx.fillText(rank, w / 2, currentY - 3);
+      ctx.fillText(rank, w / 2, currentY - 4);
 
       currentY += 65;
       ctx.fillStyle = '#fde68a';
-      ctx.font = '700 42px "Noto Serif TC", serif';
+      ctx.font = '700 46px "Noto Serif TC", serif';
       ctx.fillText(`${poem.title || '神諭籤詩'} · ${poem.work_title || ''}`, w / 2, currentY);
-      currentY += 60;
+      currentY += 65;
       ctx.restore();
     }
 
-    // 6. 靈籤聖詩或神祇祈福語 (書法金句，大幅加粗放大，對稱排版)
+    // 6. 傳世書法聖籤 (超大字 52px 蒼勁金箔書法，視覺通透大氣)
     ctx.save();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 46px "Noto Serif TC", serif';
+    ctx.font = '700 52px "Noto Serif TC", serif';
     ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+    ctx.shadowBlur = 16;
 
     let poemLines = [];
     if (Array.isArray(poem?.original_poem) && poem.original_poem.length >= 2) {
@@ -249,115 +253,37 @@ class AmuletPosterGenerator {
       }
     }
 
-    const poemLineHeight = 66;
-    const poemStartY = currentY + 30;
+    const poemLineHeight = 76;
     poemLines.forEach((pLine, pIdx) => {
-      ctx.fillText(pLine, w / 2, poemStartY + pIdx * poemLineHeight);
+      ctx.fillText(pLine, w / 2, currentY + pIdx * poemLineHeight);
     });
-    currentY += 30 + poemLines.length * poemLineHeight + 25;
     ctx.restore();
 
-    // 7. 核心哲學 / 鎖定桌布警醒箴言 (精粹大字，不再塞入密密麻麻長篇)
-    let affirmText = poem?.core_philosophy;
-    if (!affirmText && poem?.vernacular_explanation) {
-      const sents = poem.vernacular_explanation.split(/[。！？]/).filter(Boolean);
-      affirmText = sents.slice(0, 2).join('。') + '。';
-      if (affirmText.length > 70) {
-        affirmText = sents[0] + '。';
-      }
-    }
-    if (!affirmText) {
-      affirmText = deity ? `守護職掌：${deity.role}。今日心定，萬事吉祥。` : '天道酬勤，心誠則靈。';
-    }
-
-    if (affirmText) {
-      ctx.save();
-      const panelX = 90;
-      const panelW = w - 180;
-      const innerW = panelW - 100; // 左右各 50px 充裕內邊距
-      const textLineHeight = 56;   // 放大行距，提升至 56px
-
-      ctx.font = '600 32px "Noto Sans TC", sans-serif'; // 字體由 26px 大幅升級至 32px
-      const lines = this.getWrappedLines(affirmText, innerW);
-      const textBlockHeight = lines.length * textLineHeight;
-      const badgeH = 46;
-      const panelTopPadding = 26;
-      const spaceBetweenBadgeAndText = 36;
-      const panelBottomPadding = 30;
-      const panelH = panelTopPadding + badgeH + spaceBetweenBadgeAndText + textBlockHeight + panelBottomPadding;
-
-      // 底板陰影與背景
-      ctx.fillStyle = 'rgba(217, 119, 6, 0.12)';
-      this.drawRoundRect(panelX, currentY, panelW, panelH, 16);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // 標題膠囊徽章 (精緻古典膠囊)
-      const badgeW = 240;
-      const badgeX = (w - badgeW) / 2;
-      const badgeY = currentY + panelTopPadding;
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
-      this.drawRoundRect(badgeX, badgeY, badgeW, badgeH, 22);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(253, 230, 138, 0.6)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#fde68a';
-      ctx.font = '700 24px "Noto Sans TC", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('❖ 神 諭 啟 示 ❖', w / 2, badgeY + 31);
-
-      // 解釋內文 (大字 32px 醒目易讀，清晰無比)
-      ctx.fillStyle = '#f3f4f6';
-      ctx.font = '600 32px "Noto Sans TC", sans-serif';
-      const textStartY = badgeY + badgeH + spaceBetweenBadgeAndText;
-      this.wrapText(affirmText, w / 2, textStartY, innerW, textLineHeight, 'center', true);
-
-      currentY += panelH + 35;
-      ctx.restore();
-    }
-
-    // 8. 幸運指標 (時令 / 方位 / 幸運色 / 貴人，簡潔大方不擁擠)
-    if (poem && poem.fortune_indicators) {
-      const fi = poem.fortune_indicators;
-      ctx.save();
-      ctx.fillStyle = '#e5e7eb';
-      ctx.font = '600 22px "Noto Sans TC", sans-serif';
-      ctx.textAlign = 'center';
-
-      const cleanDir = (fi.lucky_direction || '南方').replace(/（.*?）/g, '');
-      const cleanCol = (fi.lucky_colors || '赤紅金橙').replace(/（.*?）/g, '');
-      const indicatorText = `【方位】${cleanDir}    ·    【幸運色】${cleanCol}    ·    【吉數】${fi.overall_score || 92}分`;
-      ctx.fillText(indicatorText, w / 2, currentY + 5);
-      currentY += 45;
-      ctx.restore();
-    }
-
-    // 9. 底部朱砂紅印章與官方印記
+    // 7. 底部朱砂紅官印與萬神殿堂官方銘文 (留白呼吸感，無任何密集說明框)
     ctx.save();
-    // 朱砂印章 (方形)
-    const sealX = w / 2 - 40;
-    const sealY = h - 180;
+    const sealW = 96;
+    const sealH = 96;
+    const sealX = (w - sealW) / 2;
+    const sealY = 1580;
+
+    // 朱砂官印 (雙層金邊紅底)
     ctx.fillStyle = '#dc2626';
-    ctx.fillRect(sealX, sealY, 80, 80);
-    ctx.strokeStyle = '#fee2e2';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(sealX + 3, sealY + 3, 74, 74);
+    ctx.fillRect(sealX, sealY, sealW, sealH);
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(sealX + 4, sealY + 4, sealW - 8, sealH - 8);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 22px "Noto Serif TC", serif';
+    ctx.font = '900 24px "Noto Serif TC", serif';
     ctx.textAlign = 'center';
-    ctx.fillText('萬神', w / 2, sealY + 33);
-    ctx.fillText('加持', w / 2, sealY + 63);
+    ctx.fillText('萬神', w / 2, sealY + 38);
+    ctx.fillText('護佑', w / 2, sealY + 76);
 
-    // 底部浮水印版權
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '400 20px "Noto Sans TC", sans-serif';
-    ctx.letterSpacing = '4px';
-    ctx.fillText('SEVENTEEN SACRED CIVILIZATIONS ORACLE DECK', w / 2, h - 70);
+    // 底部金色浮水印銘文
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = '500 22px "Noto Sans TC", sans-serif';
+    ctx.letterSpacing = '5px';
+    ctx.fillText('✦ SEVENTEEN SACRED CIVILIZATIONS ORACLE ✦', w / 2, h - 140);
     ctx.restore();
 
     return this.canvas;
