@@ -1522,8 +1522,11 @@ function manifestDeity() {
     cardStem = 'set1_01_vorun';
   }
 
-  const motionSpiritPath = `god_motion_assets/${cultKey}/${cardStem}_spirit.webp?v=19.0`;
-  const motionBgPath = `god_motion_assets/${cultKey}/${cardStem}_bg.webp?v=19.0`;
+  // 實體動態資源資料夾映射（grecolatin 對應實體資料夾 greek）
+  const motionFolder = (cultKey === 'grecolatin' || cultKey === 'greek') ? 'greek' : cultKey;
+
+  const motionSpiritPath = `god_motion_assets/${motionFolder}/${cardStem}_spirit.webp?v=21.0`;
+  const motionBgPath = `god_motion_assets/${motionFolder}/${cardStem}_bg.webp?v=21.0`;
 
   // Dynamically test if this deity has generated 2.5D motion spirit & background
   const motionImgTest = new Image();

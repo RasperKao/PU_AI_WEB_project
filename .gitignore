@@ -43,3 +43,4 @@ cloudflared.exe
 tunnel.log
 *.bat
 scripts/
+scratch/
